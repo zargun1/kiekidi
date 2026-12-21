@@ -310,7 +310,7 @@ T.forEach(t=>t.w.forEach(w=>{w.t=t}));
 const ALL=T.flatMap(t=>t.w);
 
 /* opslag: alleen op dit apparaat */
-let S={lang:'',min:5,sound:true,sfx:true,mode:'stap',said:{},photos:{},log:[]};
+let S={lang:'',min:5,sound:true,sfx:true,pics:'foto',mode:'stap',said:{},photos:{},log:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -412,9 +412,18 @@ const theme=()=>T.find(t=>t.id===V.theme)||T[0];
 const list=()=>V.list&&V.list.length?V.list:theme().w.map(w=>w.id);
 const cur=()=>ALL.find(w=>w.id===list()[V.idx])||theme().w[0];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const imgOf=w=>S.photos[w.id]?`<img src="${S.photos[w.id]}" alt="">`:art(w.id);
+// Ingebouwde foto's (img/<id>-a.jpg en -b.jpg). Per woord wisselt de app tussen de varianten,
+// zodat je kindje leert dat 'bal' niet maar één bal is. Een eigen foto gaat altijd voor.
+const FOTO_V={neus:'b',oog:'a'},NO_FOTO=new Set(['buik','mama','papa','oma','opa']);
+let phv={};
+const fotoOf=id=>{if(S.pics!=='foto'||NO_FOTO.has(id))return'';
+  if(!phv[id]){const v=FOTO_V[id]||'ab';phv[id]=v[Math.floor(Math.random()*v.length)]}
+  return'img/'+id+'-'+phv[id]+'.jpg'};
+const srcOf=id=>S.photos[id]||fotoOf(id);
+const imgFor=(id,alt='')=>{const s=srcOf(id);return s?`<img src="${s}" alt="${alt}">`:art(id)};
+const imgOf=w=>imgFor(w.id);
 const tapPic=(w,cls='',st='')=>`<button class="pic tap ${cls}" style="background:${w.t.bg};${st}" data-a="name" aria-label="${w.nl}, tik om te horen">${imgOf(w)}<span class="hint">${ic(I.sound,'#26252B',20)}</span></button>`;
-const pic=(w,cls='',st='')=>`<div class="pic ${cls}" style="background:${w.t?w.t.bg:theme().bg};${st}">${S.photos[w.id]?`<img src="${S.photos[w.id]}" alt="${w.nl}">`:art(w.id)}</div>`;
+const pic=(w,cls='',st='')=>`<div class="pic ${cls}" style="background:${w.t?w.t.bg:theme().bg};${st}">${imgFor(w.id,w.nl)}</div>`;
 const langTxt=()=>S.lang?'Nederlands + '+LANGS[S.lang][0]:'Alleen Nederlands';
 const second=w=>S.lang&&w[S.lang]?`<p class="second"><span lang="${LANGS[S.lang][1]}" dir="auto">${w[S.lang]}</span> · ${LANGS[S.lang][0]}</p>`:'';
 const navBar=on=>`<nav><button data-a="tab" data-v="thema" class="${on==='thema'?'on':''}">${ic(I.grid,'currentColor',26)}Spelen</button><button data-a="tab" data-v="ouders" class="${on==='ouders'?'on':''}">${ic(I.bars,'currentColor',26)}Voor ouders</button></nav>`;
@@ -500,7 +509,7 @@ spel:()=>{
     <div class="pair">${opts.map(o=>{
       const goed=V.ok&&o.id===w.id,mis=V.wrong===o.id;
       return`<button class="pic ${goed?'goed':''} ${mis?'mis':''}" style="background:${o.t.bg}" data-a="pick" data-v="${o.id}" aria-label="${o.nl}">
-        ${S.photos[o.id]?`<img src="${S.photos[o.id]}" alt="">`:art(o.id)}
+        ${imgFor(o.id)}
         ${goed?`<span class="badge">${ic(I.check,'#fff',30,2.6)}</span><span class="tag">${o.nl}</span>`:''}${mis?`<span class="tag">${o.nl}</span>`:''}</button>`}).join('')}</div>
     <div class="card note muted">${ic(I.heart,'#2F6F6B',20)}<p>Er bestaat geen fout. Tikt je kindje op ${dn(alt)}? Zeg dan: “${isDat(alt)} ${vraag(w)}”</p></div>
   </div>`;
@@ -544,6 +553,7 @@ ouders:()=>{
     ${row('tab','fotos','Eigen foto’s',nf?nf+' van '+ALL.length:'Geen')}
     ${row('tab','stem','Eigen stem',OWN.size?OWN.size+' van '+ALL.length:'Geen')}
     ${row('sheet','min','Lengte van een sessie',S.min+' min')}
+    ${row('sheet','pics','Plaatjes',S.pics==='foto'?'Echte foto’s':'Tekeningen')}
     ${row('sheet','sound','Stem van de app',S.sound?'Aan':'Uit')}
     ${row('sheet','sfx','Geluiden van dieren en dingen',S.sfx?'Aan':'Uit')}
     ${row('sheet','wis','Alles wissen','')}
@@ -565,10 +575,10 @@ stem:()=>`<div class="scr" style="gap:18px">
 
 fotos:()=>`<div class="scr" style="gap:18px">
   <div class="top" style="justify-content:flex-start;gap:14px"><button class="round" data-a="tab" data-v="ouders" aria-label="Terug">${ic(I.back,'currentColor',22,2.2)}</button><h1 style="font-size:24px">Eigen foto’s</h1></div>
-  <p class="muted">Een foto van jullie eigen bal, poes of deur werkt vaak nog beter dan een tekening. De foto’s blijven op deze telefoon.</p>
+  <p class="muted">Een foto van jullie eigen bal, poes of deur werkt het best: dat is precies wat je kindje elke dag ziet. Zeker bij <b>familie</b>: zet hier echte foto’s van mama, papa, oma en opa. De foto’s blijven op deze telefoon.</p>
   ${V.msg?`<p class="msg">${V.msg}</p>`:''}
   ${T.map(t=>`<div class="card"><span class="label">${t.name}</span>${t.w.map(w=>`<div class="ph">
-     <div class="pic" style="background:${t.bg}">${S.photos[w.id]?`<img src="${S.photos[w.id]}" alt="">`:art(w.id)}</div><b>${w.nl}</b>
+     <div class="pic" style="background:${t.bg}">${imgOf(w)}</div><b>${w.nl}</b>
      <label>${S.photos[w.id]?'Andere':'Foto kiezen'}<input type="file" accept="image/*" data-photo="${w.id}"></label>
      ${S.photos[w.id]?`<button data-a="delPhoto" data-v="${w.id}" aria-label="Foto van ${w.nl} wissen">Wis</button>`:''}</div>`).join('')}</div>`).join('')}
 </div>`
@@ -581,6 +591,8 @@ const SHEETS={
    ${[3,5,10].map(m=>`<button class="opt ${S.min===m?'on':''}" data-a="setMin" data-v="${m}">${m} minuten${S.min===m?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  sound:()=>`<h2>Stem van de app</h2><p class="muted" style="font-size:15px">Een warme, rustige stem leest de woorden voor als je op een plaatje of de luidspreker tikt, en reageert bij het aanwijzen.</p>
    ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.sound===v?'on':''}" data-a="setSound" data-v="${v}">${l}${+S.sound===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
+ pics:()=>`<h2>Plaatjes</h2><p class="muted" style="font-size:15px">Echte foto’s helpen je kindje om het woord terug te vinden in het echt. Bij elk woord zijn er twee foto’s die afwisselen. Eigen foto’s gaan altijd voor.</p>
+   ${[['foto','Echte foto’s'],['teken','Tekeningen']].map(([v,l])=>`<button class="opt ${S.pics===v?'on':''}" data-a="setPics" data-v="${v}">${l}${S.pics===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  sfx:()=>`<h2>Geluiden</h2><p class="muted" style="font-size:15px">Na het woord hoor je het geluid erbij: de poes miauwt, de auto toetert, de trein zegt tsjoek-tsjoek.</p>
    ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.sfx===v?'on':''}" data-a="setSfx" data-v="${v}">${l}${+S.sfx===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  mode:()=>`<h2>Spelvorm</h2>
@@ -599,7 +611,7 @@ const render=()=>{
   if(V.view==='bord')later(finish,Math.max(1000,S.min*60000-(Date.now()-V.start)));
   if(V.view==='spel'&&V.step===1)later(()=>{const e=document.getElementById('waittxt');if(e)e.textContent='Zegt je kindje iets? Tik op ‘Gelukt!’'},5200);
 };
-const go=v=>{if(REC&&v!=='stem')recStop();V.view=v;V.sheet=null;V.msg='';render();window.scrollTo(0,0)};
+const go=v=>{if(REC&&v!=='stem')recStop();if(v==='home')phv={};V.view=v;V.sheet=null;V.msg='';render();window.scrollTo(0,0)};
 const toPoint=()=>{const t=theme(),w=cur();const others=t.w.filter(x=>x.id!==w.id);V.alt=others[Math.floor(Math.random()*others.length)].id;V.first=Math.random()<.5;V.wrong=null;V.ok=false;V.step=2;render()};
 const advance=()=>{
   V.idx++;V.step=0;V.ok=false;V.wrong=null;
@@ -638,12 +650,13 @@ const ACT={
  setLang:v=>{S.lang=v;save();V.sheet=null;render()},
  setMin:v=>{S.min=+v;save();V.sheet=null;render()},
  setSound:v=>{S.sound=v==='1';save();V.sheet=null;render()},
+ setPics:v=>{S.pics=v;save();V.sheet=null;render()},
  setSfx:v=>{S.sfx=v==='1';save();V.sheet=null;render()},
  delPhoto:v=>{delete S.photos[v];save();render()},
  ownRec:v=>recStart(v),
  ownPlay:v=>{if(OWN.has(v))play([{k:'v',src:OWN.get(v)}])},
  ownDel:v=>{delOwn(v).then(render)},
- wisOk:()=>{clearOwn();S={lang:'',min:5,sound:true,sfx:true,mode:'stap',said:{},photos:{},log:[]};try{localStorage.removeItem(KEY)}catch(e){}V.sheet=null;render()}
+ wisOk:()=>{clearOwn();S={lang:'',min:5,sound:true,sfx:true,pics:'foto',mode:'stap',said:{},photos:{},log:[]};try{localStorage.removeItem(KEY)}catch(e){}V.sheet=null;render()}
 };
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;

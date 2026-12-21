@@ -18,5 +18,6 @@ De app opent dan schermvullend, werkt ook zonder internet en bewaart alles allee
 - `fonts/` – lettertype Nunito (SIL Open Font License)
 - `audio/nl/` – de stem (woorden, zinnetjes, vragen en complimentjes), gemaakt met ElevenLabs (stem: Daantje)
 - `audio/sfx/` – geluiden van dieren en dingen (miauw, woef, toet-toet, tsjoek-tsjoek…), gemaakt met ElevenLabs
+- `img/` – echte foto’s, twee per woord (`<woord>-a.jpg` en `<woord>-b.jpg`), gemaakt met Higgsfield. Buik en de familie (mama, papa, oma, opa) hebben geen ingebouwde foto: daar werken eigen foto’s het best.
 
 Er zit geen sleutel of account in de app: de geluiden zijn vooraf gemaakt en worden als gewone bestanden meegeleverd.
