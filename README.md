@@ -10,6 +10,14 @@ Een taalspel voor ouder en peuter (1–2 jaar): samen **benoemen**, **nazeggen**
 3. Kies **Zet op beginscherm** en tik op **Voeg toe**.
 
 De app opent dan schermvullend, werkt ook zonder internet en bewaart alles alleen op je telefoon. Geen reclame, geen tracking.
+Vegen werkt zo ook het best: in Safari zelf kan een veeg vanaf de rand van het scherm een pagina terug gaan.
+
+## Spelen
+- **Vegen:** naar links = verder (of overslaan), naar rechts = terug.
+- **Tik op de foto** om het woord te horen.
+- **Mijn lessen:** stel zelf een les samen uit woorden van alle thema’s (minstens 2, het best 4 tot 8).
+- **Eigen woorden:** voeg een woord toe met een foto (camera of fotorol) en je eigen stem. Zonder opname leest de telefoon het woord voor.
+- 128 woorden in 11 thema’s, waaronder **Doen** (eten, slapen, lopen…) en **Kleine woordjes** (meer, op, dag, ja, nee…).
 
 ## Wat er in staat
 - `index.html` – de hele app (schermen, tekeningen, spel)
@@ -18,6 +26,8 @@ De app opent dan schermvullend, werkt ook zonder internet en bewaart alles allee
 - `fonts/` – lettertype Nunito (SIL Open Font License)
 - `audio/nl/` – de stem (woorden, zinnetjes, vragen en complimentjes), gemaakt met ElevenLabs (stem: Daantje)
 - `audio/sfx/` – geluiden van dieren en dingen (miauw, woef, toet-toet, tsjoek-tsjoek…), gemaakt met ElevenLabs
-- `img/` – echte foto’s, twee per woord (`<woord>-a.jpg` en `<woord>-b.jpg`), gemaakt met Higgsfield. Buik en de familie (mama, papa, oma, opa) hebben geen ingebouwde foto: daar werken eigen foto’s het best.
+- `img/` – echte foto’s, meestal twee per woord (`<woord>-a.jpg` en `<woord>-b.jpg`), gemaakt met Higgsfield. Buik en de familie (mama, papa, oma, opa) hebben geen ingebouwde foto: daar werken eigen foto’s het best.
+
+Eigen foto’s, opnames, eigen woorden en lessen staan alleen op de telefoon zelf (IndexedDB en localStorage).
 
 Er zit geen sleutel of account in de app: de geluiden zijn vooraf gemaakt en worden als gewone bestanden meegeleverd.

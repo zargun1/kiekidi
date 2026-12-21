@@ -86,9 +86,12 @@ nav button.on{color:var(--rust);font-weight:800}
 .pic{border-radius:32px;display:grid;place-items:center;overflow:hidden;position:relative;width:100%}
 .pic svg{width:min(76%,250px);height:auto;max-height:86%}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.big{flex:1;min-height:240px}
-.word{display:flex;align-items:center;justify-content:center;gap:16px}
-.word b{font-size:56px;font-weight:800;line-height:1}
+.word{display:flex;align-items:center;justify-content:center;gap:16px;text-align:center}
+.word b{font-size:56px;font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+/* hele plaatjes: altijd vierkant en nooit afgesneden */
+.sqbox{flex:1 1 0;min-height:200px;max-height:min(calc(100vw - 40px),520px);container-type:size;display:grid;place-items:center}
+.sqbox>.pic{width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+.sqbox img,.pair img,.cell img{object-fit:contain}
 .say{width:72px;height:72px;border-radius:36px;background:var(--rust);display:grid;place-items:center;flex:none}
 .say.sm{width:56px;height:56px}
 .second{text-align:center;font-size:18px;font-weight:700;color:var(--muted);margin-top:-8px}
@@ -97,8 +100,8 @@ nav button.on{color:var(--rust);font-weight:800}
 .dots i{width:14px;height:14px;border-radius:7px;background:var(--soft);animation:fill .3s forwards;animation-play-state:paused}
 .dots.run i{animation-play-state:running}
 @keyframes fill{to{background:var(--teal)}}
-.pair{flex:1;display:flex;flex-direction:column;gap:14px}
-.pair .pic{flex:1;min-height:170px}
+.pair{flex:1 1 0;min-height:250px;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.pair .pic{flex:none;width:min(100cqw,calc(50cqh - 7px));height:min(100cqw,calc(50cqh - 7px))}
 .pic.goed{outline:6px solid var(--teal);outline-offset:-6px}
 .badge{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:26px;background:var(--teal);display:grid;place-items:center}
 .tag{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#fff;color:#26252B;border-radius:18px;padding:4px 16px;font-size:20px;font-weight:800}
@@ -113,7 +116,7 @@ nav button.on{color:var(--rust);font-weight:800}
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
 .cell{display:flex;flex-direction:column;align-items:center;gap:4px}
 .cell .pic{aspect-ratio:1;border-radius:26px}
-.cell b{font-size:22px;font-weight:800;line-height:1.2}
+.cell b{font-size:20px;font-weight:800;line-height:1.2;text-align:center;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
 .cell small{font-size:15px;font-weight:700;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.hop{animation:none}}
 /* klaar */
@@ -152,6 +155,43 @@ nav button.on{color:var(--rust);font-weight:800}
 .opt{min-height:56px;border-radius:18px;background:var(--card);padding:12px 18px;gap:12px;display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:700;text-align:left}
 .opt.on{box-shadow:inset 0 0 0 3px var(--teal)}
 .msg{font-size:14px;font-weight:700;color:var(--rust)}
+/* vegen */
+.scr.swipe{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.scr.swipe img{-webkit-user-drag:none;user-drag:none}
+#sw{display:flex;flex-direction:column;justify-content:center;gap:16px;flex:1;min-height:0;transition:transform .2s}
+.field .ph label,.field .ph button{background:var(--card);border:1px solid var(--line)}
+.field .ph .rec{background:var(--rust);border-color:var(--rust)}
+#sw.drag{transition:none}
+.veeg{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;color:var(--muted);min-height:24px}
+.veeg i{font-style:normal;font-size:20px;animation:veeg 1.4s infinite}
+@keyframes veeg{50%{transform:translateX(-8px)}}
+@media(prefers-reduced-motion:reduce){.veeg i{animation:none}#sw{transition:none}}
+/* mijn lessen en eigen woorden */
+.tile b{overflow-wrap:anywhere;hyphens:auto;line-height:1.15}
+.tile small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile.add{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--dot)}
+.tile.add i{background:var(--bg)}.tile.add small{color:var(--muted)}
+.lt{position:relative;display:flex}.lt .tile{flex:1;width:100%}
+.lt .edit{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:20px;background:rgb(255 255 255/.8);display:grid;place-items:center}
+.sect{margin-top:6px;font-size:20px;font-weight:800}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.pk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 8px;border-radius:18px;font-size:14px;font-weight:700;line-height:1.2;position:relative;overflow-wrap:anywhere;text-align:center}
+.pk .pic{aspect-ratio:1;border-radius:14px}
+.pk.on{background:var(--soft)}
+.pk .ck{position:absolute;top:0;right:0;width:28px;height:28px;border-radius:14px;background:var(--teal);display:none;place-items:center}
+.pk.on .ck{display:grid}
+.field{display:flex;flex-direction:column;gap:8px}
+.field>span{font-size:16px;font-weight:800}
+.inp{height:54px;border-radius:16px;border:2px solid var(--dot);background:var(--card);color:var(--ink);padding:0 16px;font:inherit;font-size:18px;font-weight:700;-webkit-user-select:text;user-select:text;width:100%}
+.inp:focus{outline:none;border-color:var(--teal)}
+.chip.on{box-shadow:inset 0 0 0 3px var(--teal)}
+.bar{position:sticky;bottom:0;margin:auto -24px 0;padding:12px 24px calc(env(safe-area-inset-bottom) + 12px);background:var(--bg);display:flex;flex-direction:column;gap:6px;text-align:center}
+.btn:disabled{opacity:.45;cursor:default}
+.txt{font-size:26px;font-weight:800;color:#26252B;padding:12px;text-align:center;overflow-wrap:anywhere}
+.ph .pic .txt{font-size:12px;padding:4px}
+.pk .pic .txt{font-size:15px;padding:4px}
+.ph .pic.big2{width:104px;height:104px;border-radius:20px}
+.ph .pic.big2 svg{width:44%}
 </style>
 </head>
 <body>
@@ -232,7 +272,8 @@ Object.assign(ART,{
    extra:glasses+'<path d="M76 128Q100 112 124 128Q100 138 76 128Z" fill="#C9C9CF" stroke="#3A2E2A" stroke-width="5" stroke-linejoin="round"/>'})
 });
 const art=id=>`<svg viewBox="0 0 200 200" aria-hidden="true">${ART[id]||''}</svg>`;
-const W=(id,de,zin,tr,ar,pl,en,mv)=>({id,nl:id,de,zin,tr,ar,pl,en,mv});
+// o: extra's. nl = woord als het anders is dan id, vb = doe-woord (Wie is aan het …?), np = niet aanwijzen
+const W=(id,de,zin,tr,ar,pl,en,mv,o)=>({id,nl:id,de,zin,tr,ar,pl,en,mv,...o});
 const T=[
  {id:'spelen',name:'Spelen',bg:'#FBE3D8',d:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3 3 15 0 18',
   tip:'Zoek samen een echte bal in huis. Rol hem naar elkaar en zeg steeds: “Bal!”',
@@ -241,7 +282,9 @@ const T=[
      W('pop','de','Kijk, een pop! De pop gaat slapen.','oyuncak bebek','دمية','lalka','doll'),
      W('beer','de','Kijk, een beer! Een zachte beer. Knuffel!','ayıcık','دبدوب','miś','teddy'),
      W('boek','het','Kijk, een boek! Zullen we lezen?','kitap','كتاب','książka','book'),
-     W('ballon','de','Kijk, een ballon! Hij vliegt omhoog!','balon','بالون','balon','balloon')]},
+     W('ballon','de','Kijk, een ballon! Hij vliegt omhoog!','balon','بالون','balon','balloon'),
+     W('puzzel','de','Kijk, een puzzel! Waar past dit stukje?','yapboz','أحجية','układanka','puzzle'),
+     W('knuffel','de','Kijk, een knuffel! Lekker zacht.','peluş','دمية محشوة','przytulanka','cuddly toy')]},
  {id:'dieren',name:'Dieren',bg:'#E3F0EE',d:'M8 15c0-2.5 1.8-4 4-4s4 1.5 4 4-1.8 4-4 4-4-1.5-4-4zM4 10a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M17 10a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M7.5 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M13.5 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
   tip:'Doe samen de dieren na: “Miauw! Woef! Boe!” Wie doet de poes?',
   w:[W('poes','de','Kijk, een poes! Miauw!','kedi','قطة','kot','cat'),
@@ -249,7 +292,17 @@ const T=[
      W('eend','de','Kijk, een eend! Kwak kwak!','ördek','بطة','kaczka','duck'),
      W('koe','de','Kijk, een koe! Boe!','inek','بقرة','krowa','cow'),
      W('vis','de','Kijk, een vis! De vis zwemt.','balık','سمكة','ryba','fish'),
-     W('vogel','de','Kijk, een vogel! Tjiep tjiep!','kuş','عصفور','ptak','bird')]},
+     W('vogel','de','Kijk, een vogel! Tjiep tjiep!','kuş','عصفور','ptak','bird'),
+     W('kip','de','Kijk, een kip! Tok tok tok!','tavuk','دجاجة','kura','chicken'),
+     W('paard','het','Kijk, een paard! Hiii! Klip klop.','at','حصان','koń','horse'),
+     W('schaap','het','Kijk, een schaap! Bèèè!','koyun','خروف','owca','sheep'),
+     W('varken','het','Kijk, een varken! Knor knor!','domuz','خنزير','świnia','pig'),
+     W('konijn','het','Kijk, een konijn! Hop hop hop.','tavşan','أرنب','królik','rabbit'),
+     W('muis','de','Kijk, een muis! Piep piep!','fare','فأر','mysz','mouse'),
+     W('vlinder','de','Kijk, een vlinder! Fladder fladder.','kelebek','فراشة','motyl','butterfly'),
+     W('olifant','de','Kijk, een olifant! Een hele grote olifant.','fil','فيل','słoń','elephant'),
+     W('aap','de','Kijk, een aap! Oe oe aa aa!','maymun','قرد','małpa','monkey'),
+     W('leeuw','de','Kijk, een leeuw! Roaaar!','aslan','أسد','lew','lion')]},
  {id:'eten',name:'Eten',bg:'#FBEFC9',d:'M12 8c-3-2-7 0-7 5s3 8 7 7c4 1 7-3 7-7s-4-7-7-5zM12 8c0-2 1-3.5 3-4.5',
   tip:'Benoem bij het eten wat er op tafel staat: “Appel! Brood!” Laat je kindje wijzen.',
   w:[W('appel','de','Kijk, een appel! Mmm, lekker.','elma','تفاحة','jabłko','apple'),
@@ -257,7 +310,17 @@ const T=[
      W('melk','de','Kijk, melk! Melk in een beker.','süt','حليب','mleko','milk'),
      W('banaan','de','Kijk, een banaan! Een gele banaan.','muz','موزة','banan','banana'),
      W('kaas','de','Kijk, kaas! Kaas op brood.','peynir','جبن','ser','cheese'),
-     W('ei','het','Kijk, een ei! Een ei voor het ontbijt.','yumurta','بيضة','jajko','egg')]},
+     W('ei','het','Kijk, een ei! Een ei voor het ontbijt.','yumurta','بيضة','jajko','egg'),
+     W('water','het','Kijk, water! Even drinken.','su','ماء','woda','water'),
+     W('koekje','het','Kijk, een koekje! Mmm, knabbel knabbel.','kurabiye','بسكويت','ciastko','biscuit'),
+     W('druif','de','Kijk, een druif! Een kleine ronde druif.','üzüm','عنب','winogrono','grape'),
+     W('aardbei','de','Kijk, een aardbei! Rood en zoet.','çilek','فراولة','truskawka','strawberry'),
+     W('peer','de','Kijk, een peer! Een sappige peer.','armut','إجاص','gruszka','pear'),
+     W('wortel','de','Kijk, een wortel! Knabbel knabbel, net als een konijn.','havuç','جزر','marchewka','carrot'),
+     W('yoghurt','de','Kijk, yoghurt! Met een lepel.','yoğurt','زبادي','jogurt','yoghurt'),
+     W('pasta','de','Kijk, pasta! Lekker warm.','makarna','معكرونة','makaron','pasta'),
+     W('ijsje','het','Kijk, een ijsje! Koud en lekker.','dondurma','آيس كريم','lody','ice cream'),
+     W('pap','de','Kijk, pap! Warme pap in een kom.','lapa','عصيدة','kaszka','porridge')]},
  {id:'thuis',name:'Thuis',bg:'#E7E4F5',d:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
   tip:'Loop samen door het huis en tik op wat je ziet: “Deur! Stoel! Bed!”',
   w:[W('bed','het','Kijk, een bed! Lekker slapen.','yatak','سرير','łóżko','bed'),
@@ -265,7 +328,17 @@ const T=[
      W('deur','de','Kijk, een deur! Klop klop!','kapı','باب','drzwi','door'),
      W('tafel','de','Kijk, een tafel! Wij eten aan tafel.','masa','طاولة','stół','table'),
      W('lamp','de','Kijk, een lamp! Lamp aan, lamp uit.','lamba','مصباح','lampa','lamp'),
-     W('raam','het','Kijk, een raam! Wat zie je buiten?','pencere','نافذة','okno','window')]},
+     W('raam','het','Kijk, een raam! Wat zie je buiten?','pencere','نافذة','okno','window'),
+     W('beker','de','Kijk, een beker! Drinken uit de beker.','bardak','كوب','kubek','cup'),
+     W('lepel','de','Kijk, een lepel! Hap, de lepel in je mond.','kaşık','ملعقة','łyżka','spoon'),
+     W('bord','het','Kijk, een bord! Het eten ligt op het bord.','tabak','صحن','talerz','plate'),
+     W('fles','de','Kijk, een fles! Een fles met melk.','biberon','زجاجة','butelka','bottle'),
+     W('speen','de','Kijk, een speen! Speen in je mond.','emzik','لهاية','smoczek','dummy'),
+     W('bad','het','Kijk, een bad! Spetter spetter!','küvet','حوض الاستحمام','wanna','bath'),
+     W('tandenborstel','de','Kijk, een tandenborstel! Poets poets.','diş fırçası','فرشاة أسنان','szczoteczka','toothbrush'),
+     W('potje','het','Kijk, een potje! Plassen op het potje.','lazımlık','نونية','nocnik','potty'),
+     W('telefoon','de','Kijk, een telefoon! Tring tring, hallo?','telefon','هاتف','telefon','phone'),
+     W('sleutel','de','Kijk, een sleutel! Rinkel rinkel.','anahtar','مفتاح','klucz','key')]},
  {id:'buiten',name:'Buiten',bg:'#DDEBF7',d:'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
   tip:'Kijk samen uit het raam of ga naar buiten. Wie ziet een boom? En een bloem?',
   w:[W('zon','de','Kijk, de zon! De zon is warm.','güneş','شمس','słońce','sun'),
@@ -273,7 +346,15 @@ const T=[
      W('auto','de','Kijk, een auto! Toet toet!','araba','سيارة','samochód','car'),
      W('bloem','de','Kijk, een bloem! Ruik maar.','çiçek','زهرة','kwiat','flower'),
      W('maan','de','Kijk, de maan! Welterusten, maan.','ay','قمر','księżyc','moon'),
-     W('huis','het','Kijk, een huis! Daar wonen wij.','ev','بيت','dom','house')]},
+     W('huis','het','Kijk, een huis! Daar wonen wij.','ev','بيت','dom','house'),
+     W('schommel','de','Kijk, een schommel! Hoog, hoger!','salıncak','أرجوحة','huśtawka','swing'),
+     W('glijbaan','de','Kijk, een glijbaan! Joepie, naar beneden!','kaydırak','زحليقة','zjeżdżalnia','slide'),
+     W('emmer','de','Kijk, een emmer! Een emmer vol zand.','kova','دلو','wiaderko','bucket'),
+     W('schep','de','Kijk, een schep! Graaf graaf.','kürek','مجرفة','łopatka','spade'),
+     W('regen','de','Kijk, regen! Drup drup drup.','yağmur','مطر','deszcz','rain'),
+     W('sneeuw','de','Kijk, sneeuw! Wit en koud.','kar','ثلج','śnieg','snow'),
+     W('ster','de','Kijk, een ster! Twinkel twinkel.','yıldız','نجمة','gwiazda','star'),
+     W('paraplu','de','Kijk, een paraplu! Lekker droog.','şemsiye','مظلة','parasol','umbrella')]},
  {id:'lijf',name:'Mijn lijf',bg:'#F3E1EC',d:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 10h.01M15 10h.01M8.5 15c2 2 5 2 7 0',
   tip:'Benoem in bad wat je wast: “Neus! Buik! Voet!” Wacht even en kijk of je kindje wijst.',
   w:[W('neus','de','Kijk, een neus! Waar is jouw neus?','burun','أنف','nos','nose'),
@@ -281,7 +362,12 @@ const T=[
      W('buik','de','Kijk, een buik! Kriebel kriebel!','karın','بطن','brzuch','belly'),
      W('oog','het','Kijk, een oog! Knipper maar.','göz','عين','oko','eye'),
      W('oor','het','Kijk, een oor! Waar is jouw oor?','kulak','أذن','ucho','ear'),
-     W('voet','de','Kijk, een voet! Stamp stamp!','ayak','قدم','stopa','foot')]},
+     W('voet','de','Kijk, een voet! Stamp stamp!','ayak','قدم','stopa','foot'),
+     W('mond','de','Kijk, een mond! Doe maar open, aaa.','ağız','فم','buzia','mouth'),
+     W('haar','het','Kijk, haar! Kam kam kam.','saç','شعر','włosy','hair'),
+     W('tanden','de','Kijk, tanden! Poets je tanden.','dişler','أسنان','ząbki','teeth',1),
+     W('vinger','de','Kijk, een vinger! Wiebel wiebel.','parmak','إصبع','palec','finger'),
+     W('been','het','Kijk, een been! Stap stap.','bacak','رجل','noga','leg')]},
  {id:'kleren',name:'Kleren',bg:'#E4F0DA',d:'M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z',
   tip:'Benoem bij het aankleden wat je pakt: “Sok! Schoen! Jas!” Laat je kindje helpen.',
   w:[W('jas','de','Kijk, een jas! Jas aan, naar buiten.','mont','معطف','kurtka','coat'),
@@ -289,7 +375,11 @@ const T=[
      W('sok','de','Kijk, een sok! Een warme sok.','çorap','جورب','skarpetka','sock'),
      W('muts','de','Kijk, een muts! Muts op je hoofd.','bere','قبعة','czapka','hat'),
      W('broek','de','Kijk, een broek! Been erin, been erin.','pantolon','بنطال','spodnie','trousers'),
-     W('luier','de','Kijk, een luier! Een schone luier.','bez','حفاض','pieluszka','nappy')]},
+     W('luier','de','Kijk, een luier! Een schone luier.','bez','حفاض','pieluszka','nappy'),
+     W('trui','de','Kijk, een trui! Een warme trui.','kazak','كنزة','sweter','jumper'),
+     W('jurk','de','Kijk, een jurk! Een mooie jurk.','elbise','فستان','sukienka','dress'),
+     W('pyjama','de','Kijk, een pyjama! Tijd om te slapen.','pijama','بيجامة','piżama','pyjamas'),
+     W('laarzen','de','Kijk, laarzen! Stamp door de plassen.','çizmeler','جزمة','kalosze','wellies',1)]},
  {id:'oppad',name:'Op pad',bg:'#F1E6D6',d:'M6 4h12a2 2 0 0 1 2 2v11H4V6a2 2 0 0 1 2-2zM4 12h16M7 20v-3M17 20v-3M8 15h.01M16 15h.01',
   tip:'Kijk onderweg samen rond. Wie ziet een bus? Een fiets? Zeg het samen.',
   w:[W('bus','de','Kijk, een bus! De bus stopt.','otobüs','حافلة','autobus','bus'),
@@ -297,21 +387,62 @@ const T=[
      W('trein','de','Kijk, een trein! Tsjoeke tsjoeke!','tren','قطار','pociąg','train'),
      W('boot','de','Kijk, een boot! De boot vaart.','tekne','قارب','łódka','boat'),
      W('vliegtuig','het','Kijk, een vliegtuig! Hoog in de lucht.','uçak','طائرة','samolot','plane'),
-     W('tractor','de','Kijk, een tractor! Brrrrom!','traktör','جرار','traktor','tractor')]},
+     W('tractor','de','Kijk, een tractor! Brrrrom!','traktör','جرار','traktor','tractor'),
+     W('vrachtwagen','de','Kijk, een vrachtwagen! Een hele grote.','kamyon','شاحنة','ciężarówka','lorry'),
+     W('brandweerauto','de','Kijk, een brandweerauto! Tatuu tatuu!','itfaiye aracı','سيارة إطفاء','wóz strażacki','fire engine'),
+     W('politieauto','de','Kijk, een politieauto! Tatuu!','polis arabası','سيارة شرطة','radiowóz','police car'),
+     W('helikopter','de','Kijk, een helikopter! Hoog in de lucht.','helikopter','مروحية','helikopter','helicopter'),
+     W('motor','de','Kijk, een motor! Vroem vroem!','motosiklet','دراجة نارية','motor','motorbike'),
+     W('kinderwagen','de','Kijk, een kinderwagen! Lekker wandelen.','bebek arabası','عربة أطفال','wózek','pram')]},
  {id:'familie',name:'Familie',bg:'#FCE1E1',d:'M9 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M17 8a2 2 0 1 0 0 4a2 2 0 1 0 0-4M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2 1.3-4 3-4s3 2 3 4',
   tip:'Kijk samen naar foto’s van de familie en zeg wie het is: “Mama! Opa!” Tip: zet bij ‘Eigen foto’s’ echte foto’s van jullie familie.',
   w:[W('mama','','Kijk, mama! Hallo mama!','anne','ماما','mama','mummy'),
      W('papa','','Kijk, papa! Hallo papa!','baba','بابا','tata','daddy'),
      W('baby','de','Kijk, een baby! Sst, de baby slaapt.','bebek','رضيع','dzidziuś','baby'),
      W('oma','','Kijk, oma! Dag oma!','büyükanne','جدة','babcia','grandma'),
-     W('opa','','Kijk, opa! Dag opa!','dede','جد','dziadek','grandpa')]}
+     W('opa','','Kijk, opa! Dag opa!','dede','جد','dziadek','grandpa')]},
+ {id:'doen',name:'Doen',bg:'#FFE4C4',d:'M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 21l3.5-5 3 2 1.5-6 3 3h3M8.5 13.5l1.5-4.5 4-1',
+  tip:'Doe het samen en zeg wat je doet: “Springen! Hop hop hop!” Werkwoorden leert je kindje het best door het zelf te doen.',
+  w:[W('eet','','Kijk, eten! Hap hap, lekker.','yemek','يأكل','jeść','eat',0,{nl:'eten',vb:1}),
+     W('drinken','','Kijk, drinken! Slurp slurp.','içmek','يشرب','pić','drink',0,{vb:1}),
+     W('slapen','','Kijk, slapen! Sst, welterusten.','uyumak','ينام','spać','sleep',0,{vb:1}),
+     W('lopen','','Kijk, lopen! Stap, stap, stap.','yürümek','يمشي','chodzić','walk',0,{vb:1}),
+     W('zitten','','Kijk, zitten! Even lekker zitten.','oturmak','يجلس','siedzieć','sit',0,{vb:1}),
+     W('wassen','','Kijk, wassen! Handjes wassen, schoon!','yıkamak','يغسل','myć','wash',0,{vb:1}),
+     W('dansen','','Kijk, dansen! Draai maar rond.','dans etmek','يرقص','tańczyć','dance',0,{vb:1}),
+     W('springen','','Kijk, springen! Hop hop hop!','zıplamak','يقفز','skakać','jump',0,{vb:1}),
+     W('zwaaien','','Kijk, zwaaien! Dag dag!','el sallamak','يلوّح','machać','wave',0,{vb:1}),
+     W('knuffelen','','Kijk, knuffelen! Een dikke knuffel.','sarılmak','يعانق','przytulać','hug',0,{vb:1})]},
+ {id:'woordjes',name:'Kleine woordjes',bg:'#DFF0F6',d:'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01',
+  tip:'Gebruik deze woordjes de hele dag: “Meer?” “Op!” “Dag!” Maak er een gebaar bij, zoals zwaaien bij “dag”. Dan kan je kindje al meedoen voordat het praat.',
+  w:[W('dag','','Dag! Zwaai maar, dag dag!','hoşça kal','مع السلامة','pa pa','bye-bye',0,{np:1}),
+     W('hoi','','Hoi! Hallo, hoi!','merhaba','مرحبا','cześć','hi',0,{np:1}),
+     W('ja','','Ja! Knik maar, ja!','evet','نعم','tak','yes',0,{np:1}),
+     W('nee','','Nee! Schud maar, nee nee.','hayır','لا','nie','no',0,{np:1}),
+     W('meer','','Meer! Nog meer, alsjeblieft.','daha','المزيد','więcej','more',0,{np:1}),
+     W('op','','Op! Alles is op.','bitti','خلص','koniec','all gone',0,{np:1}),
+     W('weg','','Weg! Waar is het? Weg!','gitti','راح','nie ma','gone',0,{np:1}),
+     W('dankje','','Dank je! Dank je wel.','teşekkürler','شكرا','dziękuję','thank you',0,{nl:'dank je',np:1}),
+     W('au','','Au! Dat doet pijn. Kusje erop.','ay','آه','auć','ouch',0,{np:1}),
+     W('sst','','Sst! Stil maar, sst.','şşş','هس','ciii','shh',0,{np:1})]}
 ];
 T.forEach(t=>t.w.forEach(w=>{w.t=t}));
-const ALL=T.flatMap(t=>t.w);
+const BUILT=new Set(T.flatMap(t=>t.w).map(w=>w.id));
+/* eigen woorden: door de ouders toegevoegd, alleen op deze telefoon (IndexedDB) */
+const EIGEN={id:'eigen',name:'Eigen woorden',bg:'#ECE4F7',d:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z',
+  tip:'Zoek de dingen van jullie eigen woorden samen op in huis. Pak ze vast, wijs ze aan en zeg hoe ze heten.',w:[]};
+let ALL=[];
+const rebuild=()=>{EIGEN.w.forEach(w=>{w.t=EIGEN;w.own=1});ALL=[...T.flatMap(t=>t.w),...EIGEN.w]};
+rebuild();
+const byId=id=>ALL.find(w=>w.id===id);
+/* tekst van ouders: geen tekens die de opmaak kunnen breken */
+const clean=(s,max)=>String(s||'').replace(/'/g,'’').replace(/[<>&"`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,max);
 
 /* opslag: alleen op dit apparaat */
-let S={lang:'',min:5,sound:true,sfx:true,pics:'foto',mode:'stap',said:{},photos:{},log:[]};
+const DEF=()=>({lang:'',min:5,sound:true,sfx:true,pics:'foto',mode:'stap',said:{},photos:{},log:[],lessen:[],veeg:0});
+let S=DEF();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+if(!Array.isArray(S.lessen))S.lessen=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
@@ -320,7 +451,7 @@ const V={list:[],view:'welkom',theme:null,idx:0,step:0,back:'welkom',next:'thema
 
 /* stem en geluiden: opgenomen geluidsbestanden (stem Daantje, ElevenLabs).
    Ontbreekt een bestand, dan leest de stem van de telefoon de tekst voor. */
-const SFX=new Set(['appel','auto','baby','bal','blokken','boek','boot','bus','deur','eend','fiets','hand','hond','koe','lamp','melk','poes','tractor','trein','vis','vliegtuig','vogel']);
+const SFX=new Set(['appel','auto','baby','bal','blokken','boek','boot','bus','deur','eend','fiets','hand','hond','koe','lamp','melk','poes','tractor','trein','vis','vliegtuig','vogel','kip','paard','schaap','varken','muis','olifant','aap','leeuw','bad','telefoon','sleutel','regen','brandweerauto','politieauto','helikopter','motor','vrachtwagen','springen']);
 const LOF=['goedzo','knap','super'];
 const au=new Audio();au.preload='auto';
 const blobs=new Map();
@@ -358,24 +489,48 @@ const play=(items,done)=>{
 const V_=(file,text)=>({k:'v',src:'audio/nl/'+file+'.mp3',text,bcp:'nl-NL'});
 const sndOf=w=>SFX.has(w.id)?[{k:'s',src:'audio/sfx/'+w.id+'.mp3'}]:[];
 const say=text=>play([{k:'v',text,bcp:'nl-NL'}]);
-const myV=w=>OWN.has(w.id)?{k:'v',src:OWN.get(w.id),text:w.nl,bcp:'nl-NL'}:V_(w.id,w.nl);
-const sayWord=w=>{const l=[myV(w),...sndOf(w)];if(S.lang&&w[S.lang])l.push({k:'v',text:w[S.lang],bcp:LANGS[S.lang][2]});play(l)};
+const zinOf=w=>w.zin||`Kijk, ${dn(w)}!`;
+/* welk geluid bij een woord: eigen opname, de stem van de app, of (bij eigen woorden) de stem van de telefoon */
+const vClip=(w,k='')=>{
+  const text={'':w.nl,zin:zinOf(w).replace('…',','),vraag:vraag(w),dat:isDat(w)}[k];
+  const mine=key=>({k:'v',src:OWN.get(key),text,bcp:'nl-NL'});
+  if(!k&&OWN.has(w.id))return mine(w.id);
+  if(w.own){if(k==='vraag'&&OWN.has(w.id+'#vraag'))return mine(w.id+'#vraag');
+    if(k==='dat'&&OWN.has(w.id))return mine(w.id);
+    return{k:'v',text,bcp:'nl-NL'}}
+  return V_(k?w.id+'-'+k:w.id,text)};
+const sayWord=w=>{const l=[vClip(w),...sndOf(w)];if(S.lang&&w[S.lang])l.push({k:'v',text:w[S.lang],bcp:LANGS[S.lang][2]});play(l)};
 const dn=w=>(w.de?w.de+' ':'')+w.nl;
 const naam=w=>dn(w)[0].toUpperCase()+dn(w).slice(1);
-const vraag=w=>`Waar ${w.mv?'zijn':'is'} ${dn(w)}?`;
-const isDat=w=>`Dat ${w.mv?'zijn':'is'} ${dn(w)}!`;
+const vraag=w=>w.vb?`Wie is aan het ${w.nl}?`:`Waar ${w.mv?'zijn':'is'} ${dn(w)}?`;
+const isDat=w=>w.vb?`Die is aan het ${w.nl}!`:`Dat ${w.mv?'zijn':'is'} ${dn(w)}!`;
 
 /* eigen stem: opnames van de ouder, alleen op deze telefoon (IndexedDB) */
-const OWN=new Map();
-const idb=()=>new Promise((ok,no)=>{if(!('indexedDB' in window))return no();const r=indexedDB.open('wijszeg',1);
-  r.onupgradeneeded=()=>r.result.createObjectStore('stem');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-const dbDo=(mode,f)=>idb().then(db=>new Promise((ok,no)=>{const t=db.transaction('stem',mode);const st=t.objectStore('stem');const res=f(st);
-  t.oncomplete=()=>ok(res&&res.result);t.onerror=()=>no(t.error)}));
-const loadOwn=()=>idb().then(db=>new Promise(ok=>{const t=db.transaction('stem','readonly');const c=t.objectStore('stem').openCursor();
-  c.onsuccess=()=>{const k=c.result;if(k){if(k.value instanceof Blob)OWN.set(k.key,URL.createObjectURL(k.value));k.continue()}else ok()};c.onerror=()=>ok()})).catch(()=>{});
-const putOwn=(id,blob)=>dbDo('readwrite',st=>st.put(blob,id)).then(()=>{if(OWN.has(id))URL.revokeObjectURL(OWN.get(id));OWN.set(id,URL.createObjectURL(blob))});
-const delOwn=id=>dbDo('readwrite',st=>st.delete(id)).catch(()=>{}).then(()=>{if(OWN.has(id))URL.revokeObjectURL(OWN.get(id));OWN.delete(id)});
-const clearOwn=()=>dbDo('readwrite',st=>st.clear()).catch(()=>{}).then(()=>{OWN.forEach(u=>URL.revokeObjectURL(u));OWN.clear()});
+const OWN=new Map(); // opnames: id (of id#vraag) → adres van het geluid
+const PH=new Map();  // eigen foto's: id → adres van de foto
+const STORES=['stem','foto','woord'];
+let DB=null;
+const db=()=>DB||(DB=new Promise((ok,no)=>{if(!('indexedDB' in window))return no(new Error('geen opslag'));const r=indexedDB.open('wijszeg',2);
+  r.onupgradeneeded=()=>STORES.forEach(n=>{if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n)});
+  r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}).catch(e=>{DB=null;throw e}));
+const dbDo=(store,mode,f)=>db().then(d=>new Promise((ok,no)=>{const t=d.transaction(store,mode);const res=f(t.objectStore(store));
+  t.oncomplete=()=>ok(res&&res.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)}));
+const dbAll=store=>db().then(d=>new Promise(ok=>{const out=[];const c=d.transaction(store,'readonly').objectStore(store).openCursor();
+  c.onsuccess=()=>{const k=c.result;if(k){out.push([k.key,k.value]);k.continue()}else ok(out)};c.onerror=()=>ok(out)})).catch(()=>[]);
+const urlPut=(M,store)=>(id,blob)=>dbDo(store,'readwrite',st=>st.put(blob,id)).then(()=>{if(M.has(id))URL.revokeObjectURL(M.get(id));M.set(id,URL.createObjectURL(blob))});
+const urlDel=(M,store)=>id=>dbDo(store,'readwrite',st=>st.delete(id)).catch(()=>{}).then(()=>{if(M.has(id))URL.revokeObjectURL(M.get(id));M.delete(id)});
+const putOwn=urlPut(OWN,'stem'),delOwn=urlDel(OWN,'stem'),putPhoto=urlPut(PH,'foto'),delPhoto=urlDel(PH,'foto');
+/* oude eigen foto's stonden in localStorage: verhuizen naar IndexedDB (meer ruimte) */
+const migrate=async()=>{const ids=Object.keys(S.photos||{});if(!ids.length)return;
+  for(const id of ids){try{const b=await(await fetch(S.photos[id])).blob();await putPhoto(id,b);delete S.photos[id]}catch(e){}}
+  save()};
+const loadOwn=()=>Promise.all([
+  dbAll('stem').then(r=>r.forEach(([k,v])=>{if(v instanceof Blob)OWN.set(k,URL.createObjectURL(v))})),
+  dbAll('foto').then(r=>r.forEach(([k,v])=>{if(v instanceof Blob)PH.set(k,URL.createObjectURL(v))})),
+  dbAll('woord').then(r=>{EIGEN.w=r.map(([k,v])=>v).filter(v=>v&&v.id&&v.nl).sort((a,b)=>(a.at||0)-(b.at||0));rebuild()})
+]).then(migrate).catch(()=>{});
+const clearOwn=()=>Promise.all(STORES.map(n=>dbDo(n,'readwrite',st=>st.clear()).catch(()=>{}))).then(()=>{
+  OWN.forEach(u=>URL.revokeObjectURL(u));OWN.clear();PH.forEach(u=>URL.revokeObjectURL(u));PH.clear();EIGEN.w=[];rebuild()});
 let REC=null; // {id, mr, stream, timer}
 const recStop=()=>{if(!REC)return;clearTimeout(REC.timer);try{if(REC.mr.state!=='inactive')REC.mr.stop()}catch(e){}};
 const recStart=async id=>{
@@ -406,22 +561,32 @@ const I={bubble:'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',back:'M1
  heart:'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',check:'M5 12l5 5 9-10',next:'M9 6l6 6-6 6',
  moon:'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5zM17 3v3M15.5 4.5h3',home:'M3 11l9-7 9 7M5 10v10h14V10',
  bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',shield:'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4',
- people:'M9 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M17 8a2 2 0 1 0 0 4a2 2 0 1 0 0-4M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2 1.3-4 3-4s3 2 3 4'};
+ people:'M9 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M17 8a2 2 0 1 0 0 4a2 2 0 1 0 0-4M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2 1.3-4 3-4s3 2 3 4',
+ list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',pen:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',plus:'M12 5v14M5 12h14',
+ camera:'M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7'};
 
-const theme=()=>T.find(t=>t.id===V.theme)||T[0];
+const lesTheme=id=>{const l=S.lessen.find(x=>x.id===id);if(!l)return null;
+  return{id:'les:'+id,name:l.name,bg:'#F6EBDD',les:1,w:l.ids.map(byId).filter(Boolean),
+    tip:'Zoek de dingen uit deze les samen op, in huis of buiten. Wijs ze aan en zeg hoe ze heten.'}};
+const theme=()=>{const v=V.theme||'';return(v.startsWith('les:')?lesTheme(v.slice(4)):v==='eigen'?EIGEN:T.find(t=>t.id===v))||T[0]};
+const themes=()=>EIGEN.w.length?[...T,EIGEN]:T;
 const list=()=>V.list&&V.list.length?V.list:theme().w.map(w=>w.id);
-const cur=()=>ALL.find(w=>w.id===list()[V.idx])||theme().w[0];
+const cur=()=>byId(list()[V.idx])||theme().w[0]||ALL[0];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // Ingebouwde foto's (img/<id>-a.jpg en -b.jpg). Per woord wisselt de app tussen de varianten,
 // zodat je kindje leert dat 'bal' niet maar één bal is. Een eigen foto gaat altijd voor.
-const FOTO_V={neus:'b',oog:'a'},NO_FOTO=new Set(['buik','mama','papa','oma','opa']);
+const FOTO_V={neus:'b',oog:'a',ster:'b',vinger:'a',au:'a',meer:'a'},NO_FOTO=new Set(['buik','mama','papa','oma','opa']);
 let phv={};
-const fotoOf=id=>{if(S.pics!=='foto'||NO_FOTO.has(id))return'';
+const fotoOf=(id,force)=>{if(!BUILT.has(id)||NO_FOTO.has(id)||(S.pics!=='foto'&&!force))return'';
   if(!phv[id]){const v=FOTO_V[id]||'ab';phv[id]=v[Math.floor(Math.random()*v.length)]}
   return'img/'+id+'-'+phv[id]+'.jpg'};
-const srcOf=id=>S.photos[id]||fotoOf(id);
-const imgFor=(id,alt='')=>{const s=srcOf(id);return s?`<img src="${s}" alt="${alt}">`:art(id)};
+// Woorden zonder tekening tonen ook bij 'Tekeningen' de foto. Eigen woorden zonder foto tonen het woord.
+const srcOf=id=>PH.get(id)||S.photos[id]||fotoOf(id,!ART[id]);
+const imgFor=(id,alt='')=>{const s=srcOf(id);if(s)return`<img src="${s}" alt="${alt}">`;if(ART[id])return art(id);
+  const w=byId(id);return`<span class="txt">${w?w.nl:''}</span>`};
 const imgOf=w=>imgFor(w.id);
+const fs=(w,max)=>Math.min(max,Math.floor(560/Math.max(1,w.nl.length)));
+const opTxt=w=>w.vb?'‘'+w.nl+'’':dn(w);
 const tapPic=(w,cls='',st='')=>`<button class="pic tap ${cls}" style="background:${w.t.bg};${st}" data-a="name" aria-label="${w.nl}, tik om te horen">${imgOf(w)}<span class="hint">${ic(I.sound,'#26252B',20)}</span></button>`;
 const pic=(w,cls='',st='')=>`<div class="pic ${cls}" style="background:${w.t?w.t.bg:theme().bg};${st}">${imgFor(w.id,w.nl)}</div>`;
 const langTxt=()=>S.lang?'Nederlands + '+LANGS[S.lang][0]:'Alleen Nederlands';
@@ -474,51 +639,58 @@ thema:()=>`<div class="scr nav">
     <button class="chip" data-a="sheet" data-v="min">${ic(I.clock,'#2F6F6B',18)}${S.min} minuten</button>
     <button class="chip" data-a="sheet" data-v="mode">${ic(S.mode==='tik'?I.point:I.grid,'#2F6F6B',18)}${S.mode==='tik'?'Tik en luister':'Stap voor stap'}</button>
   </div>
-  <div class="grid">${T.map(t=>`<button class="tile" style="background:${t.bg}" data-a="theme" data-v="${t.id}">
-    <i>${ic(t.d,'#26252B',28,1.9)}</i><span><b>${t.name}</b><small>${t.w.slice(0,3).map(w=>w.nl).join(', ')} …</small></span></button>`).join('')}</div>
+  <div class="grid">${themes().map(t=>`<button class="tile" style="background:${t.bg}" data-a="theme" data-v="${t.id}">
+    <i>${ic(t.d,'#26252B',28,1.9)}</i><span><b>${t.name}</b><small>${t.w.slice(0,3).map(w=>w.nl).join(', ')}${t.w.length>3?' …':''}</small></span></button>`).join('')}</div>
+  <h2 class="sect">Mijn lessen</h2>
+  <div class="grid">${S.lessen.map(l=>{const ws=l.ids.map(byId).filter(Boolean);return`<div class="lt">
+    <button class="tile" style="background:#F6EBDD" data-a="les" data-v="${l.id}"><i>${ic(I.list,'#26252B',28,1.9)}</i><span><b style="padding-right:30px">${l.name}</b><small>${ws.length} woorden: ${ws.slice(0,3).map(w=>w.nl).join(', ')}${ws.length>3?' …':''}</small></span></button>
+    <button class="edit" data-a="lesEdit" data-v="${l.id}" aria-label="Les ${l.name} aanpassen">${ic(I.pen,'#26252B',18)}</button></div>`}).join('')}
+    <button class="tile add" data-a="lesNew"><i>${ic(I.plus,'#2F6F6B',28,2.2)}</i><span><b>Les maken</b><small>Kies zelf de woorden</small></span></button></div>
   ${navBar('thema')}
 </div>`,
 
 spel:()=>{
-  const w=cur(),n=list().length;
-  const dots=[0,1,2].map(i=>`<i class="${i===V.step?'cur':i<V.step?'on':''}"></i>`).join('');
+  const w=cur(),n=list().length,ns=w.np?2:3;
+  const dots=[...Array(ns)].map((_,i)=>`<i class="${i===V.step?'cur':i<V.step?'on':''}"></i>`).join('');
   const top=`<div class="top"><button class="round" data-a="stop" aria-label="Stoppen (met ouderslot)">${ic(I.x,'var(--muted)',20,2.2)}</button>
-    <div class="steps" role="img" aria-label="Stap ${V.step+1} van 3">${dots}</div><span class="count">${V.idx+1}/${n}</span></div>`;
-  if(V.step===0)return`<div class="scr" style="gap:16px;padding-left:20px;padding-right:20px">${top}
-    <button class="tip" data-a="zin">${ic(I.bubble,'#fff',22)}<span><small>Benoemen · zeg het samen</small><b>“${w.zin}”</b></span></button>
-    ${tapPic(w,'big')}
-    <div class="word"><b>${w.nl}</b><button class="say" data-a="speak" aria-label="Luister naar het woord">${ic(I.sound,'#fff',34)}</button></div>
+    <div class="steps" role="img" aria-label="Stap ${V.step+1} van ${ns}">${dots}</div><span class="count">${V.idx+1}/${n}</span></div>`;
+  const hint=t=>S.veeg<6?`<p class="veeg"><i aria-hidden="true">←</i>${t}</p>`:'';
+  const wrap=b=>`<div class="scr swipe" style="gap:16px;padding-left:20px;padding-right:20px">${top}<div id="sw">${b}</div></div>`;
+  if(V.step===0)return wrap(`
+    <button class="tip" data-a="zin">${ic(I.bubble,'#fff',22)}<span><small>Benoemen · zeg het samen</small><b>“${zinOf(w)}”</b></span></button>
+    <div class="sqbox">${tapPic(w)}</div>
+    <div class="word"><b style="font-size:${fs(w,56)}px">${w.nl}</b></div>
     ${second(w)}
-    <button class="btn" data-a="next">Verder ${ic(I.next,'currentColor',20,2.2)}</button></div>`;
-  if(V.step===1)return`<div class="scr" style="gap:16px;padding-left:20px;padding-right:20px">${top}
+    ${hint('Veeg naar links voor verder')}`);
+  if(V.step===1)return wrap(`
     <div class="tip">${ic(I.mic,'#fff',22)}<span><small>Nazeggen · geef je kindje de tijd</small><b style="font-size:16px">Zeg rustig “${w.nl}” en wacht even. Een stukje van het woord of wijzen telt ook!</b></span></div>
-    ${tapPic(w,'','height:min(260px,32vh);flex:none')}
+    <div class="sqbox" style="flex:none;height:min(240px,25vh);min-height:0">${tapPic(w)}</div>
     <div class="wait">
-      <div class="word"><b style="font-size:48px">${w.nl}</b><button class="say sm" data-a="speak" aria-label="Luister naar het woord">${ic(I.sound,'#fff',28)}</button></div>
+      <div class="word"><b style="font-size:${fs(w,48)}px">${w.nl}</b></div>
       <div class="dots run" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i style="animation-delay:${i}s"></i>`).join('')}</div>
       <span id="waittxt" class="muted" style="font-size:14px;font-weight:600">Even wachten…</span>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <button class="btn go" data-a="gelukt">${ic(I.check,'#fff',22,2.4)}Gelukt!</button>
-      <div class="row2"><button class="btn" data-a="again">Nog een keer</button><button class="btn" data-a="skip">Overslaan</button></div>
-    </div></div>`;
-  const alt=ALL.find(x=>x.id===V.alt)||ALL[0];
+      <button class="btn" data-a="again">Nog een keer</button>
+      ${hint('Veeg naar links om over te slaan')}
+    </div>`);
+  const alt=byId(V.alt)||ALL[0];
   const opts=V.first?[w,alt]:[alt,w];
-  return`<div class="scr" style="gap:16px;padding-left:20px;padding-right:20px">${top}
+  return wrap(`
     <button class="tip" data-a="ask">${ic(I.point,'#fff',22)}<span><small>Aanwijzen · vraag het je kindje</small><b>“${vraag(w)}” Laat je kindje wijzen of tikken.</b></span></button>
     <div class="pair">${opts.map(o=>{
       const goed=V.ok&&o.id===w.id,mis=V.wrong===o.id;
       return`<button class="pic ${goed?'goed':''} ${mis?'mis':''}" style="background:${o.t.bg}" data-a="pick" data-v="${o.id}" aria-label="${o.nl}">
         ${imgFor(o.id)}
         ${goed?`<span class="badge">${ic(I.check,'#fff',30,2.6)}</span><span class="tag">${o.nl}</span>`:''}${mis?`<span class="tag">${o.nl}</span>`:''}</button>`}).join('')}</div>
-    <div class="card note muted">${ic(I.heart,'#2F6F6B',20)}<p>Er bestaat geen fout. Tikt je kindje op ${dn(alt)}? Zeg dan: “${isDat(alt)} ${vraag(w)}”</p></div>
-  </div>`;
+    <div class="card note muted">${ic(I.heart,'#2F6F6B',20)}<p>Er bestaat geen fout. Tikt je kindje op ${opTxt(alt)}? Zeg dan: “${isDat(alt)} ${vraag(w)}”</p></div>`);
 },
 
 bord:()=>{const t=theme();return`<div class="scr" style="gap:16px;padding-left:16px;padding-right:16px">
   <div class="top"><button class="round" data-a="stop" aria-label="Stoppen (met ouderslot)">${ic(I.x,'var(--muted)',20,2.2)}</button><b style="font-size:20px">${t.name}</b><span class="count"></span></div>
   <div class="tip">${ic(I.sound,'#fff',22)}<span><small>Tik en luister</small><b>Tik op een plaatje en hoor wat het is. Zeg het samen na!</b></span></div>
-  <div class="board">${t.w.map(w=>`<button class="cell" data-a="bordTap" data-v="${w.id}" aria-label="${w.nl}"><span class="pic" style="background:${t.bg}">${imgOf(w)}</span><b>${w.nl}</b>${S.lang&&w[S.lang]?`<small lang="${LANGS[S.lang][1]}" dir="auto">${w[S.lang]}</small>`:''}</button>`).join('')}</div>
+  <div class="board">${t.w.map(w=>`<button class="cell" data-a="bordTap" data-v="${w.id}" aria-label="${w.nl}"><span class="pic" style="background:${w.t.bg}">${imgOf(w)}</span><b>${w.nl}</b>${S.lang&&w[S.lang]?`<small lang="${LANGS[S.lang][1]}" dir="auto">${w[S.lang]}</small>`:''}</button>`).join('')}</div>
 </div>`},
 
 klaar:()=>{const t=theme();return`<div class="scr klaar" style="gap:24px;padding-top:calc(env(safe-area-inset-top) + 60px)">
@@ -537,7 +709,8 @@ ouders:()=>{
   const said=Object.entries(S.said).filter(([id])=>ALL.some(w=>w.id===id)).sort((a,b)=>b[1]-a[1]);
   const wk=new Date();wk.setDate(wk.getDate()-6);const from=wk.getFullYear()+'-'+String(wk.getMonth()+1).padStart(2,'0')+'-'+String(wk.getDate()).padStart(2,'0');
   const week=S.log.filter(d=>d>=from).length;
-  const nf=Object.keys(S.photos).length;
+  const nf=[...PH.keys()].filter(k=>BUILT.has(k)).length,ns=[...OWN.keys()].filter(k=>BUILT.has(k)).length;
+  const app1=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   const row=(a,v,label,val)=>`<button data-a="${a}" data-v="${v}"><span>${label}</span><span class="v">${val}${ic(I.next,'currentColor',18)}</span></button>`;
   return`<div class="scr nav" style="gap:18px">
   <div style="display:flex;flex-direction:column;gap:6px"><span class="label">Voor ouders</span><h1 style="font-size:28px">Wat jullie samen deden</h1></div>
@@ -550,14 +723,17 @@ ouders:()=>{
   <div class="card note" style="background:var(--sun)">${ic(I.bulb,'currentColor',24)}<div><b style="display:block;font-size:15px">Tip zonder scherm</b><span style="font-size:14px">${T[new Date().getDate()%T.length].tip}</span></div></div>
   <div class="list">
     ${row('sheet','lang','Talen',S.lang?'NL + '+LANGS[S.lang][0]:'Alleen NL')}
-    ${row('tab','fotos','Eigen foto’s',nf?nf+' van '+ALL.length:'Geen')}
-    ${row('tab','stem','Eigen stem',OWN.size?OWN.size+' van '+ALL.length:'Geen')}
+    ${row('tab','lessen','Mijn lessen',S.lessen.length||'Geen')}
+    ${row('tab','eigen','Eigen woorden',EIGEN.w.length||'Geen')}
+    ${row('tab','fotos','Eigen foto’s',nf?nf+' van '+BUILT.size:'Geen')}
+    ${row('tab','stem','Eigen stem',ns?ns+' van '+BUILT.size:'Geen')}
     ${row('sheet','min','Lengte van een sessie',S.min+' min')}
     ${row('sheet','pics','Plaatjes',S.pics==='foto'?'Echte foto’s':'Tekeningen')}
     ${row('sheet','sound','Stem van de app',S.sound?'Aan':'Uit')}
     ${row('sheet','sfx','Geluiden van dieren en dingen',S.sfx?'Aan':'Uit')}
     ${row('sheet','wis','Alles wissen','')}
   </div>
+  ${app1?'':`<div class="card note">${ic(I.home,'#2F6F6B',22)}<div><b style="display:block;font-size:15px">Zet de app op je beginscherm</b><span style="font-size:14px">Tik in Safari op Deel en kies ‘Zet op beginscherm’. Dan opent Wijs &amp; Zeg schermvullend en werkt vegen het best: in Safari kan een veeg vanaf de rand je terug laten gaan.</span></div></div>`}
   <div class="note muted" style="padding:0 4px;font-size:13px">${ic(I.shield,'#2F6F6B',20)}<span>Alles blijft op deze telefoon. Geen reclame, geen tracking.</span></div>
   ${navBar('ouders')}
 </div>`},
@@ -579,9 +755,56 @@ fotos:()=>`<div class="scr" style="gap:18px">
   ${V.msg?`<p class="msg">${V.msg}</p>`:''}
   ${T.map(t=>`<div class="card"><span class="label">${t.name}</span>${t.w.map(w=>`<div class="ph">
      <div class="pic" style="background:${t.bg}">${imgOf(w)}</div><b>${w.nl}</b>
-     <label>${S.photos[w.id]?'Andere':'Foto kiezen'}<input type="file" accept="image/*" data-photo="${w.id}"></label>
-     ${S.photos[w.id]?`<button data-a="delPhoto" data-v="${w.id}" aria-label="Foto van ${w.nl} wissen">Wis</button>`:''}</div>`).join('')}</div>`).join('')}
-</div>`
+     <label>${PH.has(w.id)?'Andere':'Foto kiezen'}<input type="file" accept="image/*" data-photo="${w.id}"></label>
+     ${PH.has(w.id)?`<button data-a="delPhoto" data-v="${w.id}" aria-label="Foto van ${w.nl} wissen">Wis</button>`:''}</div>`).join('')}</div>`).join('')}
+</div>`,
+
+lessen:()=>`<div class="scr" style="gap:18px">
+  <div class="top" style="justify-content:flex-start;gap:14px"><button class="round" data-a="tab" data-v="ouders" aria-label="Terug">${ic(I.back,'currentColor',22,2.2)}</button><h1 style="font-size:24px">Mijn lessen</h1></div>
+  <p class="muted">Maak een les met precies de woorden die nu belangrijk zijn voor jullie, bijvoorbeeld alles van het ontbijt. Je vindt je lessen bij <b>Spelen</b>, onder de thema’s.</p>
+  <button class="btn go" data-a="lesNew">${ic(I.plus,'#fff',22,2.4)}Nieuwe les</button>
+  ${S.lessen.length?`<div class="card">${S.lessen.map(l=>`<div class="ph"><div class="pic" style="background:#F6EBDD">${ic(I.list,'#26252B',28,1.9)}</div><b>${l.name}<small class="muted" style="display:block;font-size:13px;font-weight:600">${l.ids.filter(byId).length} woorden</small></b><button data-a="lesEdit" data-v="${l.id}">Aanpassen</button></div>`).join('')}</div>`:`<p class="muted">Nog geen lessen.</p>`}
+</div>`,
+
+les:()=>{const e=V.le,n=e.ids.length;return`<div class="scr" style="gap:18px;padding-bottom:0">
+  <div class="top" style="justify-content:flex-start;gap:14px"><button class="round" data-a="lesBack" aria-label="Terug">${ic(I.back,'currentColor',22,2.2)}</button><h1 style="font-size:24px">${e.id?'Les aanpassen':'Nieuwe les'}</h1></div>
+  <label class="field"><span>Naam van de les</span><input class="inp" data-in="lesname" value="${e.name}" placeholder="Bijvoorbeeld: Ontbijt" maxlength="30" autocomplete="off"></label>
+  <p class="muted">Tik de woorden aan die in deze les komen. Kies er minstens 2. Het beste werkt 4 tot 8 woorden: dan blijft het overzichtelijk voor je kindje.</p>
+  ${themes().map(t=>`<div class="card"><span class="label">${t.name}</span><div class="pick">${t.w.map(w=>{const on=e.ids.includes(w.id);return`<button class="pk ${on?'on':''}" data-a="lesTog" data-v="${w.id}" aria-pressed="${on}"><span class="pic" style="background:${t.bg}">${imgFor(w.id)}</span>${w.nl}<span class="ck">${ic(I.check,'#fff',16,3)}</span></button>`}).join('')}</div></div>`).join('')}
+  <div class="bar"><span id="lesCount" class="muted" style="font-size:15px;font-weight:700">${lesTxt(n)}</span>
+    <button id="saveBtn" class="btn go" data-a="lesSave" ${n<2?'disabled':''}>Les bewaren</button>
+    ${e.id?`<button class="btn link" data-a="sheet" data-v="lesDel">Les wissen</button>`:''}</div>
+</div>`},
+
+eigen:()=>`<div class="scr" style="gap:18px">
+  <div class="top" style="justify-content:flex-start;gap:14px"><button class="round" data-a="tab" data-v="ouders" aria-label="Terug">${ic(I.back,'currentColor',22,2.2)}</button><h1 style="font-size:24px">Eigen woorden</h1></div>
+  <p class="muted">Staat een woord dat jullie belangrijk vinden er niet in? Voeg het zelf toe, met een foto en als je wilt je eigen stem. Denk aan de naam van jullie huisdier, de knuffel of de juf. Eigen woorden staan bij <b>Spelen</b> en kun je in je lessen gebruiken.</p>
+  <button class="btn go" data-a="ewNew">${ic(I.plus,'#fff',22,2.4)}Nieuw woord</button>
+  ${EIGEN.w.length?`<div class="card">${EIGEN.w.map(w=>`<div class="ph"><div class="pic" style="background:${EIGEN.bg}">${imgFor(w.id)}</div><b>${dn(w)}</b><button data-a="ewEdit" data-v="${w.id}">Aanpassen</button></div>`).join('')}</div>`:`<p class="muted">Nog geen eigen woorden.</p>`}
+</div>`,
+
+woord:()=>{const e=V.ew,w=ewWord(),hasF=PH.has(e.id);
+  const recRow=(key,what)=>{const on=REC&&REC.id===key,has=OWN.has(key);return`<div class="ph own" style="border:0;padding:0">
+     <b style="font-size:15px">${on?'Neemt op…':has?what+' opgenomen':'Nog geen opname'}</b>
+     ${has&&!on?`<button data-a="ownPlay" data-v="${key}" aria-label="Luister">${ic(I.sound,'currentColor',20)}</button>`:''}
+     <button class="${on?'rec':''}" data-a="ownRec" data-v="${key}" ${has&&!on?'aria-label="Opnieuw opnemen"':''}>${on?'<i></i>Stop':has?ic(I.mic,'currentColor',20):'Opnemen'}</button>
+     ${has&&!on?`<button data-a="ownDel" data-v="${key}" aria-label="Opname wissen">Wis</button>`:''}</div>`};
+  return`<div class="scr" style="gap:20px;padding-bottom:0">
+  <div class="top" style="justify-content:flex-start;gap:14px"><button class="round" data-a="ewBack" aria-label="Terug">${ic(I.back,'currentColor',22,2.2)}</button><h1 style="font-size:24px">${e.isNew?'Nieuw woord':'Woord aanpassen'}</h1></div>
+  ${V.msg?`<p class="msg">${V.msg}</p>`:''}
+  <label class="field"><span>Woord</span><input class="inp" data-in="nl" value="${e.nl}" placeholder="Bijvoorbeeld: Pluis" maxlength="24" autocomplete="off" autocorrect="off"></label>
+  <div class="field"><span>Lidwoord</span><div class="chips">${[['de','de'],['het','het'],['','geen']].map(([v,l])=>`<button class="chip ${e.de===v?'on':''}" data-a="ewDe" data-v="${v}" aria-pressed="${e.de===v}">${l}</button>`).join('')}</div>
+    <small class="muted" style="font-size:14px">Kies ‘geen’ bij een naam, zoals Pluis of juf Anna.</small></div>
+  <div class="field"><span>Foto</span><div class="ph" style="border:0;padding:0">
+    <div class="pic big2" style="background:${EIGEN.bg}">${hasF?`<img src="${PH.get(e.id)}" alt="">`:ic(I.camera,'#5E5A66',44,1.6)}</div>
+    <label>${hasF?'Andere foto':'Foto maken of kiezen'}<input type="file" accept="image/*" data-ewphoto="1"></label></div></div>
+  <div class="field"><span>Jouw stem</span><small class="muted" style="font-size:14px">Zeg het woord rustig en duidelijk. Zonder opname leest de telefoon het woord voor.</small>${recRow(e.id,'Woord')}</div>
+  <label class="field"><span>Zin om samen te zeggen <small class="muted" style="font-weight:600">(mag leeg)</small></span><input class="inp" data-in="zin" value="${e.zin}" placeholder="${zinOf(w)}" maxlength="60" autocomplete="off"></label>
+  <div class="field"><span>Vraag bij aanwijzen <small class="muted" style="font-weight:600">(mag leeg)</small></span><small class="muted" style="font-size:14px">De app vraagt: “${vraag(w)}” Neem die vraag op als je wilt dat je kindje jouw stem hoort.</small>${recRow(e.id+'#vraag','Vraag')}</div>
+  <div class="bar"><span id="ewHint" class="muted" style="font-size:14px;font-weight:700">${ewHint()}</span>
+    <button id="saveBtn" class="btn go" data-a="ewSave" ${ewOk()?'':'disabled'}>Woord bewaren</button>
+    ${e.isNew?'':`<button class="btn link" data-a="sheet" data-v="ewDel">Woord wissen</button>`}</div>
+</div>`}
 };
 
 const SHEETS={
@@ -591,13 +814,17 @@ const SHEETS={
    ${[3,5,10].map(m=>`<button class="opt ${S.min===m?'on':''}" data-a="setMin" data-v="${m}">${m} minuten${S.min===m?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  sound:()=>`<h2>Stem van de app</h2><p class="muted" style="font-size:15px">Een warme, rustige stem leest de woorden voor als je op een plaatje of de luidspreker tikt, en reageert bij het aanwijzen.</p>
    ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.sound===v?'on':''}" data-a="setSound" data-v="${v}">${l}${+S.sound===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
- pics:()=>`<h2>Plaatjes</h2><p class="muted" style="font-size:15px">Echte foto’s helpen je kindje om het woord terug te vinden in het echt. Bij elk woord zijn er twee foto’s die afwisselen. Eigen foto’s gaan altijd voor.</p>
+ pics:()=>`<h2>Plaatjes</h2><p class="muted" style="font-size:15px">Echte foto’s helpen je kindje om het woord terug te vinden in het echt. Bij de meeste woorden zijn er twee foto’s die afwisselen. Eigen foto’s gaan altijd voor. Woorden zonder tekening tonen ook bij ‘Tekeningen’ een foto.</p>
    ${[['foto','Echte foto’s'],['teken','Tekeningen']].map(([v,l])=>`<button class="opt ${S.pics===v?'on':''}" data-a="setPics" data-v="${v}">${l}${S.pics===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  sfx:()=>`<h2>Geluiden</h2><p class="muted" style="font-size:15px">Na het woord hoor je het geluid erbij: de poes miauwt, de auto toetert, de trein zegt tsjoek-tsjoek.</p>
    ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.sfx===v?'on':''}" data-a="setSfx" data-v="${v}">${l}${+S.sfx===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  mode:()=>`<h2>Spelvorm</h2>
    ${[['stap','Stap voor stap','Per woord: benoemen, nazeggen en aanwijzen.'],['tik','Tik en luister','Alle plaatjes van een thema. Tik er vrij op en hoor de naam.']].map(([k,l,u])=>`<button class="opt ${S.mode===k?'on':''}" data-a="setMode" data-v="${k}"><span><b style="display:block">${l}</b><small class="muted" style="font-size:14px;font-weight:600">${u}</small></span>${S.mode===k?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
- wis:()=>`<h2>Alles wissen?</h2><p class="muted" style="font-size:15px">De gezegde woorden, de foto’s, je opnames en de instellingen worden van deze telefoon gewist. Dit kun je niet terugdraaien.</p>
+ lesDel:()=>`<h2>Les wissen?</h2><p class="muted" style="font-size:15px">Alleen de les verdwijnt. De woorden blijven gewoon in de app.</p>
+   <button class="btn go" data-a="lesDelOk">Ja, les wissen</button><button class="btn" data-a="close">Nee, toch niet</button>`,
+ ewDel:()=>`<h2>Woord wissen?</h2><p class="muted" style="font-size:15px">De foto en je opnames van dit woord worden ook gewist, en het woord verdwijnt uit je lessen.</p>
+   <button class="btn go" data-a="ewDelOk">Ja, woord wissen</button><button class="btn" data-a="close">Nee, toch niet</button>`,
+ wis:()=>`<h2>Alles wissen?</h2><p class="muted" style="font-size:15px">De gezegde woorden, je lessen, je eigen woorden, de foto’s, je opnames en de instellingen worden van deze telefoon gewist. Dit kun je niet terugdraaien.</p>
    <button class="btn go" data-a="wisOk">Ja, alles wissen</button><button class="btn" data-a="close">Nee, toch niet</button>`
 };
 
@@ -612,7 +839,25 @@ const render=()=>{
   if(V.view==='spel'&&V.step===1)later(()=>{const e=document.getElementById('waittxt');if(e)e.textContent='Zegt je kindje iets? Tik op ‘Gelukt!’'},5200);
 };
 const go=v=>{if(REC&&v!=='stem')recStop();if(v==='home')phv={};V.view=v;V.sheet=null;V.msg='';render();window.scrollTo(0,0)};
-const toPoint=()=>{const t=theme(),w=cur();const others=t.w.filter(x=>x.id!==w.id);V.alt=others[Math.floor(Math.random()*others.length)].id;V.first=Math.random()<.5;V.wrong=null;V.ok=false;V.step=2;render()};
+/* aanwijzen: een tweede plaatje uit dezelfde les of hetzelfde thema. Kleine woordjes (np) wijs je niet aan. */
+const pointable=(a,w)=>a.filter(x=>x.id!==w.id&&!x.np);
+const toPoint=()=>{const w=cur();if(w.np)return advance();
+  let pool=pointable(theme().w,w);if(!pool.length)pool=pointable(w.t.w,w);
+  if(!pool.length)return advance();
+  const same=pool.filter(x=>!!x.vb===!!w.vb);if(same.length)pool=same;
+  V.alt=pool[Math.floor(Math.random()*pool.length)].id;V.first=Math.random()<.5;V.wrong=null;V.ok=false;V.step=2;render()};
+/* vegen: naar links = verder, naar rechts = terug */
+const swipe=dir=>{
+  if(V.view!=='spel'||V.sheet)return;
+  if(S.veeg<6){S.veeg++;save()}
+  if(dir<0){if(V.step===0)ACT.next();else if(V.step===1)ACT.skip();else advance()}
+  else if(V.step>0){V.step--;V.ok=false;V.wrong=null;render()}
+  else if(V.idx>0){V.idx--;V.step=0;V.ok=false;V.wrong=null;render()}};
+const lesTxt=n=>n===0?'Nog geen woorden gekozen':n===1?'1 woord gekozen. Kies er nog 1.':n>8?`${n} woorden. Veel voor één keer, maar het mag.`:`${n} woorden gekozen`;
+const ewWord=()=>{const e=V.ew;return{id:e.id,nl:clean(e.nl,24)||'…',de:e.de,zin:clean(e.zin,60),own:1,t:EIGEN}};
+const ewOk=()=>!!(V.ew&&clean(V.ew.nl,24)&&PH.has(V.ew.id));
+const ewHint=()=>!V.ew?'':!clean(V.ew.nl,24)&&!PH.has(V.ew.id)?'Vul het woord in en kies een foto.':!clean(V.ew.nl,24)?'Vul het woord in.':!PH.has(V.ew.id)?'Kies nog een foto.':'Klaar om te bewaren.';
+const ewClean=id=>Promise.all([delOwn(id),delOwn(id+'#vraag'),delPhoto(id)]);
 const advance=()=>{
   V.idx++;V.step=0;V.ok=false;V.wrong=null;
   if(V.idx>=list().length||Date.now()-V.start>S.min*60000)finish();else render();
@@ -624,14 +869,38 @@ const ACT={
  begin:()=>{V.back='welkom';V.next='thema';go('slot')},
  back:()=>go(V.back||'welkom'),
  tab:v=>go(v),
- theme:v=>{V.theme=v;V.idx=0;V.step=0;V.start=Date.now();V.list=shuffle(theme().w.map(w=>w.id)).slice(0,4);go(S.mode==='tik'?'bord':'spel')},
+ theme:v=>{V.theme=v;V.idx=0;V.step=0;V.start=Date.now();V.list=shuffle(theme().w.map(w=>w.id)).slice(0,4);if(!V.list.length)return;go(S.mode==='tik'?'bord':'spel')},
+ les:v=>{V.theme='les:'+v;const t=lesTheme(v);if(!t||!t.w.length)return ACT.lesEdit(v);V.idx=0;V.step=0;V.start=Date.now();V.list=shuffle(t.w.map(w=>w.id));go(S.mode==='tik'?'bord':'spel')},
+ lesNew:()=>{V.le={id:null,name:'',ids:[]};V.leBack=V.view;go('les')},
+ lesEdit:v=>{const l=S.lessen.find(x=>x.id===v);if(!l)return;V.le={id:l.id,name:l.name,ids:l.ids.filter(byId)};V.leBack=V.view;go('les')},
+ lesBack:()=>{V.le=null;go(V.leBack||'thema')},
+ lesTog:(v,b)=>{const e=V.le;const i=e.ids.indexOf(v);if(i<0)e.ids.push(v);else e.ids.splice(i,1);
+   const on=i<0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+   document.getElementById('lesCount').textContent=lesTxt(e.ids.length);document.getElementById('saveBtn').disabled=e.ids.length<2},
+ lesSave:()=>{const e=V.le;if(!e||e.ids.length<2)return;const name=clean(e.name,30)||'Les '+(S.lessen.length+1);
+   if(e.id){const l=S.lessen.find(x=>x.id===e.id);if(l){l.name=name;l.ids=[...e.ids]}}
+   else S.lessen.push({id:Date.now().toString(36),name,ids:[...e.ids]});
+   save();V.le=null;go(V.leBack||'thema')},
+ lesDelOk:()=>{if(V.le&&V.le.id)S.lessen=S.lessen.filter(x=>x.id!==V.le.id);save();V.le=null;go(V.leBack||'thema')},
+ ewNew:()=>{V.ew={id:'e'+Date.now().toString(36),nl:'',de:'de',zin:'',isNew:true};go('woord')},
+ ewEdit:v=>{const w=byId(v);if(!w)return;V.ew={id:w.id,nl:w.nl,de:w.de||'',zin:w.zin||'',at:w.at,isNew:false};go('woord')},
+ ewDe:v=>{V.ew.de=v;render()},
+ ewBack:()=>{const e=V.ew;recStop();if(e&&e.isNew)ewClean(e.id);V.ew=null;go('eigen')},
+ ewSave:()=>{const e=V.ew;if(!ewOk())return;
+   const rec={id:e.id,nl:clean(e.nl,24),de:e.de,zin:clean(e.zin,60),at:e.at||Date.now()};
+   dbDo('woord','readwrite',st=>st.put(rec,e.id)).then(()=>{
+     const i=EIGEN.w.findIndex(x=>x.id===e.id);if(i<0)EIGEN.w.push(rec);else EIGEN.w[i]=rec;rebuild();V.ew=null;go('eigen')})
+   .catch(()=>{V.msg='Het woord kon niet worden bewaard op deze telefoon.';render()})},
+ ewDelOk:()=>{const id=V.ew&&V.ew.id;if(!id)return;
+   dbDo('woord','readwrite',st=>st.delete(id)).catch(()=>{}).then(()=>ewClean(id)).then(()=>{
+     EIGEN.w=EIGEN.w.filter(x=>x.id!==id);rebuild();S.lessen.forEach(l=>{l.ids=l.ids.filter(x=>x!==id)});delete S.said[id];save();V.ew=null;go('eigen')})},
  name:(v,b)=>{sayWord(cur());hop(b)},
  bordTap:(v,b)=>{const w=ALL.find(x=>x.id===v);if(!w)return;sayWord(w);hop(b.querySelector('.pic'))},
  setMode:v=>{S.mode=v;save();V.sheet=null;render()},
  stop:()=>{V.back=V.view;V.next='thema';go('slot')},
- zin:()=>{const w=cur();play([V_(w.id+'-zin',w.zin.replace('…',','))])},
+ zin:()=>play([vClip(cur(),'zin')]),
  speak:()=>sayWord(cur()),
- ask:()=>{const w=cur();play([V_(w.id+'-vraag',vraag(w))])},
+ ask:()=>play([vClip(cur(),'vraag')]),
  next:()=>{V.step=1;render()},
  gelukt:()=>{const w=cur();S.said[w.id]=(S.said[w.id]||0)+1;save();toPoint()},
  again:()=>{sayWord(cur());render()},
@@ -640,8 +909,8 @@ const ACT={
    if(V.ok)return;const w=cur();
    if(v===w.id){V.ok=true;V.wrong=null;render();
      let gone=false;const adv=()=>{if(gone)return;gone=true;if(V.view==='spel'&&V.ok&&cur()===w)advance()};
-     play([V_('lof-'+LOF[Math.floor(Math.random()*LOF.length)],'Ja!'),V_(w.id+'-dat',isDat(w)),...sndOf(w)],()=>later(adv,700));later(adv,9000)}
-   else{V.wrong=v;render();const o=ALL.find(x=>x.id===v);play([V_(o.id+'-dat',isDat(o)),V_(w.id+'-vraag',vraag(w))])}
+     play([V_('lof-'+LOF[Math.floor(Math.random()*LOF.length)],'Ja!'),vClip(w,'dat'),...sndOf(w)],()=>later(adv,700));later(adv,9000)}
+   else{V.wrong=v;render();const o=byId(v);if(o)play([vClip(o,'dat'),vClip(w,'vraag')])}
  },
  toOuders:()=>{V.back='klaar';V.next='ouders';go('slot')},
  afsluiten:()=>go('welkom'),
@@ -652,34 +921,55 @@ const ACT={
  setSound:v=>{S.sound=v==='1';save();V.sheet=null;render()},
  setPics:v=>{S.pics=v;save();V.sheet=null;render()},
  setSfx:v=>{S.sfx=v==='1';save();V.sheet=null;render()},
- delPhoto:v=>{delete S.photos[v];save();render()},
+ delPhoto:v=>{delete S.photos[v];save();delPhoto(v).then(render)},
  ownRec:v=>recStart(v),
  ownPlay:v=>{if(OWN.has(v))play([{k:'v',src:OWN.get(v)}])},
  ownDel:v=>{delOwn(v).then(render)},
- wisOk:()=>{clearOwn();S={lang:'',min:5,sound:true,sfx:true,pics:'foto',mode:'stap',said:{},photos:{},log:[]};try{localStorage.removeItem(KEY)}catch(e){}V.sheet=null;render()}
+ wisOk:()=>{S=DEF();try{localStorage.removeItem(KEY)}catch(e){}V.sheet=null;clearOwn().then(render)}
 };
+let swAt=0,sw=null;
 app.addEventListener('click',e=>{
+  if(Date.now()-swAt<450){e.preventDefault();return}
   const b=e.target.closest('[data-a]');if(!b)return;
   if(b.classList.contains('veil')&&e.target!==b)return;
   const f=ACT[b.dataset.a];if(f)f(b.dataset.v,b);
 });
 
-/* eigen foto's: verkleinen en op dit apparaat bewaren */
+/* eigen foto's: verkleinen en op dit apparaat bewaren (IndexedDB) */
 const shrink=async file=>{
   const url=URL.createObjectURL(file);
   try{const img=new Image();img.src=url;await img.decode();
-    const s=Math.min(1,640/Math.max(img.naturalWidth,img.naturalHeight));
+    const s=Math.min(1,800/Math.max(img.naturalWidth,img.naturalHeight));
     const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
-    c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78)}
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('foto')),'image/jpeg',.8))}
   finally{URL.revokeObjectURL(url)}
 };
 app.addEventListener('change',async e=>{
-  const id=e.target.dataset?.photo;if(!id||!e.target.files[0])return;
-  try{const old=S.photos[id];S.photos[id]=await shrink(e.target.files[0]);
-    if(save())V.msg='';else{if(old)S.photos[id]=old;else delete S.photos[id];V.msg='De telefoon heeft geen ruimte meer voor deze foto. Wis eerst een andere foto.'}}
-  catch(err){V.msg='Deze foto kon niet worden geopend. Probeer een andere.'}
+  const el=e.target,f=el.files&&el.files[0];if(!f)return;
+  const id=el.dataset.photo||(el.dataset.ewphoto&&V.ew&&V.ew.id);if(!id)return;
+  let b;try{b=await shrink(f)}catch(err){V.msg='Deze foto kon niet worden geopend. Probeer een andere.';render();return}
+  try{await putPhoto(id,b);if(S.photos[id]){delete S.photos[id];save()}V.msg=''}
+  catch(err){V.msg='De foto kon niet worden bewaard. Misschien is de telefoon vol.'}
   render();
 });
+/* typen: bewaren zonder opnieuw te tekenen, zodat het toetsenbord blijft staan */
+app.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;
+  if(k==='lesname'&&V.le)V.le.name=e.target.value;
+  if((k==='nl'||k==='zin')&&V.ew){V.ew[k]=e.target.value;
+    const sb=document.getElementById('saveBtn');if(sb)sb.disabled=!ewOk();const h=document.getElementById('ewHint');if(h)h.textContent=ewHint()}});
+/* vegen in het spel: het plaatje schuift een stukje mee */
+app.addEventListener('pointerdown',e=>{if(V.view!=='spel'||V.sheet||!e.isPrimary)return;sw={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,on:false}});
+app.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+  if(!sw.on&&Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.3)sw.on=true;
+  if(sw.on){const el=document.getElementById('sw');if(el){el.classList.add('drag');el.style.transform=`translateX(${Math.round(dx*.35)}px)`}}});
+const swEnd=e=>{if(!sw||e.pointerId!==sw.id)return;const s0=sw;sw=null;const dx=e.clientX-s0.x,dy=e.clientY-s0.y;
+  const el=document.getElementById('sw');if(el){el.classList.remove('drag');el.style.transform=''}
+  if(!s0.on)return;swAt=Date.now();
+  if(e.type==='pointerup'&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3&&Date.now()-s0.t<1500)swipe(dx<0?-1:1)};
+app.addEventListener('dragstart',e=>{if(V.view==='spel')e.preventDefault()});
+app.addEventListener('pointerup',swEnd);app.addEventListener('pointercancel',swEnd);
+addEventListener('keydown',e=>{if(V.view==='spel'&&!V.sheet&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();swipe(e.key==='ArrowLeft'?-1:1)}});
 
 /* ouderslot: 3 seconden vasthouden, met twee vingers op een touchscreen */
 function bindSlot(){
@@ -699,7 +989,7 @@ function bindSlot(){
 }
 
 render();
-loadOwn().then(()=>{if(OWN.size&&(V.view==='ouders'||V.view==='stem'))render()});
+loadOwn().then(()=>{if(V.view!=='spel')render()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>{})}
 try{navigator.storage?.persist?.()}catch(e){}
