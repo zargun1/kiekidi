@@ -140,6 +140,11 @@ nav button.on{color:var(--rust);font-weight:800}
 .ph b{flex:1;font-size:17px}
 .ph label,.ph button{height:44px;padding:0 14px;border-radius:22px;background:var(--bg);font-size:14px;font-weight:800;display:flex;align-items:center;cursor:pointer}
 .ph input{position:absolute;width:1px;height:1px;opacity:0}
+.ph .rec{background:var(--rust);color:#fff}
+.ph.own{gap:8px}.ph.own .pic{width:52px;height:52px;border-radius:14px}.ph.own button{padding:0 12px}.ph.own b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ph .rec i{width:10px;height:10px;border-radius:5px;background:#fff;margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.ph .rec i{animation:none}}
 /* sheet */
 .veil{position:fixed;inset:0;background:rgb(0 0 0/.4);display:flex;align-items:flex-end;justify-content:center;z-index:5}
 .sheet{width:100%;max-width:480px;background:var(--bg);border-radius:28px 28px 0 0;padding:24px 20px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;gap:12px}
@@ -319,7 +324,7 @@ const SFX=new Set(['appel','auto','baby','bal','blokken','boek','boot','bus','de
 const LOF=['goedzo','knap','super'];
 const au=new Audio();au.preload='auto';
 const blobs=new Map();
-const getClip=src=>{if(!blobs.has(src))blobs.set(src,fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{blobs.delete(src);throw e}));return blobs.get(src)};
+const getClip=src=>{if(src.startsWith('blob:'))return Promise.resolve(src);if(!blobs.has(src))blobs.set(src,fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{blobs.delete(src);throw e}));return blobs.get(src)};
 let Q=[],qid=0,qdone=null,unlocked=false;
 const silent=()=>{const n=800,b=new ArrayBuffer(44+n),d=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
   w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);
@@ -353,11 +358,42 @@ const play=(items,done)=>{
 const V_=(file,text)=>({k:'v',src:'audio/nl/'+file+'.mp3',text,bcp:'nl-NL'});
 const sndOf=w=>SFX.has(w.id)?[{k:'s',src:'audio/sfx/'+w.id+'.mp3'}]:[];
 const say=text=>play([{k:'v',text,bcp:'nl-NL'}]);
-const sayWord=w=>{const l=[V_(w.id,w.nl),...sndOf(w)];if(S.lang&&w[S.lang])l.push({k:'v',text:w[S.lang],bcp:LANGS[S.lang][2]});play(l)};
+const myV=w=>OWN.has(w.id)?{k:'v',src:OWN.get(w.id),text:w.nl,bcp:'nl-NL'}:V_(w.id,w.nl);
+const sayWord=w=>{const l=[myV(w),...sndOf(w)];if(S.lang&&w[S.lang])l.push({k:'v',text:w[S.lang],bcp:LANGS[S.lang][2]});play(l)};
 const dn=w=>(w.de?w.de+' ':'')+w.nl;
 const naam=w=>dn(w)[0].toUpperCase()+dn(w).slice(1);
 const vraag=w=>`Waar ${w.mv?'zijn':'is'} ${dn(w)}?`;
 const isDat=w=>`Dat ${w.mv?'zijn':'is'} ${dn(w)}!`;
+
+/* eigen stem: opnames van de ouder, alleen op deze telefoon (IndexedDB) */
+const OWN=new Map();
+const idb=()=>new Promise((ok,no)=>{if(!('indexedDB' in window))return no();const r=indexedDB.open('wijszeg',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('stem');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const dbDo=(mode,f)=>idb().then(db=>new Promise((ok,no)=>{const t=db.transaction('stem',mode);const st=t.objectStore('stem');const res=f(st);
+  t.oncomplete=()=>ok(res&&res.result);t.onerror=()=>no(t.error)}));
+const loadOwn=()=>idb().then(db=>new Promise(ok=>{const t=db.transaction('stem','readonly');const c=t.objectStore('stem').openCursor();
+  c.onsuccess=()=>{const k=c.result;if(k){if(k.value instanceof Blob)OWN.set(k.key,URL.createObjectURL(k.value));k.continue()}else ok()};c.onerror=()=>ok()})).catch(()=>{});
+const putOwn=(id,blob)=>dbDo('readwrite',st=>st.put(blob,id)).then(()=>{if(OWN.has(id))URL.revokeObjectURL(OWN.get(id));OWN.set(id,URL.createObjectURL(blob))});
+const delOwn=id=>dbDo('readwrite',st=>st.delete(id)).catch(()=>{}).then(()=>{if(OWN.has(id))URL.revokeObjectURL(OWN.get(id));OWN.delete(id)});
+const clearOwn=()=>dbDo('readwrite',st=>st.clear()).catch(()=>{}).then(()=>{OWN.forEach(u=>URL.revokeObjectURL(u));OWN.clear()});
+let REC=null; // {id, mr, stream, timer}
+const recStop=()=>{if(!REC)return;clearTimeout(REC.timer);try{if(REC.mr.state!=='inactive')REC.mr.stop()}catch(e){}};
+const recStart=async id=>{
+  if(REC){recStop();return}
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){V.msg='Opnemen lukt niet op deze telefoon of in deze browser.';render();return}
+  try{play([])}catch(e){}
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){V.msg='De app mag de microfoon niet gebruiken. Geef toestemming in de instellingen van je telefoon en probeer het opnieuw.';render();return}
+  const type=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(t=>MediaRecorder.isTypeSupported?.(t));
+  const mr=new MediaRecorder(stream,type?{mimeType:type}:undefined);const parts=[];
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+  mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(parts,{type:mr.mimeType||type||'audio/mp4'});REC=null;
+    if(blob.size>800){try{await putOwn(id,blob);V.msg='';play([{k:'v',src:OWN.get(id)}])}catch(e){V.msg='De opname kon niet worden bewaard.'}}
+    else V.msg='Er is niets opgenomen. Probeer het nog eens.';
+    render()};
+  REC={id,mr,stream,timer:setTimeout(recStop,4000)};
+  mr.start();V.msg='';render()};
 
 /* iconen */
 const ic=(d,c='currentColor',s=24,sw=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -506,6 +542,7 @@ ouders:()=>{
   <div class="list">
     ${row('sheet','lang','Talen',S.lang?'NL + '+LANGS[S.lang][0]:'Alleen NL')}
     ${row('tab','fotos','Eigen foto’s',nf?nf+' van '+ALL.length:'Geen')}
+    ${row('tab','stem','Eigen stem',OWN.size?OWN.size+' van '+ALL.length:'Geen')}
     ${row('sheet','min','Lengte van een sessie',S.min+' min')}
     ${row('sheet','sound','Stem van de app',S.sound?'Aan':'Uit')}
     ${row('sheet','sfx','Geluiden van dieren en dingen',S.sfx?'Aan':'Uit')}
@@ -514,6 +551,17 @@ ouders:()=>{
   <div class="note muted" style="padding:0 4px;font-size:13px">${ic(I.shield,'#2F6F6B',20)}<span>Alles blijft op deze telefoon. Geen reclame, geen tracking.</span></div>
   ${navBar('ouders')}
 </div>`},
+
+stem:()=>`<div class="scr" style="gap:18px">
+  <div class="top" style="justify-content:flex-start;gap:14px"><button class="round" data-a="tab" data-v="ouders" aria-label="Terug">${ic(I.back,'currentColor',22,2.2)}</button><h1 style="font-size:24px">Eigen stem</h1></div>
+  <p class="muted">Je kindje kent jouw stem het best. Tik op <b>Opnemen</b> en zeg het woord rustig en duidelijk, bijvoorbeeld “poes”. Tik op <b>Stop</b> als je klaar bent (na 4 seconden stopt het vanzelf). Daarna hoort je kindje jouw stem bij dat plaatje. De opnames blijven op deze telefoon.</p>
+  ${V.msg?`<p class="msg">${V.msg}</p>`:''}
+  ${T.map(t=>`<div class="card"><span class="label">${t.name}</span>${t.w.map(w=>{const on=REC&&REC.id===w.id,has=OWN.has(w.id);return`<div class="ph own">
+     <div class="pic" style="background:${t.bg}">${imgOf(w)}</div><b>${w.nl}</b>
+     ${has&&!on?`<button data-a="ownPlay" data-v="${w.id}" aria-label="Luister naar ${w.nl}">${ic(I.sound,'currentColor',20)}</button>`:''}
+     <button class="${on?'rec':''}" data-a="ownRec" data-v="${w.id}" ${has&&!on?`aria-label="Opnieuw opnemen: ${w.nl}"`:''}>${on?'<i></i>Stop':has?ic(I.mic,'currentColor',20):'Opnemen'}</button>
+     ${has&&!on?`<button data-a="ownDel" data-v="${w.id}" aria-label="Opname van ${w.nl} wissen">Wis</button>`:''}</div>`}).join('')}</div>`).join('')}
+</div>`,
 
 fotos:()=>`<div class="scr" style="gap:18px">
   <div class="top" style="justify-content:flex-start;gap:14px"><button class="round" data-a="tab" data-v="ouders" aria-label="Terug">${ic(I.back,'currentColor',22,2.2)}</button><h1 style="font-size:24px">Eigen foto’s</h1></div>
@@ -537,7 +585,7 @@ const SHEETS={
    ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.sfx===v?'on':''}" data-a="setSfx" data-v="${v}">${l}${+S.sfx===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  mode:()=>`<h2>Spelvorm</h2>
    ${[['stap','Stap voor stap','Per woord: benoemen, nazeggen en aanwijzen.'],['tik','Tik en luister','Alle plaatjes van een thema. Tik er vrij op en hoor de naam.']].map(([k,l,u])=>`<button class="opt ${S.mode===k?'on':''}" data-a="setMode" data-v="${k}"><span><b style="display:block">${l}</b><small class="muted" style="font-size:14px;font-weight:600">${u}</small></span>${S.mode===k?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
- wis:()=>`<h2>Alles wissen?</h2><p class="muted" style="font-size:15px">De gezegde woorden, de foto’s en de instellingen worden van deze telefoon gewist. Dit kun je niet terugdraaien.</p>
+ wis:()=>`<h2>Alles wissen?</h2><p class="muted" style="font-size:15px">De gezegde woorden, de foto’s, je opnames en de instellingen worden van deze telefoon gewist. Dit kun je niet terugdraaien.</p>
    <button class="btn go" data-a="wisOk">Ja, alles wissen</button><button class="btn" data-a="close">Nee, toch niet</button>`
 };
 
@@ -551,7 +599,7 @@ const render=()=>{
   if(V.view==='bord')later(finish,Math.max(1000,S.min*60000-(Date.now()-V.start)));
   if(V.view==='spel'&&V.step===1)later(()=>{const e=document.getElementById('waittxt');if(e)e.textContent='Zegt je kindje iets? Tik op ‘Gelukt!’'},5200);
 };
-const go=v=>{V.view=v;V.sheet=null;V.msg='';render();window.scrollTo(0,0)};
+const go=v=>{if(REC&&v!=='stem')recStop();V.view=v;V.sheet=null;V.msg='';render();window.scrollTo(0,0)};
 const toPoint=()=>{const t=theme(),w=cur();const others=t.w.filter(x=>x.id!==w.id);V.alt=others[Math.floor(Math.random()*others.length)].id;V.first=Math.random()<.5;V.wrong=null;V.ok=false;V.step=2;render()};
 const advance=()=>{
   V.idx++;V.step=0;V.ok=false;V.wrong=null;
@@ -592,7 +640,10 @@ const ACT={
  setSound:v=>{S.sound=v==='1';save();V.sheet=null;render()},
  setSfx:v=>{S.sfx=v==='1';save();V.sheet=null;render()},
  delPhoto:v=>{delete S.photos[v];save();render()},
- wisOk:()=>{S={lang:'',min:5,sound:true,sfx:true,mode:'stap',said:{},photos:{},log:[]};try{localStorage.removeItem(KEY)}catch(e){}V.sheet=null;render()}
+ ownRec:v=>recStart(v),
+ ownPlay:v=>{if(OWN.has(v))play([{k:'v',src:OWN.get(v)}])},
+ ownDel:v=>{delOwn(v).then(render)},
+ wisOk:()=>{clearOwn();S={lang:'',min:5,sound:true,sfx:true,mode:'stap',said:{},photos:{},log:[]};try{localStorage.removeItem(KEY)}catch(e){}V.sheet=null;render()}
 };
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
@@ -635,6 +686,7 @@ function bindSlot(){
 }
 
 render();
+loadOwn().then(()=>{if(OWN.size&&(V.view==='ouders'||V.view==='stem'))render()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>{})}
 try{navigator.storage?.persist?.()}catch(e){}
