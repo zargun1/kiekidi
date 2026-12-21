@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wijs &amp; Zeg</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wijs &amp; Zeg">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FBF6EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151C1B" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Taalspel voor ouder en peuter: benoemen, nazeggen en aanwijzen.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts/nunito.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#FBF6EE,#151C1B);--card:light-dark(#FFFFFF,#222D2C);--ink:light-dark(#26252B,#F3EEE6);
+  --muted:light-dark(#5E5A66,#B7B0A6);--line:light-dark(#F0EBE2,#2F3B39);--dot:light-dark(#E6DED2,#3A4745);
+  --soft:light-dark(#CFE3E0,#35514E);--done:light-dark(#EEF3F1,#132423);--sun:light-dark(#FBEFC9,#3B3420);
+  --teal:#2F6F6B;--rust:#C2532F;--tile:#26252B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--rust);outline-offset:3px}
+h1{margin:0;font-weight:800;line-height:1.12}
+p{margin:0}
+svg{display:block}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+.scr{flex:1;display:flex;flex-direction:column;gap:20px;
+  padding:calc(env(safe-area-inset-top) + 40px) 24px calc(env(safe-area-inset-bottom) + 28px)}
+.scr.nav{padding-bottom:0}
+.muted{color:var(--muted)}
+.label{font-size:14px;font-weight:700;color:var(--teal)}
+:root[data-theme=dark] .label{color:#7FC0B9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .label{color:#7FC0B9}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 22px;border-radius:30px;
+  background:var(--card);font-size:17px;font-weight:800;text-decoration:none;width:100%}
+.btn.go{background:var(--rust);color:#fff;min-height:60px;font-size:19px}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.link{background:none;color:var(--teal);min-height:48px;font-weight:700}
+.row2{display:flex;gap:10px}.row2 .btn{flex:1;min-height:52px;font-size:16px;font-weight:700}
+.round{width:44px;height:44px;border-radius:22px;background:var(--card);display:grid;place-items:center;flex:none}
+.card{background:var(--card);border-radius:22px;padding:16px 18px}
+.tip{background:var(--teal);color:#fff;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%}
+.tip small{display:block;font-size:13px;font-weight:700;opacity:.85}
+.tip b{display:block;font-size:17px;line-height:1.35}
+.note{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45}
+.note svg{flex:none;margin-top:2px}
+/* welkom */
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800}
+.logo i{width:40px;height:40px;border-radius:12px;background:var(--rust);display:grid;place-items:center}
+.hero{height:210px;border-radius:28px;background:#FBE3D8;position:relative;overflow:hidden;flex:none}
+.hero span{position:absolute;display:grid;place-items:center;font-weight:800}
+.feat{display:flex;flex-direction:column;gap:12px;font-size:16px;font-weight:600}
+.feat div{display:flex;align-items:center;gap:12px}
+/* slot */
+.lockwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+#slot{width:188px;height:188px;border-radius:50%;display:grid;place-items:center;touch-action:none;
+  background:conic-gradient(var(--teal) calc(var(--p,0) * 1turn),var(--soft) 0)}
+#slot span{width:156px;height:156px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+#slot span i{width:132px;height:132px;border-radius:50%;background:var(--teal);display:grid;place-items:center;transition:transform .2s}
+#slot.hold span i{transform:scale(.94)}
+/* thema */
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{height:44px;padding:0 16px;border-radius:22px;background:var(--card);font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{height:128px;border-radius:24px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:var(--tile)}
+.tile i{width:48px;height:48px;border-radius:16px;background:#fff;display:grid;place-items:center}
+.tile b{display:block;font-size:18px}
+.tile small{display:block;font-size:13px;font-weight:600;color:#5E5A66}
+nav{margin:auto -24px 0;padding:10px 0 calc(env(safe-area-inset-bottom) + 12px);background:var(--card);display:flex;justify-content:space-around}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:88px;font-size:13px;font-weight:700;color:var(--muted)}
+nav button.on{color:var(--rust);font-weight:800}
+/* spel */
+.top{display:flex;align-items:center;justify-content:space-between}
+.steps{display:flex;gap:6px}
+.steps i{width:8px;height:8px;border-radius:4px;background:var(--dot)}
+.steps i.on{background:var(--rust)}.steps i.cur{width:28px;background:var(--rust)}
+.count{width:44px;text-align:right;font-size:13px;font-weight:700;color:var(--muted)}
+.pic{border-radius:32px;display:grid;place-items:center;overflow:hidden;position:relative;width:100%}
+.pic svg{width:min(76%,250px);height:auto;max-height:86%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.big{flex:1;min-height:240px}
+.word{display:flex;align-items:center;justify-content:center;gap:16px}
+.word b{font-size:56px;font-weight:800;line-height:1}
+.say{width:72px;height:72px;border-radius:36px;background:var(--rust);display:grid;place-items:center;flex:none}
+.say.sm{width:56px;height:56px}
+.second{text-align:center;font-size:18px;font-weight:700;color:var(--muted);margin-top:-8px}
+.wait{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.dots{display:flex;gap:10px}
+.dots i{width:14px;height:14px;border-radius:7px;background:var(--soft);animation:fill .3s forwards;animation-play-state:paused}
+.dots.run i{animation-play-state:running}
+@keyframes fill{to{background:var(--teal)}}
+.pair{flex:1;display:flex;flex-direction:column;gap:14px}
+.pair .pic{flex:1;min-height:170px}
+.pic.goed{outline:6px solid var(--teal);outline-offset:-6px}
+.badge{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:26px;background:var(--teal);display:grid;place-items:center}
+.tag{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#fff;color:#26252B;border-radius:18px;padding:4px 16px;font-size:20px;font-weight:800}
+.pic.mis{animation:wig .5s}
+@keyframes wig{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.pic.mis{animation:none}.dots i{animation-duration:.01s}#slot span i{transition:none}}
+/* klaar */
+.klaar{background:var(--done)}
+.moon{width:168px;height:168px;border-radius:84px;background:var(--card);display:grid;place-items:center}
+.offline{background:var(--sun);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.offline span{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
+.offline b{font-size:18px;line-height:1.4}
+/* ouders */
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words span{height:34px;padding:0 14px;border-radius:17px;background:#E3F0EE;color:#1F4F4C;font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px}
+.words em{font-style:normal;font-size:12px;opacity:.75}
+.list{background:var(--card);border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+.list>*{min-height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:700;border-bottom:1px solid var(--line);text-align:left;width:100%}
+.list>*:last-child{border-bottom:0}
+.list .v{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--muted);flex:none}
+.stat{display:flex;align-items:baseline;gap:10px}
+.stat b{font-size:40px;font-weight:800;line-height:1;color:var(--rust)}
+/* foto's */
+.ph{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ph:last-child{border-bottom:0}
+.ph .pic{width:64px;height:64px;border-radius:16px;flex:none}
+.ph .pic svg{width:80%}
+.ph b{flex:1;font-size:17px}
+.ph label,.ph button{height:44px;padding:0 14px;border-radius:22px;background:var(--bg);font-size:14px;font-weight:800;display:flex;align-items:center;cursor:pointer}
+.ph input{position:absolute;width:1px;height:1px;opacity:0}
+/* sheet */
+.veil{position:fixed;inset:0;background:rgb(0 0 0/.4);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{width:100%;max-width:480px;background:var(--bg);border-radius:28px 28px 0 0;padding:24px 20px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;gap:12px}
+.sheet h2{margin:0 0 4px;font-size:22px;font-weight:800}
+.opt{min-height:56px;border-radius:18px;background:var(--card);padding:0 18px;display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:700;text-align:left}
+.opt.on{box-shadow:inset 0 0 0 3px var(--teal)}
+.msg{font-size:14px;font-weight:700;color:var(--rust)}
+</style>
+</head>
+<body>
+<div id="app"><div class="scr"><div class="logo">Wijs &amp; Zeg</div><p class="muted">Even laden…</p></div></div>
+<script>
+{
+const KEY='wijszeg.v1';
+const LANGS={tr:['Turks','tr','tr-TR'],ar:['Arabisch','ar','ar-SA'],pl:['Pools','pl','pl-PL'],en:['Engels','en','en-GB']};
+const O='stroke="#3A2E2A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const SK='#F4CFA8';
+const shadow='<ellipse cx="100" cy="184" rx="60" ry="7" fill="#000" opacity=".1"/>';
+const ART={
+ bal:`${shadow}<circle cx="100" cy="102" r="70" fill="#D9472B"/><path d="M33 88Q100 132 167 88" fill="none" stroke="#fff" stroke-width="14"/><circle cx="100" cy="102" r="70" fill="none" ${O}/><ellipse cx="74" cy="66" rx="15" ry="9" fill="#fff" opacity=".45" transform="rotate(-30 74 66)"/>`,
+ blokken:`${shadow}<rect x="30" y="114" width="66" height="66" rx="9" fill="#3C7DC4" ${O}/><rect x="104" y="114" width="66" height="66" rx="9" fill="#F2B632" ${O}/><rect x="67" y="44" width="66" height="66" rx="9" fill="#D9472B" ${O}/><rect x="44" y="128" width="38" height="38" rx="6" fill="#fff" opacity=".25"/><rect x="118" y="128" width="38" height="38" rx="6" fill="#fff" opacity=".25"/><rect x="81" y="58" width="38" height="38" rx="6" fill="#fff" opacity=".25"/>`,
+ pop:`${shadow}<path d="M86 112L62 142M114 112L138 142" stroke="#3A2E2A" stroke-width="17" stroke-linecap="round"/><path d="M86 112L62 142M114 112L138 142" stroke="${SK}" stroke-width="9" stroke-linecap="round"/><rect x="84" y="164" width="12" height="20" rx="4" fill="${SK}" ${O}/><rect x="104" y="164" width="12" height="20" rx="4" fill="${SK}" ${O}/><path d="M68 170L84 102H116L132 170Z" fill="#E57AA0" ${O}/><circle cx="100" cy="64" r="42" fill="#7A4A2A" ${O}/><circle cx="100" cy="72" r="32" fill="${SK}" ${O}/><path d="M70 62Q86 40 118 50Q124 56 130 64Q110 54 70 62Z" fill="#7A4A2A"/><circle cx="89" cy="72" r="4" fill="#3A2E2A"/><circle cx="111" cy="72" r="4" fill="#3A2E2A"/><circle cx="82" cy="84" r="5" fill="#F09A9A"/><circle cx="118" cy="84" r="5" fill="#F09A9A"/><path d="M92 86Q100 93 108 86" fill="none" ${O}/>`,
+ poes:`${shadow}<path d="M156 146Q194 116 172 82" fill="none" stroke="#3A2E2A" stroke-width="22" stroke-linecap="round"/><path d="M156 146Q194 116 172 82" fill="none" stroke="#E8964A" stroke-width="12" stroke-linecap="round"/><ellipse cx="112" cy="144" rx="54" ry="36" fill="#E8964A" ${O}/><path d="M104 118v22M122 116v24M140 122v18" stroke="#C06E2A" stroke-width="6" stroke-linecap="round"/><path d="M46 78L50 36L80 60ZM78 60L106 36L110 78Z" fill="#E8964A" ${O}/><circle cx="78" cy="94" r="38" fill="#E8964A" ${O}/><circle cx="64" cy="90" r="5" fill="#3A2E2A"/><circle cx="92" cy="90" r="5" fill="#3A2E2A"/><path d="M72 102h12l-6 7z" fill="#F07C8C" ${O}/><path d="M78 109q-6 8-12 4M78 109q6 8 12 4" fill="none" ${O}/><path d="M56 104H30M56 112L32 118M100 104h26M100 112l24 6" stroke="#3A2E2A" stroke-width="3" stroke-linecap="round"/>`,
+ hond:`${shadow}<ellipse cx="52" cy="98" rx="20" ry="40" fill="#8A5A32" transform="rotate(16 52 98)" ${O}/><ellipse cx="148" cy="98" rx="20" ry="40" fill="#8A5A32" transform="rotate(-16 148 98)" ${O}/><ellipse cx="100" cy="102" rx="52" ry="50" fill="#C68A54" ${O}/><ellipse cx="120" cy="86" rx="16" ry="14" fill="#8A5A32"/><circle cx="80" cy="88" r="6" fill="#3A2E2A"/><circle cx="120" cy="88" r="6" fill="#3A2E2A"/><ellipse cx="100" cy="126" rx="30" ry="21" fill="#F1D7B5" ${O}/><path d="M94 136Q100 156 106 136Z" fill="#F07C8C" ${O}/><ellipse cx="100" cy="113" rx="12" ry="8" fill="#3A2E2A"/>`,
+ eend:`<path d="M0 158Q25 146 50 158T100 158T150 158T200 158V200H0Z" fill="#7FB8E0"/><ellipse cx="110" cy="134" rx="58" ry="34" fill="#F6C945" ${O}/><path d="M100 122Q132 112 152 134Q124 148 100 122Z" fill="#E3AE25" ${O}/><path d="M46 84L18 94L46 104Z" fill="#F08A24" ${O}/><circle cx="72" cy="86" r="30" fill="#F6C945" ${O}/><circle cx="66" cy="80" r="5" fill="#3A2E2A"/>`,
+ appel:`${shadow}<path d="M100 64C70 40 32 60 36 106C40 152 74 180 100 168C126 180 160 152 164 106C168 60 130 40 100 64Z" fill="#D93A2B" ${O}/><path d="M100 64Q102 44 112 30" fill="none" stroke="#7A4A2A" stroke-width="7" stroke-linecap="round"/><path d="M108 48Q130 28 150 42Q130 62 108 48Z" fill="#5BA84A" ${O}/><ellipse cx="66" cy="96" rx="10" ry="18" fill="#fff" opacity=".35" transform="rotate(20 66 96)"/>`,
+ brood:`${shadow}<path d="M28 152V112C28 72 60 56 100 56C140 56 172 72 172 112V152Q172 164 160 164H40Q28 164 28 152Z" fill="#D9A25A" ${O}/><path d="M58 78Q70 92 66 110M92 68Q104 84 100 104M126 70Q138 86 134 106" fill="none" stroke="#A86E2E" stroke-width="6" stroke-linecap="round"/>`,
+ melk:`${shadow}<path d="M56 40H144L133 170Q132 180 122 180H78Q68 180 67 170Z" fill="#E3F1FA" ${O}/><path d="M61 78H139L131 168Q130 174 123 174H77Q70 174 69 168Z" fill="#fff"/><path d="M61 78Q80 70 100 78T139 78" fill="none" stroke="#C9DDE9" stroke-width="4"/><path d="M56 40H144L133 170Q132 180 122 180H78Q68 180 67 170Z" fill="none" ${O}/><rect x="80" y="96" width="10" height="56" rx="5" fill="#E3F1FA"/>`,
+ bed:`${shadow}<rect x="28" y="60" width="22" height="122" rx="6" fill="#A8683A" ${O}/><rect x="150" y="98" width="22" height="84" rx="6" fill="#A8683A" ${O}/><rect x="44" y="118" width="112" height="30" rx="6" fill="#fff" ${O}/><rect x="82" y="108" width="74" height="44" rx="10" fill="#5B8FD0" ${O}/><ellipse cx="66" cy="112" rx="20" ry="12" fill="#fff" ${O}/><path d="M50 160H150" ${O}/>`,
+ stoel:`${shadow}<rect x="54" y="124" width="16" height="58" rx="5" fill="#8A5A32" ${O}/><rect x="130" y="124" width="16" height="58" rx="5" fill="#8A5A32" ${O}/><rect x="58" y="28" width="84" height="80" rx="12" fill="#C47F45" ${O}/><path d="M80 46V96M100 46V96M120 46V96" stroke="#A8683A" stroke-width="7" stroke-linecap="round"/><rect x="42" y="104" width="116" height="24" rx="8" fill="#A8683A" ${O}/>`,
+ deur:`<rect x="20" y="180" width="160" height="6" rx="3" fill="#3A2E2A" opacity=".2"/><rect x="46" y="20" width="108" height="162" rx="8" fill="#9A5B33" ${O}/><rect x="62" y="36" width="76" height="54" rx="6" fill="#B87444" ${O}/><rect x="62" y="102" width="76" height="64" rx="6" fill="#B87444" ${O}/><circle cx="134" cy="112" r="8" fill="#F2C14E" ${O}/>`,
+ zon:`<g stroke="#F2A81D" stroke-width="11" stroke-linecap="round"><path d="M100 14V34M100 166V186M14 100H34M166 100H186M39 39L53 53M147 147L161 161M39 161L53 147M147 53L161 39"/></g><circle cx="100" cy="100" r="50" fill="#F8C630" ${O}/><circle cx="84" cy="94" r="5" fill="#3A2E2A"/><circle cx="116" cy="94" r="5" fill="#3A2E2A"/><path d="M84 112Q100 126 116 112" fill="none" ${O}/>`,
+ boom:`${shadow}<rect x="86" y="110" width="28" height="74" rx="6" fill="#8A5A32" ${O}/><g fill="#4E9A4A" stroke="#3A2E2A" stroke-width="10"><circle cx="100" cy="70" r="48"/><circle cx="60" cy="102" r="34"/><circle cx="140" cy="102" r="34"/></g><g fill="#4E9A4A"><circle cx="100" cy="70" r="48"/><circle cx="60" cy="102" r="34"/><circle cx="140" cy="102" r="34"/></g><circle cx="80" cy="64" r="7" fill="#D93A2B"/><circle cx="124" cy="84" r="7" fill="#D93A2B"/><circle cx="60" cy="108" r="7" fill="#D93A2B"/>`,
+ auto:`${shadow}<path d="M24 146V120Q24 108 36 106L60 102L78 70Q82 64 90 64H130Q138 64 142 70L160 102L166 104Q178 106 178 118V146Z" fill="#D9472B" ${O}/><path d="M86 76H104V102H70ZM114 76H134L150 102H114Z" fill="#CFE8F5" ${O}/><rect x="164" y="112" width="12" height="10" rx="3" fill="#F8D45C"/><circle cx="62" cy="148" r="20" fill="#2B2B2B" ${O}/><circle cx="142" cy="148" r="20" fill="#2B2B2B" ${O}/><circle cx="62" cy="148" r="7" fill="#BDBDBD"/><circle cx="142" cy="148" r="7" fill="#BDBDBD"/>`,
+ neus:`<circle cx="100" cy="102" r="72" fill="${SK}" ${O}/><path d="M32 90C36 36 164 36 168 90C140 66 60 66 32 90Z" fill="#5A3A22" ${O}/><circle cx="74" cy="94" r="6" fill="#3A2E2A"/><circle cx="126" cy="94" r="6" fill="#3A2E2A"/><circle cx="100" cy="118" r="28" fill="none" stroke="#C2532F" stroke-width="4" stroke-dasharray="7 8"/><path d="M100 94C86 122 84 132 100 133C116 132 114 122 100 94Z" fill="#E8A27F" ${O}/><circle cx="64" cy="122" r="8" fill="#F09A9A"/><circle cx="136" cy="122" r="8" fill="#F09A9A"/><path d="M86 152Q100 162 114 152" fill="none" ${O}/>`,
+ hand:`<g fill="${SK}" stroke="#3A2E2A" stroke-width="10"><rect x="60" y="44" width="22" height="80" rx="11"/><rect x="84" y="28" width="22" height="96" rx="11"/><rect x="108" y="34" width="22" height="90" rx="11"/><rect x="132" y="54" width="20" height="72" rx="10"/><rect x="32" y="96" width="24" height="62" rx="12" transform="rotate(-38 44 150)"/><rect x="58" y="96" width="96" height="86" rx="34"/></g><g fill="${SK}"><rect x="60" y="44" width="22" height="80" rx="11"/><rect x="84" y="28" width="22" height="96" rx="11"/><rect x="108" y="34" width="22" height="90" rx="11"/><rect x="132" y="54" width="20" height="72" rx="10"/><rect x="32" y="96" width="24" height="62" rx="12" transform="rotate(-38 44 150)"/><rect x="58" y="96" width="96" height="86" rx="34"/></g><path d="M80 140Q104 152 128 136" fill="none" stroke="#D9A07A" stroke-width="4" stroke-linecap="round"/>`,
+ buik:`<g fill="${SK}" stroke="#3A2E2A" stroke-width="10" stroke-linecap="round"><path d="M64 96L40 140M136 96L160 140" stroke-width="26"/><rect x="58" y="78" width="84" height="104" rx="38"/><circle cx="100" cy="46" r="30"/></g><path d="M64 96L40 140M136 96L160 140" stroke="${SK}" stroke-width="16" stroke-linecap="round"/><rect x="58" y="78" width="84" height="104" rx="38" fill="${SK}"/><circle cx="100" cy="46" r="30" fill="${SK}"/><path d="M58 112V104Q58 78 100 78Q142 78 142 104V112Q100 124 58 112Z" fill="#5B8FD0" ${O}/><path d="M58 160Q100 170 142 160V170Q142 184 128 184H72Q58 184 58 170Z" fill="#F2B632" ${O}/><circle cx="90" cy="44" r="4" fill="#3A2E2A"/><circle cx="110" cy="44" r="4" fill="#3A2E2A"/><path d="M91 56Q100 63 109 56" fill="none" ${O}/><path d="M95 138Q100 144 105 138" fill="none" ${O}/><circle cx="100" cy="140" r="15" fill="none" stroke="#C2532F" stroke-width="4" stroke-dasharray="6 7"/>`
+};
+const art=id=>`<svg viewBox="0 0 200 200" aria-hidden="true">${ART[id]||''}</svg>`;
+const T=[
+ {id:'spelen',name:'Spelen',bg:'#FBE3D8',ink:'#8A3A20',d:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3 3 15 0 18',
+  tip:'Zoek samen een echte bal in huis. Rol hem naar elkaar en zeg steeds: “Bal!”',
+  w:[{id:'bal',nl:'bal',de:'de',zin:'Kijk, een bal! Een rode bal.',tr:'top',ar:'كرة',pl:'piłka',en:'ball'},
+     {id:'blokken',nl:'blokken',de:'de',mv:1,zin:'Kijk, blokken! Hoog, hoger… boem!',tr:'bloklar',ar:'مكعبات',pl:'klocki',en:'blocks'},
+     {id:'pop',nl:'pop',de:'de',zin:'Kijk, een pop! De pop gaat slapen.',tr:'bebek',ar:'دمية',pl:'lalka',en:'doll'}]},
+ {id:'dieren',name:'Dieren',bg:'#E3F0EE',ink:'#1F4F4C',d:'M8 15c0-2.5 1.8-4 4-4s4 1.5 4 4-1.8 4-4 4-4-1.5-4-4zM4 10a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M17 10a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M7.5 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M13.5 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
+  tip:'Doe samen de dieren na: “Miauw! Woef! Kwak!” Wie doet de poes?',
+  w:[{id:'poes',nl:'poes',de:'de',zin:'Kijk, een poes! Miauw!',tr:'kedi',ar:'قطة',pl:'kot',en:'cat'},
+     {id:'hond',nl:'hond',de:'de',zin:'Kijk, een hond! Woef woef!',tr:'köpek',ar:'كلب',pl:'pies',en:'dog'},
+     {id:'eend',nl:'eend',de:'de',zin:'Kijk, een eend! Kwak kwak!',tr:'ördek',ar:'بطة',pl:'kaczka',en:'duck'}]},
+ {id:'eten',name:'Eten',bg:'#FBEFC9',ink:'#6B5212',d:'M12 8c-3-2-7 0-7 5s3 8 7 7c4 1 7-3 7-7s-4-7-7-5zM12 8c0-2 1-3.5 3-4.5',
+  tip:'Benoem bij het eten wat er op tafel staat: “Appel! Brood!” Laat je kindje wijzen.',
+  w:[{id:'appel',nl:'appel',de:'de',zin:'Kijk, een appel! Mmm, lekker.',tr:'elma',ar:'تفاحة',pl:'jabłko',en:'apple'},
+     {id:'brood',nl:'brood',de:'het',zin:'Kijk, brood! Lekker brood.',tr:'ekmek',ar:'خبز',pl:'chleb',en:'bread'},
+     {id:'melk',nl:'melk',de:'de',zin:'Kijk, melk! Melk in een beker.',tr:'süt',ar:'حليب',pl:'mleko',en:'milk'}]},
+ {id:'thuis',name:'Thuis',bg:'#E7E4F5',ink:'#3E3570',d:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
+  tip:'Loop samen door het huis en tik op wat je ziet: “Deur! Stoel! Bed!”',
+  w:[{id:'bed',nl:'bed',de:'het',zin:'Kijk, een bed! Lekker slapen.',tr:'yatak',ar:'سرير',pl:'łóżko',en:'bed'},
+     {id:'stoel',nl:'stoel',de:'de',zin:'Kijk, een stoel! Even zitten.',tr:'sandalye',ar:'كرسي',pl:'krzesło',en:'chair'},
+     {id:'deur',nl:'deur',de:'de',zin:'Kijk, een deur! Klop klop!',tr:'kapı',ar:'باب',pl:'drzwi',en:'door'}]},
+ {id:'buiten',name:'Buiten',bg:'#DDEBF7',ink:'#1E4A73',d:'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
+  tip:'Kijk samen uit het raam of ga naar buiten. Wie ziet een auto? En een boom?',
+  w:[{id:'zon',nl:'zon',de:'de',zin:'Kijk, de zon! De zon is warm.',tr:'güneş',ar:'شمس',pl:'słońce',en:'sun'},
+     {id:'boom',nl:'boom',de:'de',zin:'Kijk, een boom! Een grote boom.',tr:'ağaç',ar:'شجرة',pl:'drzewo',en:'tree'},
+     {id:'auto',nl:'auto',de:'de',zin:'Kijk, een auto! Toet toet!',tr:'araba',ar:'سيارة',pl:'samochód',en:'car'}]},
+ {id:'lijf',name:'Mijn lijf',bg:'#F3E1EC',ink:'#6E2A55',d:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 10h.01M15 10h.01M8.5 15c2 2 5 2 7 0',
+  tip:'Benoem in bad wat je wast: “Neus! Buik! Hand!” Wacht even en kijk of je kindje wijst.',
+  w:[{id:'neus',nl:'neus',de:'de',zin:'Kijk, een neus! Waar is jouw neus?',tr:'burun',ar:'أنف',pl:'nos',en:'nose'},
+     {id:'hand',nl:'hand',de:'de',zin:'Kijk, een hand! Zwaai maar!',tr:'el',ar:'يد',pl:'ręka',en:'hand'},
+     {id:'buik',nl:'buik',de:'de',zin:'Kijk, een buik! Kriebel kriebel!',tr:'karın',ar:'بطن',pl:'brzuch',en:'belly'}]}
+];
+T.forEach(t=>t.w.forEach(w=>{w.t=t}));
+const ALL=T.flatMap(t=>t.w);
+
+/* opslag: alleen op dit apparaat */
+let S={lang:'',min:5,sound:true,said:{},photos:{},log:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* toestand van het scherm */
+const V={view:'welkom',theme:null,idx:0,step:0,back:'welkom',next:'thema',sheet:null,start:0,alt:null,first:true,wrong:null,ok:false,msg:''};
+
+/* spraak */
+const web=lines=>{
+  if(!('speechSynthesis' in window))return;
+  const ss=speechSynthesis;ss.cancel();
+  const vs=ss.getVoices();
+  for(const l of lines){const u=new SpeechSynthesisUtterance(l.text);u.lang=l.bcp;u.rate=.85;
+    const v=vs.find(v=>v.lang.replace('_','-').toLowerCase().startsWith(l.bcp.slice(0,2).toLowerCase()));if(v)u.voice=v;ss.speak(u)}
+};
+const say=lines=>{
+  if(!S.sound)return;
+  if(typeof lines==='string')lines=[{text:lines,lang:'nl'}];
+  const L=lines.map(l=>({...l,bcp:l.lang==='nl'?'nl-NL':LANGS[l.lang][2]}));
+  web(L);
+};
+const sayWord=w=>{const l=[{text:w.nl,lang:'nl'}];if(S.lang&&w[S.lang])l.push({text:w[S.lang],lang:S.lang});say(l)};
+const naam=w=>(w.de[0].toUpperCase()+w.de.slice(1))+' '+w.nl;
+const vraag=w=>w.mv?`Waar zijn ${w.de} ${w.nl}?`:`Waar is ${w.de} ${w.nl}?`;
+const isDat=w=>w.mv?`Dat zijn ${w.de} ${w.nl}!`:`Dat is ${w.de} ${w.nl}!`;
+
+/* iconen */
+const ic=(d,c='currentColor',s=24,sw=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const I={bubble:'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',back:'M15 18l-6-6 6-6',x:'M6 6l12 12M18 6L6 18',
+ lock:'M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3',info:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v5M12 8h.01',
+ globe:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',clock:'M12 5a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 9v4l2.5 2M9 2h6',
+ grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',bars:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+ sound:'M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12',mic:'M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v4',
+ point:'M9 11V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v3M17 12a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.5L4 15a2 2 0 0 1 3.4-2L9 15',
+ heart:'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z',check:'M5 12l5 5 9-10',next:'M9 6l6 6-6 6',
+ moon:'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5zM17 3v3M15.5 4.5h3',home:'M3 11l9-7 9 7M5 10v10h14V10',
+ bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',shield:'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4',
+ people:'M9 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M17 8a2 2 0 1 0 0 4a2 2 0 1 0 0-4M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2 1.3-4 3-4s3 2 3 4'};
+
+const theme=()=>T.find(t=>t.id===V.theme)||T[0];
+const cur=()=>theme().w[V.idx];
+const pic=(w,cls='',st='')=>`<div class="pic ${cls}" style="background:${w.t?w.t.bg:theme().bg};${st}">${S.photos[w.id]?`<img src="${S.photos[w.id]}" alt="${w.nl}">`:art(w.id)}</div>`;
+const langTxt=()=>S.lang?'Nederlands + '+LANGS[S.lang][0]:'Alleen Nederlands';
+const second=w=>S.lang&&w[S.lang]?`<p class="second"><span lang="${LANGS[S.lang][1]}" dir="auto">${w[S.lang]}</span> · ${LANGS[S.lang][0]}</p>`:'';
+const navBar=on=>`<nav><button data-a="tab" data-v="thema" class="${on==='thema'?'on':''}">${ic(I.grid,'currentColor',26)}Spelen</button><button data-a="tab" data-v="ouders" class="${on==='ouders'?'on':''}">${ic(I.bars,'currentColor',26)}Voor ouders</button></nav>`;
+const groet=()=>{const h=new Date().getHours();return h<12?'Goedemorgen!':h<18?'Goedemiddag!':'Goedenavond!'};
+
+const VIEWS={
+welkom:()=>`<div class="scr" style="gap:26px;padding-top:calc(env(safe-area-inset-top) + 52px)">
+  <div class="logo"><i>${ic(I.bubble,'#fff',22,2.2)}</i>Wijs &amp; Zeg</div>
+  <div class="hero" aria-hidden="true">
+    <span style="left:-36px;bottom:-56px;width:140px;height:140px;border-radius:70px;background:#F6D98B"></span>
+    <span style="left:28px;top:32px;width:170px;height:100px;border-radius:50px;background:#fff;font-size:30px;color:#C2532F">Bal!</span>
+    <span style="right:24px;top:100px;width:128px;height:80px;border-radius:40px;background:#2F6F6B;font-size:26px;color:#fff">Ba!</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <h1 style="font-size:34px">Samen praten,<br>samen spelen</h1>
+    <p class="muted" style="font-size:17px">Voor jou en je peuter van 1 tot 2 jaar. Jullie benoemen, zeggen na en wijzen aan. Altijd samen, nooit alleen.</p>
+  </div>
+  <div class="feat">
+    <div>${ic(I.people,'#2F6F6B')}Gemaakt voor ouder en kind samen</div>
+    <div>${ic(I.clock,'#2F6F6B')}Korte sessies van ongeveer ${S.min} minuten</div>
+    <div>${ic(I.shield,'#2F6F6B')}Geen reclame, geen tracking</div>
+  </div>
+  <button class="btn go" style="margin-top:auto" data-a="begin">Beginnen</button>
+</div>`,
+
+slot:()=>`<div class="scr" style="gap:22px">
+  <button class="round" data-a="back" aria-label="Terug">${ic(I.back,'currentColor',22,2.2)}</button>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <span class="label">Alleen voor ouders</span>
+    <h1 style="font-size:30px">Even checken: ben jij de ouder?</h1>
+    <p class="muted">Zo komt je kindje niet per ongeluk bij instellingen of het overzicht.</p>
+  </div>
+  <div class="lockwrap">
+    <button id="slot" aria-label="Ouderslot: houd 3 seconden ingedrukt met twee vingers"><span><i>${ic(I.lock,'#fff',48)}</i></span></button>
+    <p style="font-size:18px;font-weight:700;line-height:1.4">Houd de knop 3 seconden<br>ingedrukt met twee vingers</p>
+    <p class="muted" style="font-size:14px">Peuters lukt dat (nog) niet. Met een muis of toetsenbord: 3 seconden vasthouden.</p>
+  </div>
+  <div class="card note muted">${ic(I.info,'#2F6F6B',22)}<p>Dit slot komt terug als je stopt met spelen en bij het ouderoverzicht.</p></div>
+</div>`,
+
+thema:()=>`<div class="scr nav">
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <span class="muted" style="font-size:15px;font-weight:700">${groet()}</span>
+    <h1 style="font-size:28px">Waar gaan jullie samen over praten?</h1>
+  </div>
+  <div class="chips">
+    <button class="chip" data-a="sheet" data-v="lang">${ic(I.globe,'#2F6F6B',18)}${langTxt()}</button>
+    <button class="chip" data-a="sheet" data-v="min">${ic(I.clock,'#2F6F6B',18)}${S.min} minuten</button>
+  </div>
+  <div class="grid">${T.map(t=>`<button class="tile" style="background:${t.bg}" data-a="theme" data-v="${t.id}">
+    <i>${ic(t.d,'#26252B',28,1.9)}</i><span><b>${t.name}</b><small>${t.w.map(w=>w.nl).join(', ')}</small></span></button>`).join('')}</div>
+  ${navBar('thema')}
+</div>`,
+
+spel:()=>{
+  const w=cur(),t=theme(),n=t.w.length;
+  const dots=[0,1,2].map(i=>`<i class="${i===V.step?'cur':i<V.step?'on':''}"></i>`).join('');
+  const top=`<div class="top"><button class="round" data-a="stop" aria-label="Stoppen (met ouderslot)">${ic(I.x,'var(--muted)',20,2.2)}</button>
+    <div class="steps" role="img" aria-label="Stap ${V.step+1} van 3">${dots}</div><span class="count">${V.idx+1}/${n}</span></div>`;
+  if(V.step===0)return`<div class="scr" style="gap:16px;padding-left:20px;padding-right:20px">${top}
+    <button class="tip" data-a="zin">${ic(I.bubble,'#fff',22)}<span><small>Benoemen · zeg het samen</small><b>“${w.zin}”</b></span></button>
+    ${pic(w,'big')}
+    <div class="word"><b>${w.nl}</b><button class="say" data-a="speak" aria-label="Luister naar het woord">${ic(I.sound,'#fff',34)}</button></div>
+    ${second(w)}
+    <button class="btn" data-a="next">Verder ${ic(I.next,'currentColor',20,2.2)}</button></div>`;
+  if(V.step===1)return`<div class="scr" style="gap:16px;padding-left:20px;padding-right:20px">${top}
+    <div class="tip">${ic(I.mic,'#fff',22)}<span><small>Nazeggen · geef je kindje de tijd</small><b style="font-size:16px">Zeg rustig “${w.nl}” en wacht even. Een stukje van het woord of wijzen telt ook!</b></span></div>
+    ${pic(w,'','height:min(260px,32vh);flex:none')}
+    <div class="wait">
+      <div class="word"><b style="font-size:48px">${w.nl}</b><button class="say sm" data-a="speak" aria-label="Luister naar het woord">${ic(I.sound,'#fff',28)}</button></div>
+      <div class="dots run" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i style="animation-delay:${i}s"></i>`).join('')}</div>
+      <span id="waittxt" class="muted" style="font-size:14px;font-weight:600">Even wachten…</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn go" data-a="gelukt">${ic(I.check,'#fff',22,2.4)}Gelukt!</button>
+      <div class="row2"><button class="btn" data-a="again">Nog een keer</button><button class="btn" data-a="skip">Overslaan</button></div>
+    </div></div>`;
+  const alt=ALL.find(x=>x.id===V.alt)||ALL[0];
+  const opts=V.first?[w,alt]:[alt,w];
+  return`<div class="scr" style="gap:16px;padding-left:20px;padding-right:20px">${top}
+    <button class="tip" data-a="ask">${ic(I.point,'#fff',22)}<span><small>Aanwijzen · vraag het je kindje</small><b>“${vraag(w)}” Laat je kindje wijzen of tikken.</b></span></button>
+    <div class="pair">${opts.map(o=>{
+      const goed=V.ok&&o.id===w.id,mis=V.wrong===o.id;
+      return`<button class="pic ${goed?'goed':''} ${mis?'mis':''}" style="background:${o.t.bg}" data-a="pick" data-v="${o.id}" aria-label="${o.nl}">
+        ${S.photos[o.id]?`<img src="${S.photos[o.id]}" alt="">`:art(o.id)}
+        ${goed?`<span class="badge">${ic(I.check,'#fff',30,2.6)}</span><span class="tag">${o.nl}</span>`:''}${mis?`<span class="tag">${o.nl}</span>`:''}</button>`}).join('')}</div>
+    <div class="card note muted">${ic(I.heart,'#2F6F6B',20)}<p>Er bestaat geen fout. Tikt je kindje ${alt.mv?'op ':''}${alt.de} ${alt.nl}? Zeg dan: “${isDat(alt)} ${vraag(w)}”</p></div>
+  </div>`;
+},
+
+klaar:()=>{const t=theme();return`<div class="scr klaar" style="gap:24px;padding-top:calc(env(safe-area-inset-top) + 60px)">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
+    <div class="moon">${ic(I.moon,'#2F6F6B',84,1.6)}</div>
+    <h1 style="font-size:34px">Klaar voor vandaag!</h1>
+    <p class="muted" style="font-size:17px">Goed gedaan, samen. Leg de telefoon nu even weg. Morgen spelen jullie weer.</p>
+  </div>
+  <div class="offline"><span>${ic(I.home,'currentColor',20)}Nu zonder scherm</span><b>${t.tip}</b></div>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+    <button class="btn teal" data-a="toOuders">Naar het ouderoverzicht</button>
+    <button class="btn link" data-a="afsluiten">Afsluiten</button>
+  </div></div>`},
+
+ouders:()=>{
+  const said=Object.entries(S.said).filter(([id])=>ALL.some(w=>w.id===id)).sort((a,b)=>b[1]-a[1]);
+  const wk=new Date();wk.setDate(wk.getDate()-6);const from=wk.getFullYear()+'-'+String(wk.getMonth()+1).padStart(2,'0')+'-'+String(wk.getDate()).padStart(2,'0');
+  const week=S.log.filter(d=>d>=from).length;
+  const nf=Object.keys(S.photos).length;
+  const row=(a,v,label,val)=>`<button data-a="${a}" data-v="${v}"><span>${label}</span><span class="v">${val}${ic(I.next,'currentColor',18)}</span></button>`;
+  return`<div class="scr nav" style="gap:18px">
+  <div style="display:flex;flex-direction:column;gap:6px"><span class="label">Voor ouders</span><h1 style="font-size:28px">Wat jullie samen deden</h1></div>
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <div class="stat"><b>${week}×</b><span style="font-weight:700">samen gespeeld in de afgelopen 7 dagen</span></div>
+    <span style="font-size:15px;font-weight:800">Woorden die je kindje zei</span>
+    ${said.length?`<div class="words">${said.map(([id,c])=>`<span>${ALL.find(w=>w.id===id).nl}<em>${c}×</em></span>`).join('')}</div>`:`<p class="muted" style="font-size:15px">Nog geen woorden. Dat komt vanzelf.</p>`}
+    <span class="muted" style="font-size:13px;line-height:1.4">Jij tikt op ‘Gelukt’ als je kindje een woord (een beetje) nazegt. Er is geen score voor je kind.</span>
+  </div>
+  <div class="card note" style="background:var(--sun)">${ic(I.bulb,'currentColor',24)}<div><b style="display:block;font-size:15px">Tip zonder scherm</b><span style="font-size:14px">${T[5].tip}</span></div></div>
+  <div class="list">
+    ${row('sheet','lang','Talen',S.lang?'NL + '+LANGS[S.lang][0]:'Alleen NL')}
+    ${row('tab','fotos','Eigen foto’s',nf?nf+' van '+ALL.length:'Geen')}
+    ${row('sheet','min','Lengte van een sessie',S.min+' min')}
+    ${row('sheet','sound','Stem van de app',S.sound?'Aan':'Uit')}
+    ${row('sheet','wis','Alles wissen','')}
+  </div>
+  <div class="note muted" style="padding:0 4px;font-size:13px">${ic(I.shield,'#2F6F6B',20)}<span>Alles blijft op deze telefoon. Geen reclame, geen tracking.</span></div>
+  ${navBar('ouders')}
+</div>`},
+
+fotos:()=>`<div class="scr" style="gap:18px">
+  <div class="top" style="justify-content:flex-start;gap:14px"><button class="round" data-a="tab" data-v="ouders" aria-label="Terug">${ic(I.back,'currentColor',22,2.2)}</button><h1 style="font-size:24px">Eigen foto’s</h1></div>
+  <p class="muted">Een foto van jullie eigen bal, poes of deur werkt vaak nog beter dan een tekening. De foto’s blijven op deze telefoon.</p>
+  ${V.msg?`<p class="msg">${V.msg}</p>`:''}
+  ${T.map(t=>`<div class="card"><span class="label">${t.name}</span>${t.w.map(w=>`<div class="ph">
+     <div class="pic" style="background:${t.bg}">${S.photos[w.id]?`<img src="${S.photos[w.id]}" alt="">`:art(w.id)}</div><b>${w.nl}</b>
+     <label>${S.photos[w.id]?'Andere':'Foto kiezen'}<input type="file" accept="image/*" data-photo="${w.id}"></label>
+     ${S.photos[w.id]?`<button data-a="delPhoto" data-v="${w.id}" aria-label="Foto van ${w.nl} wissen">Wis</button>`:''}</div>`).join('')}</div>`).join('')}
+</div>`
+};
+
+const SHEETS={
+ lang:()=>`<h2>Talen</h2><p class="muted" style="font-size:15px">Spreek je thuis ook een andere taal? Dan zie en hoor je het woord in beide talen.</p>
+   ${[['','Alleen Nederlands'],...Object.entries(LANGS).map(([k,v])=>[k,'Nederlands + '+v[0]])].map(([k,l])=>`<button class="opt ${S.lang===k?'on':''}" data-a="setLang" data-v="${k}">${l}${S.lang===k?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
+ min:()=>`<h2>Lengte van een sessie</h2><p class="muted" style="font-size:15px">Na deze tijd sluit het spel vriendelijk af, ook als niet alle woorden geweest zijn.</p>
+   ${[3,5,10].map(m=>`<button class="opt ${S.min===m?'on':''}" data-a="setMin" data-v="${m}">${m} minuten${S.min===m?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
+ sound:()=>`<h2>Stem van de app</h2><p class="muted" style="font-size:15px">De stem leest woorden voor als je op de luidspreker tikt, en reageert bij het aanwijzen.</p>
+   ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.sound===v?'on':''}" data-a="setSound" data-v="${v}">${l}${+S.sound===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
+ wis:()=>`<h2>Alles wissen?</h2><p class="muted" style="font-size:15px">De gezegde woorden, de foto’s en de instellingen worden van deze telefoon gewist. Dit kun je niet terugdraaien.</p>
+   <button class="btn go" data-a="wisOk">Ja, alles wissen</button><button class="btn" data-a="close">Nee, toch niet</button>`
+};
+
+const app=document.getElementById('app');
+let timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const render=()=>{
+  timers.forEach(clearTimeout);timers=[];
+  app.innerHTML=VIEWS[V.view]()+(V.sheet?`<div class="veil" data-a="close"><div class="sheet" role="dialog" aria-modal="true">${SHEETS[V.sheet]()}</div></div>`:'');
+  if(V.view==='slot')bindSlot();
+  if(V.view==='spel'&&V.step===1)later(()=>{const e=document.getElementById('waittxt');if(e)e.textContent='Zegt je kindje iets? Tik op ‘Gelukt!’'},5200);
+};
+const go=v=>{V.view=v;V.sheet=null;V.msg='';render();window.scrollTo(0,0)};
+const toPoint=()=>{const t=theme(),w=cur();const others=t.w.filter(x=>x.id!==w.id);V.alt=others[Math.floor(Math.random()*others.length)].id;V.first=Math.random()<.5;V.wrong=null;V.ok=false;V.step=2;render()};
+const advance=()=>{
+  V.idx++;V.step=0;V.ok=false;V.wrong=null;
+  if(V.idx>=theme().w.length||Date.now()-V.start>S.min*60000){S.log=[...S.log,today()].slice(-200);save();go('klaar')}else render();
+};
+
+const ACT={
+ begin:()=>{V.back='welkom';V.next='thema';go('slot')},
+ back:()=>go(V.back||'welkom'),
+ tab:v=>go(v),
+ theme:v=>{V.theme=v;V.idx=0;V.step=0;V.start=Date.now();go('spel')},
+ stop:()=>{V.back='spel';V.next='thema';go('slot')},
+ zin:()=>say(cur().zin),
+ speak:()=>sayWord(cur()),
+ ask:()=>say(vraag(cur())),
+ next:()=>{V.step=1;render()},
+ gelukt:()=>{const w=cur();S.said[w.id]=(S.said[w.id]||0)+1;save();toPoint()},
+ again:()=>{sayWord(cur());render()},
+ skip:()=>toPoint(),
+ pick:v=>{
+   if(V.ok)return;const w=cur();
+   if(v===w.id){V.ok=true;V.wrong=null;render();say('Ja! '+naam(w)+'!');later(advance,2200)}
+   else{V.wrong=v;render();const o=ALL.find(x=>x.id===v);say(isDat(o)+' '+vraag(w))}
+ },
+ toOuders:()=>{V.back='klaar';V.next='ouders';go('slot')},
+ afsluiten:()=>go('welkom'),
+ sheet:v=>{V.sheet=v;render()},
+ close:()=>{V.sheet=null;render()},
+ setLang:v=>{S.lang=v;save();V.sheet=null;render()},
+ setMin:v=>{S.min=+v;save();V.sheet=null;render()},
+ setSound:v=>{S.sound=v==='1';save();V.sheet=null;render()},
+ delPhoto:v=>{delete S.photos[v];save();render()},
+ wisOk:()=>{S={lang:'',min:5,sound:true,said:{},photos:{},log:[]};try{localStorage.removeItem(KEY)}catch(e){}V.sheet=null;render()}
+};
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  if(b.classList.contains('veil')&&e.target!==b)return;
+  const f=ACT[b.dataset.a];if(f)f(b.dataset.v,b);
+});
+
+/* eigen foto's: verkleinen en op dit apparaat bewaren */
+const shrink=async file=>{
+  const url=URL.createObjectURL(file);
+  try{const img=new Image();img.src=url;await img.decode();
+    const s=Math.min(1,640/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78)}
+  finally{URL.revokeObjectURL(url)}
+};
+app.addEventListener('change',async e=>{
+  const id=e.target.dataset?.photo;if(!id||!e.target.files[0])return;
+  try{const old=S.photos[id];S.photos[id]=await shrink(e.target.files[0]);
+    if(save())V.msg='';else{if(old)S.photos[id]=old;else delete S.photos[id];V.msg='De telefoon heeft geen ruimte meer voor deze foto. Wis eerst een andere foto.'}}
+  catch(err){V.msg='Deze foto kon niet worden geopend. Probeer een andere.'}
+  render();
+});
+
+/* ouderslot: 3 seconden vasthouden, met twee vingers op een touchscreen */
+function bindSlot(){
+  const b=document.getElementById('slot');if(!b)return;
+  const ps=new Map();let t0=0,raf=0;
+  const reset=()=>{t0=0;cancelAnimationFrame(raf);b.style.setProperty('--p',0);b.classList.remove('hold')};
+  const tick=()=>{const p=Math.min(1,(performance.now()-t0)/3000);b.style.setProperty('--p',p);
+    if(p>=1){reset();ps.clear();go(V.next);return}raf=requestAnimationFrame(tick)};
+  const check=()=>{const need=[...ps.values()].includes('touch')?2:1;
+    if(ps.size>=need){if(!t0){t0=performance.now();b.classList.add('hold');raf=requestAnimationFrame(tick)}}else reset()};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();ps.set(e.pointerId,e.pointerType);try{b.setPointerCapture(e.pointerId)}catch(x){}check()});
+  for(const n of['pointerup','pointercancel'])b.addEventListener(n,e=>{ps.delete(e.pointerId);check()});
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();ps.set('k','key');check()}});
+  b.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){ps.delete('k');check()}});
+  b.addEventListener('blur',()=>{ps.delete('k');check()});
+}
+
+render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>{})}
+try{navigator.storage?.persist?.()}catch(e){}
+}
+</script>
+</body>
+</html>
