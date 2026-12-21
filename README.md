@@ -18,7 +18,7 @@ Vegen werkt zo ook het best: in Safari zelf kan een veeg vanaf de rand van het s
 - **Mijn lessen:** stel zelf een les samen uit woorden van alle thema’s (minstens 2, het best 4 tot 8).
 - **Eigen woorden:** voeg een woord toe met een foto (camera of fotorol) en je eigen stem. Zonder opname leest de telefoon het woord voor.
 - 134 woorden in 11 thema’s, waaronder **Doen** (eten, slapen, lopen…) en **Kleine woordjes** (meer, op, dag, ja, nee…).
-- **Beweging:** bij 20 woorden (poes, hond, koe, eend, kip, schaap, varken, paard, leeuw, vogel, muis, olifant, aap, uil, bus, trein, vliegtuig, brandweerauto, ja en nee) komt de foto even tot leven als je tikt (de poes miauwt echt). Daarna staat het plaatje weer stil. Uit te zetten bij *Voor ouders → Beweging bij tikken*; staat vanzelf uit als de telefoon op ‘minder beweging’ staat.
+- **Beweging:** bij 23 woorden (poes, hond, koe, eend, kip, schaap, varken, paard, leeuw, vogel, muis, olifant, aap, uil, bus, trein, vliegtuig, brandweerauto, ja, nee, zwaaien, dansen en springen) komt de foto even tot leven als je tikt (de poes miauwt echt). Daarna staat het plaatje weer stil. Uit te zetten bij *Voor ouders → Beweging bij tikken*; staat vanzelf uit als de telefoon op ‘minder beweging’ staat.
 
 ## ABC-boek (nog niet zichtbaar)
 Het ABC-boek met klanken staat klaar in de code en in `audio/nl/abc-*.mp3`, maar is uitgezet (`ABC_AAN=false` in `index.html`) omdat de klanken nog niet goed genoeg klinken.
