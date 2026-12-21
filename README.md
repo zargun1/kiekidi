@@ -16,3 +16,7 @@ De app opent dan schermvullend, werkt ook zonder internet en bewaart alles allee
 - `manifest.webmanifest`, `icons/` – naam en icoon op het beginscherm
 - `sw.js` – bewaart de app op de telefoon voor gebruik zonder internet
 - `fonts/` – lettertype Nunito (SIL Open Font License)
+- `audio/nl/` – de stem (woorden, zinnetjes, vragen en complimentjes), gemaakt met ElevenLabs (stem: Daantje)
+- `audio/sfx/` – geluiden van dieren en dingen (miauw, woef, toet-toet, tsjoek-tsjoek…), gemaakt met ElevenLabs
+
+Er zit geen sleutel of account in de app: de geluiden zijn vooraf gemaakt en worden als gewone bestanden meegeleverd.
