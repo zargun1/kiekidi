@@ -174,6 +174,25 @@ nav button.on{color:var(--rust);font-weight:800}
 .lt{position:relative;display:flex}.lt .tile{flex:1;width:100%}
 .lt .edit{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:20px;background:rgb(255 255 255/.8);display:grid;place-items:center}
 .sect{margin-top:6px;font-size:20px;font-weight:800}
+.pic video.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s;pointer-events:none}
+.pic video.clip.on{opacity:1}
+.tile i.abci{font-style:normal;font-size:19px;font-weight:800;color:#3B5A9A;letter-spacing:.5px}
+.abcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px}
+.lt-tile{aspect-ratio:1;border-radius:18px;background:var(--card);font-size:36px;font-weight:800;line-height:1;position:relative;display:grid;place-items:center;color:var(--ink)}
+.lt-tile.mine{background:#FCE1E1;color:#26252B}
+.lt-tile i{position:absolute;top:5px;right:7px;font-style:normal;font-size:14px;color:#C2410C}
+.card.mijn{display:flex;align-items:center;gap:16px;text-align:left;background:#FCE1E1;color:#26252B}
+.card.mijn.leeg{background:var(--card);color:var(--ink)}
+.card.mijn small{display:block;font-size:14px;font-weight:700;opacity:.75}.card.mijn b{font-size:20px}
+.lt-big{width:72px;height:72px;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;color:#C2410C;flex:none}
+.bigletter{flex:1 1 0;min-height:200px;max-height:440px;border-radius:32px;background:#E6ECF8;color:#26252B;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.bigletter span[lang]{font-size:min(44vw,230px);font-weight:800;line-height:1}
+.bigletter.mine{background:#FCE1E1}
+.bigletter small{font-size:17px;font-weight:800;color:#C2410C}
+.abcw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.abcw>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.abcw .pic{aspect-ratio:1;border-radius:20px}.abcw b{font-size:17px}
+@media(prefers-reduced-motion:reduce){.pic video.clip{transition:none}}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .pk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 8px;border-radius:18px;font-size:14px;font-weight:700;line-height:1.2;position:relative;overflow-wrap:anywhere;text-align:center}
 .pk .pic{aspect-ratio:1;border-radius:14px}
@@ -284,7 +303,9 @@ const T=[
      W('boek','het','Kijk, een boek! Zullen we lezen?','kitap','كتاب','książka','book'),
      W('ballon','de','Kijk, een ballon! Hij vliegt omhoog!','balon','بالون','balon','balloon'),
      W('puzzel','de','Kijk, een puzzel! Waar past dit stukje?','yapboz','أحجية','układanka','puzzle'),
-     W('knuffel','de','Kijk, een knuffel! Lekker zacht.','peluş','دمية محشوة','przytulanka','cuddly toy')]},
+     W('knuffel','de','Kijk, een knuffel! Lekker zacht.','peluş','دمية محشوة','przytulanka','cuddly toy'),
+     W('cadeau','het','Kijk, een cadeau! Wat zit erin?','hediye','هدية','prezent','present'),
+     W('xylofoon','de','Kijk, een xylofoon! Ting ting ting.','ksilofon','إكسيليفون','ksylofon','xylophone')]},
  {id:'dieren',name:'Dieren',bg:'#E3F0EE',d:'M8 15c0-2.5 1.8-4 4-4s4 1.5 4 4-1.8 4-4 4-4-1.5-4-4zM4 10a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M17 10a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M7.5 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M13.5 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
   tip:'Doe samen de dieren na: “Miauw! Woef! Boe!” Wie doet de poes?',
   w:[W('poes','de','Kijk, een poes! Miauw!','kedi','قطة','kot','cat'),
@@ -302,7 +323,10 @@ const T=[
      W('vlinder','de','Kijk, een vlinder! Fladder fladder.','kelebek','فراشة','motyl','butterfly'),
      W('olifant','de','Kijk, een olifant! Een hele grote olifant.','fil','فيل','słoń','elephant'),
      W('aap','de','Kijk, een aap! Oe oe aa aa!','maymun','قرد','małpa','monkey'),
-     W('leeuw','de','Kijk, een leeuw! Roaaar!','aslan','أسد','lew','lion')]},
+     W('leeuw','de','Kijk, een leeuw! Roaaar!','aslan','أسد','lew','lion'),
+     W('giraf','de','Kijk, een giraf! Met een hele lange nek.','zürafa','زرافة','żyrafa','giraffe'),
+     W('uil','de','Kijk, een uil! Oehoe, oehoe.','baykuş','بومة','sowa','owl'),
+     W('inktvis','de','Kijk, een inktvis! Met acht armen.','ahtapot','أخطبوط','ośmiornica','octopus')]},
  {id:'eten',name:'Eten',bg:'#FBEFC9',d:'M12 8c-3-2-7 0-7 5s3 8 7 7c4 1 7-3 7-7s-4-7-7-5zM12 8c0-2 1-3.5 3-4.5',
   tip:'Benoem bij het eten wat er op tafel staat: “Appel! Brood!” Laat je kindje wijzen.',
   w:[W('appel','de','Kijk, een appel! Mmm, lekker.','elma','تفاحة','jabłko','apple'),
@@ -393,7 +417,8 @@ const T=[
      W('politieauto','de','Kijk, een politieauto! Tatuu!','polis arabası','سيارة شرطة','radiowóz','police car'),
      W('helikopter','de','Kijk, een helikopter! Hoog in de lucht.','helikopter','مروحية','helikopter','helicopter'),
      W('motor','de','Kijk, een motor! Vroem vroem!','motosiklet','دراجة نارية','motor','motorbike'),
-     W('kinderwagen','de','Kijk, een kinderwagen! Lekker wandelen.','bebek arabası','عربة أطفال','wózek','pram')]},
+     W('kinderwagen','de','Kijk, een kinderwagen! Lekker wandelen.','bebek arabası','عربة أطفال','wózek','pram'),
+     W('quad','de','Kijk, een quad! Vroem vroem.','ATV','دراجة رباعية','quad','quad bike')]},
  {id:'familie',name:'Familie',bg:'#FCE1E1',d:'M9 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M17 8a2 2 0 1 0 0 4a2 2 0 1 0 0-4M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2 1.3-4 3-4s3 2 3 4',
   tip:'Kijk samen naar foto’s van de familie en zeg wie het is: “Mama! Opa!” Tip: zet bij ‘Eigen foto’s’ echte foto’s van jullie familie.',
   w:[W('mama','','Kijk, mama! Hallo mama!','anne','ماما','mama','mummy'),
@@ -439,7 +464,7 @@ const byId=id=>ALL.find(w=>w.id===id);
 const clean=(s,max)=>String(s||'').replace(/'/g,'’').replace(/[<>&"`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,max);
 
 /* opslag: alleen op dit apparaat */
-const DEF=()=>({lang:'',min:5,sound:true,sfx:true,pics:'foto',mode:'stap',said:{},photos:{},log:[],lessen:[],veeg:0});
+const DEF=()=>({lang:'',min:5,sound:true,sfx:true,pics:'foto',mode:'stap',said:{},photos:{},log:[],lessen:[],veeg:0,naam:'',beweeg:!matchMedia('(prefers-reduced-motion: reduce)').matches});
 let S=DEF();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 if(!Array.isArray(S.lessen))S.lessen=[];
@@ -451,7 +476,7 @@ const V={list:[],view:'welkom',theme:null,idx:0,step:0,back:'welkom',next:'thema
 
 /* stem en geluiden: opgenomen geluidsbestanden (stem Daantje, ElevenLabs).
    Ontbreekt een bestand, dan leest de stem van de telefoon de tekst voor. */
-const SFX=new Set(['appel','auto','baby','bal','blokken','boek','boot','bus','deur','eend','fiets','hand','hond','koe','lamp','melk','poes','tractor','trein','vis','vliegtuig','vogel','kip','paard','schaap','varken','muis','olifant','aap','leeuw','bad','telefoon','sleutel','regen','brandweerauto','politieauto','helikopter','motor','vrachtwagen','springen']);
+const SFX=new Set(['appel','auto','baby','bal','blokken','boek','boot','bus','deur','eend','fiets','hand','hond','koe','lamp','melk','poes','tractor','trein','vis','vliegtuig','vogel','kip','paard','schaap','varken','muis','olifant','aap','leeuw','bad','telefoon','sleutel','regen','brandweerauto','politieauto','helikopter','motor','vrachtwagen','springen','uil']);
 const LOF=['goedzo','knap','super'];
 const au=new Audio();au.preload='auto';
 const blobs=new Map();
@@ -499,7 +524,31 @@ const vClip=(w,k='')=>{
     if(k==='dat'&&OWN.has(w.id))return mine(w.id);
     return{k:'v',text,bcp:'nl-NL'}}
   return V_(k?w.id+'-'+k:w.id,text)};
-const sayWord=w=>{const l=[vClip(w),...sndOf(w)];if(S.lang&&w[S.lang])l.push({k:'v',text:w[S.lang],bcp:LANGS[S.lang][2]});play(l)};
+const sayWord=(w,noSnd)=>{const l=[vClip(w),...(noSnd?[]:sndOf(w))];if(S.lang&&w[S.lang])l.push({k:'v',text:w[S.lang],bcp:LANGS[S.lang][2]});play(l)};
+/* beweging: bij een paar foto's komt het plaatje even tot leven (vid/<id>.mp4, begint en eindigt op foto a).
+   Het getal is het moment (seconden) waarop het geluid hoort te klinken, zodat de poes miauwt als haar bek opengaat. */
+const CLIP={poes:1.6,koe:1.0,bus:0.4};
+const clipOk=(w,pic)=>{if(!(w.id in CLIP)||!S.beweeg)return false;const im=pic&&pic.querySelector('img');return!!(im&&im.getAttribute('src')==='img/'+w.id+'-a.jpg')};
+const moveClip=(w,pic)=>{
+  const old=pic.querySelector('video.clip');if(old)old.remove();
+  const vd=document.createElement('video');vd.className='clip';vd.muted=true;vd.playsInline=true;vd.setAttribute('playsinline','');vd.setAttribute('aria-hidden','true');
+  pic.appendChild(vd);let fired=false,done=false;
+  const snd=()=>{if(fired)return;fired=true;const x=sndOf(w);if(x.length)play(x)};
+  const end=()=>{if(done)return;done=true;snd();vd.classList.remove('on');setTimeout(()=>vd.remove(),300)};
+  vd.addEventListener('playing',()=>vd.classList.add('on'));
+  vd.addEventListener('timeupdate',()=>{if(vd.currentTime>=CLIP[w.id])snd()});
+  vd.addEventListener('ended',end);vd.addEventListener('error',end);
+  getClip('vid/'+w.id+'.mp4').then(u=>{if(!vd.isConnected)return;vd.src=u;const p=vd.play();if(p)p.catch(end)}).catch(end)};
+const tapWord=(w,b)=>{const pic=b&&(b.classList.contains('pic')?b:b.querySelector('.pic'));
+  if(pic&&clipOk(w,pic)){sayWord(w,true);moveClip(w,pic)}else sayWord(w);hop(pic||b)};
+/* ABC-boek: per letter de klank (audio/nl/abc-<letter>.mp3) en woorden die zo beginnen */
+const ABC=[['a','aap appel auto'],['b','bal beer boot'],['c','cadeau'],['d','deur druif dag'],['e','eend emmer ei'],['f','fiets fles'],['g','giraf glijbaan'],
+  ['h','hond huis hand'],['i','inktvis'],['j','jas jurk ja'],['k','koe kip kaas'],['l','lamp leeuw lepel'],['m','maan muis melk'],['n','neus nee'],
+  ['o','oor oog olifant'],['p','poes pop paard'],['q','quad'],['r','raam regen'],['s','sok ster sneeuw'],['t','trein tafel tractor'],['u','uil'],
+  ['v','vis voet vogel'],['w','water wortel'],['x','xylofoon'],['y','yoghurt'],['z','zon zwaaien']].map(([l,w])=>({l,w:w.split(' ')}));
+const abcWords=x=>x.w.map(byId).filter(w=>w&&!NO_FOTO.has(w.id)).slice(0,3);
+const naamL=()=>{const n=String(S.naam||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();return/^[a-z]/.test(n)?n[0]:''};
+const klank=x=>({k:'v',src:'audio/nl/abc-'+x.l+'.mp3',text:x.l+', '+x.l+', '+((byId(x.w[0])||{}).nl||''),bcp:'nl-NL'});
 const dn=w=>(w.de?w.de+' ':'')+w.nl;
 const naam=w=>dn(w)[0].toUpperCase()+dn(w).slice(1);
 const vraag=w=>w.vb?`Wie is aan het ${w.nl}?`:`Waar ${w.mv?'zijn':'is'} ${dn(w)}?`;
@@ -575,7 +624,7 @@ const cur=()=>byId(list()[V.idx])||theme().w[0]||ALL[0];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // Ingebouwde foto's (img/<id>-a.jpg en -b.jpg). Per woord wisselt de app tussen de varianten,
 // zodat je kindje leert dat 'bal' niet maar één bal is. Een eigen foto gaat altijd voor.
-const FOTO_V={neus:'b',oog:'a',ster:'b',vinger:'a',au:'a',meer:'a'},NO_FOTO=new Set(['buik','mama','papa','oma','opa']);
+const FOTO_V={neus:'b',oog:'a',ster:'b',vinger:'a',au:'a',meer:'a',poes:'a',koe:'a',bus:'a'},NO_FOTO=new Set(['buik','mama','papa','oma','opa']);
 let phv={};
 const fotoOf=(id,force)=>{if(!BUILT.has(id)||NO_FOTO.has(id)||(S.pics!=='foto'&&!force))return'';
   if(!phv[id]){const v=FOTO_V[id]||'ab';phv[id]=v[Math.floor(Math.random()*v.length)]}
@@ -641,6 +690,8 @@ thema:()=>`<div class="scr nav">
   </div>
   <div class="grid">${themes().map(t=>`<button class="tile" style="background:${t.bg}" data-a="theme" data-v="${t.id}">
     <i>${ic(t.d,'#26252B',28,1.9)}</i><span><b>${t.name}</b><small>${t.w.slice(0,3).map(w=>w.nl).join(', ')}${t.w.length>3?' …':''}</small></span></button>`).join('')}</div>
+  <h2 class="sect">Letters</h2>
+  <div class="grid"><button class="tile" style="background:#E6ECF8" data-a="abc"><i class="abci" aria-hidden="true">abc</i><span><b>ABC-boek</b><small>Klanken · vanaf ± 2,5 jaar</small></span></button></div>
   <h2 class="sect">Mijn lessen</h2>
   <div class="grid">${S.lessen.map(l=>{const ws=l.ids.map(byId).filter(Boolean);return`<div class="lt">
     <button class="tile" style="background:#F6EBDD" data-a="les" data-v="${l.id}"><i>${ic(I.list,'#26252B',28,1.9)}</i><span><b style="padding-right:30px">${l.name}</b><small>${ws.length} woorden: ${ws.slice(0,3).map(w=>w.nl).join(', ')}${ws.length>3?' …':''}</small></span></button>
@@ -731,6 +782,8 @@ ouders:()=>{
     ${row('sheet','pics','Plaatjes',S.pics==='foto'?'Echte foto’s':'Tekeningen')}
     ${row('sheet','sound','Stem van de app',S.sound?'Aan':'Uit')}
     ${row('sheet','sfx','Geluiden van dieren en dingen',S.sfx?'Aan':'Uit')}
+    ${row('sheet','beweeg','Beweging bij tikken',S.beweeg?'Aan':'Uit')}
+    ${row('sheet','naam','Naam van je kindje',S.naam||'Niet ingevuld')}
     ${row('sheet','wis','Alles wissen','')}
   </div>
   ${app1?'':`<div class="card note">${ic(I.home,'#2F6F6B',22)}<div><b style="display:block;font-size:15px">Zet de app op je beginscherm</b><span style="font-size:14px">Tik in Safari op Deel en kies ‘Zet op beginscherm’. Dan opent Wijs &amp; Zeg schermvullend en werkt vegen het best: in Safari kan een veeg vanaf de rand je terug laten gaan.</span></div></div>`}
@@ -758,6 +811,24 @@ fotos:()=>`<div class="scr" style="gap:18px">
      <label>${PH.has(w.id)?'Andere':'Foto kiezen'}<input type="file" accept="image/*" data-photo="${w.id}"></label>
      ${PH.has(w.id)?`<button data-a="delPhoto" data-v="${w.id}" aria-label="Foto van ${w.nl} wissen">Wis</button>`:''}</div>`).join('')}</div>`).join('')}
 </div>`,
+
+abc:()=>{const nl=naamL();return`<div class="scr" style="gap:18px">
+  <div class="top" style="justify-content:flex-start;gap:14px"><button class="round" data-a="tab" data-v="thema" aria-label="Terug">${ic(I.back,'currentColor',22,2.2)}</button><h1 style="font-size:24px">ABC-boek</h1></div>
+  <p class="muted">Tik op een letter en hoor de <b>klank</b>: mmm, zoals in maan. Zeg hem samen na en zoek dingen die zo beginnen. Fijn vanaf ongeveer 2,5 jaar; jongere kindjes vinden de foto’s en geluiden ook leuk.</p>
+  ${nl?`<button class="card mijn" data-a="letter" data-v="${nl}"><span class="lt-big">${nl.toUpperCase()}${nl}</span><span><small>♥ De letter van</small><b>${S.naam}</b></span></button>`
+      :`<button class="card mijn leeg" data-a="sheet" data-v="naam"><span class="lt-big">♥</span><span><small>De letter van je kindje</small><b>Vul de naam in</b></span></button>`}
+  <div class="abcgrid">${ABC.map(x=>`<button class="lt-tile ${x.l===nl?'mine':''}" data-a="letter" data-v="${x.l}" aria-label="Letter ${x.l}">${x.l}${x.l===nl?'<i aria-hidden="true">♥</i>':''}</button>`).join('')}</div>
+</div>`},
+
+letter:()=>{const x=ABC[V.li],mine=x.l===naamL(),ws=abcWords(x);return`<div class="scr swipe" style="gap:16px">
+  <div class="top"><button class="round" data-a="tab" data-v="abc" aria-label="Terug naar alle letters">${ic(I.back,'currentColor',22,2.2)}</button><span class="count">${V.li+1}/${ABC.length}</span></div>
+  <div id="sw">
+    <button class="bigletter ${mine?'mine':''}" data-a="klank" aria-label="Letter ${x.l}, tik om de klank te horen">
+      ${mine?`<small>♥ De letter van ${S.naam}</small>`:''}<span lang="nl">${mine?x.l.toUpperCase()+' ':''}${x.l}</span><span class="hint">${ic(I.sound,'#26252B',20)}</span></button>
+    <div class="abcw">${ws.map(w=>`<div><button class="pic tap" style="background:${w.t.bg}" data-a="abcWord" data-v="${w.id}" aria-label="${w.nl}, tik om te horen">${imgOf(w)}</button><b>${w.nl}</b></div>`).join('')}</div>
+    ${S.veeg<6?`<p class="veeg"><i aria-hidden="true">←</i>Veeg voor de volgende letter</p>`:''}
+  </div>
+</div>`},
 
 lessen:()=>`<div class="scr" style="gap:18px">
   <div class="top" style="justify-content:flex-start;gap:14px"><button class="round" data-a="tab" data-v="ouders" aria-label="Terug">${ic(I.back,'currentColor',22,2.2)}</button><h1 style="font-size:24px">Mijn lessen</h1></div>
@@ -816,6 +887,11 @@ const SHEETS={
    ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.sound===v?'on':''}" data-a="setSound" data-v="${v}">${l}${+S.sound===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  pics:()=>`<h2>Plaatjes</h2><p class="muted" style="font-size:15px">Echte foto’s helpen je kindje om het woord terug te vinden in het echt. Bij de meeste woorden zijn er twee foto’s die afwisselen. Eigen foto’s gaan altijd voor. Woorden zonder tekening tonen ook bij ‘Tekeningen’ een foto.</p>
    ${[['foto','Echte foto’s'],['teken','Tekeningen']].map(([v,l])=>`<button class="opt ${S.pics===v?'on':''}" data-a="setPics" data-v="${v}">${l}${S.pics===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
+ beweeg:()=>`<h2>Beweging bij tikken</h2><p class="muted" style="font-size:15px">Bij een paar foto’s komt het plaatje even tot leven als je kindje tikt: de poes miauwt echt en de koe loeit. Na een paar tellen staat het plaatje weer stil.</p>
+   ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.beweeg===v?'on':''}" data-a="setBeweeg" data-v="${v}">${l}${+S.beweeg===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
+ naam:()=>`<h2>Naam van je kindje</h2><p class="muted" style="font-size:15px">Dan krijgt de eerste letter van de naam een hartje in het ABC-boek. De naam blijft alleen op deze telefoon.</p>
+   <input class="inp" data-in="naam" value="${S.naam||''}" maxlength="20" placeholder="Bijvoorbeeld: Noor" autocomplete="off" autocorrect="off">
+   <button class="btn go" data-a="naamOk">Bewaren</button><button class="btn" data-a="close">Annuleren</button>`,
  sfx:()=>`<h2>Geluiden</h2><p class="muted" style="font-size:15px">Na het woord hoor je het geluid erbij: de poes miauwt, de auto toetert, de trein zegt tsjoek-tsjoek.</p>
    ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.sfx===v?'on':''}" data-a="setSfx" data-v="${v}">${l}${+S.sfx===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  mode:()=>`<h2>Spelvorm</h2>
@@ -836,6 +912,7 @@ const render=()=>{
   app.innerHTML=VIEWS[V.view]()+(V.sheet?`<div class="veil" data-a="close"><div class="sheet" role="dialog" aria-modal="true">${SHEETS[V.sheet]()}</div></div>`:'');
   if(V.view==='slot')bindSlot();
   if(V.view==='bord')later(finish,Math.max(1000,S.min*60000-(Date.now()-V.start)));
+  if(V.view==='letter'&&V.lastL!==V.li){V.lastL=V.li;later(()=>play([klank(ABC[V.li])]),350)}
   if(V.view==='spel'&&V.step===1)later(()=>{const e=document.getElementById('waittxt');if(e)e.textContent='Zegt je kindje iets? Tik op ‘Gelukt!’'},5200);
 };
 const go=v=>{if(REC&&v!=='stem')recStop();if(v==='home')phv={};V.view=v;V.sheet=null;V.msg='';render();window.scrollTo(0,0)};
@@ -847,9 +924,11 @@ const toPoint=()=>{const w=cur();if(w.np)return advance();
   const same=pool.filter(x=>!!x.vb===!!w.vb);if(same.length)pool=same;
   V.alt=pool[Math.floor(Math.random()*pool.length)].id;V.first=Math.random()<.5;V.wrong=null;V.ok=false;V.step=2;render()};
 /* vegen: naar links = verder, naar rechts = terug */
+const swV=()=>(V.view==='spel'||V.view==='letter')&&!V.sheet;
 const swipe=dir=>{
-  if(V.view!=='spel'||V.sheet)return;
+  if(!swV())return;
   if(S.veeg<6){S.veeg++;save()}
+  if(V.view==='letter'){if(dir<0){if(V.li<ABC.length-1){V.li++;render()}else go('abc')}else if(V.li>0){V.li--;render()}return}
   if(dir<0){if(V.step===0)ACT.next();else if(V.step===1)ACT.skip();else advance()}
   else if(V.step>0){V.step--;V.ok=false;V.wrong=null;render()}
   else if(V.idx>0){V.idx--;V.step=0;V.ok=false;V.wrong=null;render()}};
@@ -894,8 +973,14 @@ const ACT={
  ewDelOk:()=>{const id=V.ew&&V.ew.id;if(!id)return;
    dbDo('woord','readwrite',st=>st.delete(id)).catch(()=>{}).then(()=>ewClean(id)).then(()=>{
      EIGEN.w=EIGEN.w.filter(x=>x.id!==id);rebuild();S.lessen.forEach(l=>{l.ids=l.ids.filter(x=>x!==id)});delete S.said[id];save();V.ew=null;go('eigen')})},
- name:(v,b)=>{sayWord(cur());hop(b)},
- bordTap:(v,b)=>{const w=ALL.find(x=>x.id===v);if(!w)return;sayWord(w);hop(b.querySelector('.pic'))},
+ name:(v,b)=>tapWord(cur(),b),
+ bordTap:(v,b)=>{const w=byId(v);if(w)tapWord(w,b)},
+ abc:()=>go('abc'),
+ letter:v=>{V.li=Math.max(0,ABC.findIndex(x=>x.l===v));V.lastL=-1;go('letter')},
+ klank:(v,b)=>{play([klank(ABC[V.li])]);hop(b)},
+ abcWord:(v,b)=>{const w=byId(v);if(w)tapWord(w,b)},
+ naamOk:()=>{S.naam=clean(V.naam===undefined?S.naam:V.naam,20);V.naam=undefined;save();V.sheet=null;render()},
+ setBeweeg:v=>{S.beweeg=v==='1';save();V.sheet=null;render()},
  setMode:v=>{S.mode=v;save();V.sheet=null;render()},
  stop:()=>{V.back=V.view;V.next='thema';go('slot')},
  zin:()=>play([vClip(cur(),'zin')]),
@@ -956,10 +1041,11 @@ app.addEventListener('change',async e=>{
 /* typen: bewaren zonder opnieuw te tekenen, zodat het toetsenbord blijft staan */
 app.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;
   if(k==='lesname'&&V.le)V.le.name=e.target.value;
+  if(k==='naam')V.naam=e.target.value;
   if((k==='nl'||k==='zin')&&V.ew){V.ew[k]=e.target.value;
     const sb=document.getElementById('saveBtn');if(sb)sb.disabled=!ewOk();const h=document.getElementById('ewHint');if(h)h.textContent=ewHint()}});
 /* vegen in het spel: het plaatje schuift een stukje mee */
-app.addEventListener('pointerdown',e=>{if(V.view!=='spel'||V.sheet||!e.isPrimary)return;sw={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,on:false}});
+app.addEventListener('pointerdown',e=>{if(!swV()||!e.isPrimary)return;sw={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,on:false}});
 app.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
   if(!sw.on&&Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.3)sw.on=true;
   if(sw.on){const el=document.getElementById('sw');if(el){el.classList.add('drag');el.style.transform=`translateX(${Math.round(dx*.35)}px)`}}});
@@ -967,9 +1053,9 @@ const swEnd=e=>{if(!sw||e.pointerId!==sw.id)return;const s0=sw;sw=null;const dx=
   const el=document.getElementById('sw');if(el){el.classList.remove('drag');el.style.transform=''}
   if(!s0.on)return;swAt=Date.now();
   if(e.type==='pointerup'&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3&&Date.now()-s0.t<1500)swipe(dx<0?-1:1)};
-app.addEventListener('dragstart',e=>{if(V.view==='spel')e.preventDefault()});
+app.addEventListener('dragstart',e=>{if(swV())e.preventDefault()});
 app.addEventListener('pointerup',swEnd);app.addEventListener('pointercancel',swEnd);
-addEventListener('keydown',e=>{if(V.view==='spel'&&!V.sheet&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();swipe(e.key==='ArrowLeft'?-1:1)}});
+addEventListener('keydown',e=>{if(swV()&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();swipe(e.key==='ArrowLeft'?-1:1)}});
 
 /* ouderslot: 3 seconden vasthouden, met twee vingers op een touchscreen */
 function bindSlot(){

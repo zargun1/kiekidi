@@ -17,15 +17,23 @@ Vegen werkt zo ook het best: in Safari zelf kan een veeg vanaf de rand van het s
 - **Tik op de foto** om het woord te horen.
 - **Mijn lessen:** stel zelf een les samen uit woorden van alle thema’s (minstens 2, het best 4 tot 8).
 - **Eigen woorden:** voeg een woord toe met een foto (camera of fotorol) en je eigen stem. Zonder opname leest de telefoon het woord voor.
-- 128 woorden in 11 thema’s, waaronder **Doen** (eten, slapen, lopen…) en **Kleine woordjes** (meer, op, dag, ja, nee…).
+- 134 woorden in 11 thema’s, waaronder **Doen** (eten, slapen, lopen…) en **Kleine woordjes** (meer, op, dag, ja, nee…).
+- **Beweging:** bij de poes, de koe en de bus komt de foto even tot leven als je tikt (de poes miauwt echt). Daarna staat het plaatje weer stil. Uit te zetten bij *Voor ouders → Beweging bij tikken*; staat vanzelf uit als de telefoon op ‘minder beweging’ staat.
+
+## ABC-boek (vanaf ± 2,5 jaar)
+- Per letter de **klank** (mmm… maan), niet de lettername. Tik op de grote letter om hem nog eens te horen.
+- Bij elke letter 1 tot 3 foto’s van woorden die zo beginnen; tik erop om het woord te horen.
+- Veeg naar de volgende of vorige letter.
+- Vul bij *Voor ouders → Naam van je kindje* de naam in: de eerste letter krijgt dan een hartje. De naam blijft op de telefoon.
 
 ## Wat er in staat
 - `index.html` – de hele app (schermen, tekeningen, spel)
 - `manifest.webmanifest`, `icons/` – naam en icoon op het beginscherm
 - `sw.js` – bewaart de app op de telefoon voor gebruik zonder internet
 - `fonts/` – lettertype Nunito (SIL Open Font License)
-- `audio/nl/` – de stem (woorden, zinnetjes, vragen en complimentjes), gemaakt met ElevenLabs (stem: Daantje)
+- `audio/nl/` – de stem (woorden, zinnetjes, vragen, complimentjes en de klanken van het ABC-boek), gemaakt met ElevenLabs (stem: Daantje)
 - `audio/sfx/` – geluiden van dieren en dingen (miauw, woef, toet-toet, tsjoek-tsjoek…), gemaakt met ElevenLabs
+- `vid/` – korte beweegfilmpjes (4 seconden, zonder geluid) die beginnen en eindigen op de foto, gemaakt met Higgsfield
 - `img/` – echte foto’s, meestal twee per woord (`<woord>-a.jpg` en `<woord>-b.jpg`), gemaakt met Higgsfield. Buik en de familie (mama, papa, oma, opa) hebben geen ingebouwde foto: daar werken eigen foto’s het best.
 
 Eigen foto’s, opnames, eigen woorden en lessen staan alleen op de telefoon zelf (IndexedDB en localStorage).
