@@ -527,7 +527,7 @@ const vClip=(w,k='')=>{
 const sayWord=(w,noSnd)=>{const l=[vClip(w),...(noSnd?[]:sndOf(w))];if(S.lang&&w[S.lang])l.push({k:'v',text:w[S.lang],bcp:LANGS[S.lang][2]});play(l)};
 /* beweging: bij een paar foto's komt het plaatje even tot leven (vid/<id>.mp4, begint en eindigt op foto a).
    Het getal is het moment (seconden) waarop het geluid hoort te klinken, zodat de poes miauwt als haar bek opengaat. */
-const CLIP={poes:1.6,koe:1.0,bus:0.4};
+const CLIP={poes:1.6,koe:1.0,bus:0.4,hond:1.8,eend:0.9,kip:1.8,schaap:1.4,varken:0.6,paard:0.4,leeuw:1.4,vogel:0.7,trein:0.3};
 const clipOk=(w,pic)=>{if(!(w.id in CLIP)||!S.beweeg)return false;const im=pic&&pic.querySelector('img');return!!(im&&im.getAttribute('src')==='img/'+w.id+'-a.jpg')};
 const moveClip=(w,pic)=>{
   const old=pic.querySelector('video.clip');if(old)old.remove();
@@ -542,6 +542,8 @@ const moveClip=(w,pic)=>{
 const tapWord=(w,b)=>{const pic=b&&(b.classList.contains('pic')?b:b.querySelector('.pic'));
   if(pic&&clipOk(w,pic)){sayWord(w,true);moveClip(w,pic)}else sayWord(w);hop(pic||b)};
 /* ABC-boek: per letter de klank (audio/nl/abc-<letter>.mp3) en woorden die zo beginnen */
+/* Het ABC-boek is nog niet af: de klanken klinken nog niet goed genoeg. Zet ABC_AAN op true om het weer te tonen. */
+const ABC_AAN=false;
 const ABC=[['a','aap appel auto'],['b','bal beer boot'],['c','cadeau'],['d','deur druif dag'],['e','eend emmer ei'],['f','fiets fles'],['g','giraf glijbaan'],
   ['h','hond huis hand'],['i','inktvis'],['j','jas jurk ja'],['k','koe kip kaas'],['l','lamp leeuw lepel'],['m','maan muis melk'],['n','neus nee'],
   ['o','oor oog olifant'],['p','poes pop paard'],['q','quad'],['r','raam regen'],['s','sok ster sneeuw'],['t','trein tafel tractor'],['u','uil'],
@@ -624,7 +626,7 @@ const cur=()=>byId(list()[V.idx])||theme().w[0]||ALL[0];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // Ingebouwde foto's (img/<id>-a.jpg en -b.jpg). Per woord wisselt de app tussen de varianten,
 // zodat je kindje leert dat 'bal' niet maar één bal is. Een eigen foto gaat altijd voor.
-const FOTO_V={neus:'b',oog:'a',ster:'b',vinger:'a',au:'a',meer:'a',poes:'a',koe:'a',bus:'a'},NO_FOTO=new Set(['buik','mama','papa','oma','opa']);
+const FOTO_V={neus:'b',oog:'a',ster:'b',vinger:'a',au:'a',meer:'a',poes:'a',koe:'a',bus:'a',hond:'a',eend:'a',kip:'a',schaap:'a',varken:'a',paard:'a',leeuw:'a',vogel:'a',trein:'a'},NO_FOTO=new Set(['buik','mama','papa','oma','opa']);
 let phv={};
 const fotoOf=(id,force)=>{if(!BUILT.has(id)||NO_FOTO.has(id)||(S.pics!=='foto'&&!force))return'';
   if(!phv[id]){const v=FOTO_V[id]||'ab';phv[id]=v[Math.floor(Math.random()*v.length)]}
@@ -690,8 +692,8 @@ thema:()=>`<div class="scr nav">
   </div>
   <div class="grid">${themes().map(t=>`<button class="tile" style="background:${t.bg}" data-a="theme" data-v="${t.id}">
     <i>${ic(t.d,'#26252B',28,1.9)}</i><span><b>${t.name}</b><small>${t.w.slice(0,3).map(w=>w.nl).join(', ')}${t.w.length>3?' …':''}</small></span></button>`).join('')}</div>
-  <h2 class="sect">Letters</h2>
-  <div class="grid"><button class="tile" style="background:#E6ECF8" data-a="abc"><i class="abci" aria-hidden="true">abc</i><span><b>ABC-boek</b><small>Klanken · vanaf ± 2,5 jaar</small></span></button></div>
+  ${ABC_AAN?`<h2 class="sect">Letters</h2>
+  <div class="grid"><button class="tile" style="background:#E6ECF8" data-a="abc"><i class="abci" aria-hidden="true">abc</i><span><b>ABC-boek</b><small>Klanken · vanaf ± 2,5 jaar</small></span></button></div>`:''}
   <h2 class="sect">Mijn lessen</h2>
   <div class="grid">${S.lessen.map(l=>{const ws=l.ids.map(byId).filter(Boolean);return`<div class="lt">
     <button class="tile" style="background:#F6EBDD" data-a="les" data-v="${l.id}"><i>${ic(I.list,'#26252B',28,1.9)}</i><span><b style="padding-right:30px">${l.name}</b><small>${ws.length} woorden: ${ws.slice(0,3).map(w=>w.nl).join(', ')}${ws.length>3?' …':''}</small></span></button>
@@ -783,7 +785,7 @@ ouders:()=>{
     ${row('sheet','sound','Stem van de app',S.sound?'Aan':'Uit')}
     ${row('sheet','sfx','Geluiden van dieren en dingen',S.sfx?'Aan':'Uit')}
     ${row('sheet','beweeg','Beweging bij tikken',S.beweeg?'Aan':'Uit')}
-    ${row('sheet','naam','Naam van je kindje',S.naam||'Niet ingevuld')}
+    ${ABC_AAN?row('sheet','naam','Naam van je kindje',S.naam||'Niet ingevuld'):''}
     ${row('sheet','wis','Alles wissen','')}
   </div>
   ${app1?'':`<div class="card note">${ic(I.home,'#2F6F6B',22)}<div><b style="display:block;font-size:15px">Zet de app op je beginscherm</b><span style="font-size:14px">Tik in Safari op Deel en kies ‘Zet op beginscherm’. Dan opent Wijs &amp; Zeg schermvullend en werkt vegen het best: in Safari kan een veeg vanaf de rand je terug laten gaan.</span></div></div>`}
@@ -887,7 +889,7 @@ const SHEETS={
    ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.sound===v?'on':''}" data-a="setSound" data-v="${v}">${l}${+S.sound===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  pics:()=>`<h2>Plaatjes</h2><p class="muted" style="font-size:15px">Echte foto’s helpen je kindje om het woord terug te vinden in het echt. Bij de meeste woorden zijn er twee foto’s die afwisselen. Eigen foto’s gaan altijd voor. Woorden zonder tekening tonen ook bij ‘Tekeningen’ een foto.</p>
    ${[['foto','Echte foto’s'],['teken','Tekeningen']].map(([v,l])=>`<button class="opt ${S.pics===v?'on':''}" data-a="setPics" data-v="${v}">${l}${S.pics===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
- beweeg:()=>`<h2>Beweging bij tikken</h2><p class="muted" style="font-size:15px">Bij een paar foto’s komt het plaatje even tot leven als je kindje tikt: de poes miauwt echt en de koe loeit. Na een paar tellen staat het plaatje weer stil.</p>
+ beweeg:()=>`<h2>Beweging bij tikken</h2><p class="muted" style="font-size:15px">Bij een paar foto’s komt het plaatje even tot leven als je kindje tikt: de poes miauwt echt, de hond blaft en de leeuw brult. Na een paar tellen staat het plaatje weer stil.</p>
    ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.beweeg===v?'on':''}" data-a="setBeweeg" data-v="${v}">${l}${+S.beweeg===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  naam:()=>`<h2>Naam van je kindje</h2><p class="muted" style="font-size:15px">Dan krijgt de eerste letter van de naam een hartje in het ABC-boek. De naam blijft alleen op deze telefoon.</p>
    <input class="inp" data-in="naam" value="${S.naam||''}" maxlength="20" placeholder="Bijvoorbeeld: Noor" autocomplete="off" autocorrect="off">

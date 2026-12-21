@@ -18,13 +18,10 @@ Vegen werkt zo ook het best: in Safari zelf kan een veeg vanaf de rand van het s
 - **Mijn lessen:** stel zelf een les samen uit woorden van alle thema’s (minstens 2, het best 4 tot 8).
 - **Eigen woorden:** voeg een woord toe met een foto (camera of fotorol) en je eigen stem. Zonder opname leest de telefoon het woord voor.
 - 134 woorden in 11 thema’s, waaronder **Doen** (eten, slapen, lopen…) en **Kleine woordjes** (meer, op, dag, ja, nee…).
-- **Beweging:** bij de poes, de koe en de bus komt de foto even tot leven als je tikt (de poes miauwt echt). Daarna staat het plaatje weer stil. Uit te zetten bij *Voor ouders → Beweging bij tikken*; staat vanzelf uit als de telefoon op ‘minder beweging’ staat.
+- **Beweging:** bij 12 woorden (poes, hond, koe, eend, kip, schaap, varken, paard, leeuw, vogel, bus en trein) komt de foto even tot leven als je tikt (de poes miauwt echt). Daarna staat het plaatje weer stil. Uit te zetten bij *Voor ouders → Beweging bij tikken*; staat vanzelf uit als de telefoon op ‘minder beweging’ staat.
 
-## ABC-boek (vanaf ± 2,5 jaar)
-- Per letter de **klank** (mmm… maan), niet de lettername. Tik op de grote letter om hem nog eens te horen.
-- Bij elke letter 1 tot 3 foto’s van woorden die zo beginnen; tik erop om het woord te horen.
-- Veeg naar de volgende of vorige letter.
-- Vul bij *Voor ouders → Naam van je kindje* de naam in: de eerste letter krijgt dan een hartje. De naam blijft op de telefoon.
+## ABC-boek (nog niet zichtbaar)
+Het ABC-boek met klanken staat klaar in de code en in `audio/nl/abc-*.mp3`, maar is uitgezet (`ABC_AAN=false` in `index.html`) omdat de klanken nog niet goed genoeg klinken.
 
 ## Wat er in staat
 - `index.html` – de hele app (schermen, tekeningen, spel)
