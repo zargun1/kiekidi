@@ -527,7 +527,7 @@ const vClip=(w,k='')=>{
 const sayWord=(w,noSnd)=>{const l=[vClip(w),...(noSnd?[]:sndOf(w))];if(S.lang&&w[S.lang])l.push({k:'v',text:w[S.lang],bcp:LANGS[S.lang][2]});play(l)};
 /* beweging: bij een paar foto's komt het plaatje even tot leven (vid/<id>.mp4, begint en eindigt op foto a).
    Het getal is het moment (seconden) waarop het geluid hoort te klinken, zodat de poes miauwt als haar bek opengaat. */
-const CLIP={poes:1.6,koe:1.0,bus:0.4,hond:1.8,eend:0.9,kip:1.8,schaap:1.4,varken:0.6,paard:0.4,leeuw:1.4,vogel:0.7,trein:0.3};
+const CLIP={poes:1.6,koe:1.0,bus:0.4,hond:1.8,eend:0.9,kip:1.8,schaap:1.4,varken:0.6,paard:0.4,leeuw:1.4,vogel:0.7,trein:0.3,muis:1.7,olifant:1.4,aap:1.9,uil:3.1,vliegtuig:0.3,brandweerauto:0.2,ja:0,nee:0};
 const clipOk=(w,pic)=>{if(!(w.id in CLIP)||!S.beweeg)return false;const im=pic&&pic.querySelector('img');return!!(im&&im.getAttribute('src')==='img/'+w.id+'-a.jpg')};
 const moveClip=(w,pic)=>{
   const old=pic.querySelector('video.clip');if(old)old.remove();
@@ -626,7 +626,7 @@ const cur=()=>byId(list()[V.idx])||theme().w[0]||ALL[0];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // Ingebouwde foto's (img/<id>-a.jpg en -b.jpg). Per woord wisselt de app tussen de varianten,
 // zodat je kindje leert dat 'bal' niet maar één bal is. Een eigen foto gaat altijd voor.
-const FOTO_V={neus:'b',oog:'a',ster:'b',vinger:'a',au:'a',meer:'a',poes:'a',koe:'a',bus:'a',hond:'a',eend:'a',kip:'a',schaap:'a',varken:'a',paard:'a',leeuw:'a',vogel:'a',trein:'a'},NO_FOTO=new Set(['buik','mama','papa','oma','opa']);
+const FOTO_V={neus:'b',oog:'a',ster:'b',vinger:'a',au:'a',meer:'a',poes:'a',koe:'a',bus:'a',hond:'a',eend:'a',kip:'a',schaap:'a',varken:'a',paard:'a',leeuw:'a',vogel:'a',trein:'a',muis:'a',olifant:'a',aap:'a',uil:'a',vliegtuig:'a',brandweerauto:'a',ja:'a',nee:'a'},NO_FOTO=new Set(['buik','mama','papa','oma','opa']);
 let phv={};
 const fotoOf=(id,force)=>{if(!BUILT.has(id)||NO_FOTO.has(id)||(S.pics!=='foto'&&!force))return'';
   if(!phv[id]){const v=FOTO_V[id]||'ab';phv[id]=v[Math.floor(Math.random()*v.length)]}
