@@ -105,6 +105,17 @@ nav button.on{color:var(--rust);font-weight:800}
 .pic.mis{animation:wig .5s}
 @keyframes wig{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.pic.mis{animation:none}.dots i{animation-duration:.01s}#slot span i{transition:none}}
+/* tikken */
+.pic.tap{cursor:pointer}
+.hint{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:20px;background:#fff;display:grid;place-items:center;opacity:.9}
+.hop{animation:hop .45s}
+@keyframes hop{40%{transform:scale(1.04) translateY(-6px)}}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cell .pic{aspect-ratio:1;border-radius:26px}
+.cell b{font-size:22px;font-weight:800;line-height:1.2}
+.cell small{font-size:15px;font-weight:700;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.hop{animation:none}}
 /* klaar */
 .klaar{background:var(--done)}
 .moon{width:168px;height:168px;border-radius:84px;background:var(--card);display:grid;place-items:center}
@@ -133,7 +144,7 @@ nav button.on{color:var(--rust);font-weight:800}
 .veil{position:fixed;inset:0;background:rgb(0 0 0/.4);display:flex;align-items:flex-end;justify-content:center;z-index:5}
 .sheet{width:100%;max-width:480px;background:var(--bg);border-radius:28px 28px 0 0;padding:24px 20px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;gap:12px}
 .sheet h2{margin:0 0 4px;font-size:22px;font-weight:800}
-.opt{min-height:56px;border-radius:18px;background:var(--card);padding:0 18px;display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:700;text-align:left}
+.opt{min-height:56px;border-radius:18px;background:var(--card);padding:12px 18px;gap:12px;display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:700;text-align:left}
 .opt.on{box-shadow:inset 0 0 0 3px var(--teal)}
 .msg{font-size:14px;font-weight:700;color:var(--rust)}
 </style>
@@ -167,50 +178,140 @@ const ART={
  hand:`<g fill="${SK}" stroke="#3A2E2A" stroke-width="10"><rect x="60" y="44" width="22" height="80" rx="11"/><rect x="84" y="28" width="22" height="96" rx="11"/><rect x="108" y="34" width="22" height="90" rx="11"/><rect x="132" y="54" width="20" height="72" rx="10"/><rect x="32" y="96" width="24" height="62" rx="12" transform="rotate(-38 44 150)"/><rect x="58" y="96" width="96" height="86" rx="34"/></g><g fill="${SK}"><rect x="60" y="44" width="22" height="80" rx="11"/><rect x="84" y="28" width="22" height="96" rx="11"/><rect x="108" y="34" width="22" height="90" rx="11"/><rect x="132" y="54" width="20" height="72" rx="10"/><rect x="32" y="96" width="24" height="62" rx="12" transform="rotate(-38 44 150)"/><rect x="58" y="96" width="96" height="86" rx="34"/></g><path d="M80 140Q104 152 128 136" fill="none" stroke="#D9A07A" stroke-width="4" stroke-linecap="round"/>`,
  buik:`<g fill="${SK}" stroke="#3A2E2A" stroke-width="10" stroke-linecap="round"><path d="M64 96L40 140M136 96L160 140" stroke-width="26"/><rect x="58" y="78" width="84" height="104" rx="38"/><circle cx="100" cy="46" r="30"/></g><path d="M64 96L40 140M136 96L160 140" stroke="${SK}" stroke-width="16" stroke-linecap="round"/><rect x="58" y="78" width="84" height="104" rx="38" fill="${SK}"/><circle cx="100" cy="46" r="30" fill="${SK}"/><path d="M58 112V104Q58 78 100 78Q142 78 142 104V112Q100 124 58 112Z" fill="#5B8FD0" ${O}/><path d="M58 160Q100 170 142 160V170Q142 184 128 184H72Q58 184 58 170Z" fill="#F2B632" ${O}/><circle cx="90" cy="44" r="4" fill="#3A2E2A"/><circle cx="110" cy="44" r="4" fill="#3A2E2A"/><path d="M91 56Q100 63 109 56" fill="none" ${O}/><path d="M95 138Q100 144 105 138" fill="none" ${O}/><circle cx="100" cy="140" r="15" fill="none" stroke="#C2532F" stroke-width="4" stroke-dasharray="6 7"/>`
 };
+/* samengevoegde vormen: één omlijning om alles heen */
+const U=s=>`<g stroke="#3A2E2A" stroke-width="10" stroke-linejoin="round">${s}</g><g stroke="none">${s}</g>`;
+const EY='#3A2E2A';
+const face=({back='',hair='',extra='',ears=true})=>`${back}${ears?`<circle cx="40" cy="108" r="13" fill="${SK}" ${O}/><circle cx="160" cy="108" r="13" fill="${SK}" ${O}/>`:''}<circle cx="100" cy="106" r="62" fill="${SK}" ${O}/>${hair}<circle cx="78" cy="102" r="6" fill="${EY}"/><circle cx="122" cy="102" r="6" fill="${EY}"/><circle cx="66" cy="124" r="8" fill="#F09A9A"/><circle cx="134" cy="124" r="8" fill="#F09A9A"/><path d="M86 134Q100 146 114 134" fill="none" ${O}/>${extra}`;
+const glasses='<g fill="none" stroke="#3A2E2A" stroke-width="4"><circle cx="78" cy="102" r="15"/><circle cx="122" cy="102" r="15"/><path d="M93 102H107"/></g>';
+Object.assign(ART,{
+ beer:`${shadow}${U('<circle cx="60" cy="50" r="20" fill="#B07A4A"/><circle cx="140" cy="50" r="20" fill="#B07A4A"/><ellipse cx="100" cy="146" rx="48" ry="38" fill="#B07A4A"/><circle cx="56" cy="136" r="16" fill="#B07A4A"/><circle cx="144" cy="136" r="16" fill="#B07A4A"/><circle cx="100" cy="82" r="42" fill="#B07A4A"/>')}<circle cx="60" cy="50" r="9" fill="#E9C9A0"/><circle cx="140" cy="50" r="9" fill="#E9C9A0"/><ellipse cx="100" cy="152" rx="26" ry="22" fill="#E9C9A0"/><ellipse cx="100" cy="96" rx="18" ry="14" fill="#E9C9A0"/><ellipse cx="100" cy="90" rx="8" ry="6" fill="${EY}"/><circle cx="84" cy="74" r="5" fill="${EY}"/><circle cx="116" cy="74" r="5" fill="${EY}"/><path d="M94 102Q100 108 106 102" fill="none" ${O}/>`,
+ boek:`${shadow}<path d="M20 60V166Q60 156 100 172Q140 156 180 166V60Z" fill="#3C7DC4" ${O}/><path d="M100 64Q68 44 30 52V152Q68 146 100 162Z" fill="#fff" ${O}/><path d="M100 64Q132 44 170 52V152Q132 146 100 162Z" fill="#fff" ${O}/><path d="M46 76Q66 72 84 80M46 96Q66 92 84 100M46 116Q66 112 84 120M116 80Q134 72 154 76M116 100Q134 92 154 96" fill="none" stroke="#B9C3CC" stroke-width="5" stroke-linecap="round"/><circle cx="134" cy="122" r="12" fill="#D9472B"/>`,
+ ballon:`<path d="M100 138Q86 160 104 176Q118 190 100 198" fill="none" stroke="#3A2E2A" stroke-width="3"/><path d="M92 146L108 146L100 132Z" fill="#2F6F9E" ${O}/><ellipse cx="100" cy="76" rx="50" ry="60" fill="#3C7DC4" ${O}/><ellipse cx="80" cy="54" rx="10" ry="18" fill="#fff" opacity=".45" transform="rotate(25 80 54)"/>`,
+ koe:`${shadow}<path d="M58 54Q46 30 56 22M142 54Q154 30 144 22" fill="none" stroke="#3A2E2A" stroke-width="14" stroke-linecap="round"/><path d="M58 54Q46 30 56 22M142 54Q154 30 144 22" fill="none" stroke="#F2E3C6" stroke-width="6" stroke-linecap="round"/><ellipse cx="34" cy="74" rx="24" ry="12" fill="#fff" transform="rotate(20 34 74)" ${O}/><ellipse cx="166" cy="74" rx="24" ry="12" fill="#fff" transform="rotate(-20 166 74)" ${O}/><rect x="50" y="40" width="100" height="118" rx="46" fill="#fff" ${O}/><path d="M60 58Q78 50 86 66Q80 84 62 80Q54 70 60 58ZM118 90Q132 80 142 94Q140 110 126 108Q116 102 118 90Z" fill="#3A2E2A"/><circle cx="80" cy="96" r="6" fill="${EY}"/><circle cx="120" cy="96" r="6" fill="${EY}"/><ellipse cx="100" cy="144" rx="46" ry="28" fill="#F4B3B8" ${O}/><ellipse cx="84" cy="142" rx="6" ry="8" fill="${EY}"/><ellipse cx="116" cy="142" rx="6" ry="8" fill="${EY}"/>`,
+ vis:`<circle cx="160" cy="50" r="7" fill="none" stroke="#7FB8E0" stroke-width="4"/><circle cx="176" cy="28" r="5" fill="none" stroke="#7FB8E0" stroke-width="4"/>${U('<path d="M136 104L184 70V138Z" fill="#F08A24"/><ellipse cx="92" cy="104" rx="62" ry="40" fill="#F08A24"/>')}<path d="M84 66Q100 50 118 70" fill="#E06F12" ${O}/><path d="M60 84Q72 104 60 124" fill="none" ${O}/><circle cx="48" cy="96" r="6" fill="${EY}"/><path d="M98 92Q108 104 98 116M118 92Q128 104 118 116" fill="none" stroke="#E06F12" stroke-width="5" stroke-linecap="round"/>`,
+ vogel:`${shadow}<path d="M88 160V180M112 160V180M80 182H96M104 182H120" stroke="#F08A24" stroke-width="6" stroke-linecap="round"/><path d="M146 100L184 82L176 118Z" fill="#3C6FB0" ${O}/><circle cx="100" cy="108" r="54" fill="#5B8FD0" ${O}/><ellipse cx="96" cy="130" rx="32" ry="26" fill="#DDEBF7"/><path d="M112 104Q140 100 150 124Q126 136 112 104Z" fill="#3C6FB0" ${O}/><path d="M50 96L24 106L52 114Z" fill="#F2A81D" ${O}/><circle cx="74" cy="90" r="6" fill="${EY}"/>`,
+ banaan:`${shadow}<path d="M44 52Q40 140 110 162Q150 170 170 150Q174 140 164 138Q110 140 82 100Q66 76 62 52Z" fill="#F6C945" ${O}/><path d="M74 72Q80 120 130 148" fill="none" stroke="#E3AE25" stroke-width="5" stroke-linecap="round"/><path d="M44 52L46 36L62 36L62 52" fill="#7A4A2A" ${O}/>`,
+ kaas:`${shadow}<path d="M24 160H158V84Z" fill="#F6C945" ${O}/><path d="M158 84L180 98V170L158 160Z" fill="#E3AE25" ${O}/><circle cx="120" cy="134" r="12" fill="#E3AE25"/><circle cx="90" cy="148" r="7" fill="#E3AE25"/><circle cx="142" cy="112" r="7" fill="#E3AE25"/>`,
+ ei:`${shadow}<ellipse cx="100" cy="88" rx="42" ry="56" fill="#FFF7E6" ${O}/><path d="M54 112H146Q146 150 120 158V176H80V158Q54 150 54 112Z" fill="#D9472B" ${O}/><ellipse cx="84" cy="64" rx="8" ry="14" fill="#fff"/>`,
+ tafel:`${shadow}<rect x="40" y="96" width="16" height="86" rx="5" fill="#8A5A32" ${O}/><rect x="144" y="96" width="16" height="86" rx="5" fill="#8A5A32" ${O}/><rect x="20" y="82" width="160" height="22" rx="8" fill="#C47F45" ${O}/><path d="M76 44H108L104 82H80Z" fill="#fff" ${O}/><path d="M108 54Q122 56 118 68Q114 74 106 72" fill="none" ${O}/><ellipse cx="146" cy="78" rx="22" ry="6" fill="#F2E3C6" ${O}/>`,
+ lamp:`<path d="M100 14V26M58 30L66 40M142 30L134 40" stroke="#F2A81D" stroke-width="7" stroke-linecap="round"/><rect x="92" y="108" width="16" height="56" rx="5" fill="#8A5A32" ${O}/><ellipse cx="100" cy="170" rx="44" ry="12" fill="#C47F45" ${O}/><path d="M68 48H132L156 112H44Z" fill="#F6C945" ${O}/>`,
+ raam:`<rect x="36" y="24" width="128" height="148" rx="8" fill="#fff" ${O}/><rect x="50" y="38" width="44" height="56" fill="#CFE8F5"/><rect x="106" y="38" width="44" height="56" fill="#CFE8F5"/><rect x="50" y="104" width="44" height="54" fill="#CFE8F5"/><rect x="106" y="104" width="44" height="54" fill="#CFE8F5"/><circle cx="128" cy="62" r="12" fill="#F8C630"/><path d="M58 150Q72 130 86 150ZM110 150Q126 124 142 150Z" fill="#4E9A4A"/><rect x="24" y="168" width="152" height="14" rx="5" fill="#C47F45" ${O}/>`,
+ bloem:`${shadow}<path d="M100 104V182" stroke="#3E7D3A" stroke-width="8" stroke-linecap="round"/><path d="M100 150Q70 122 54 140Q74 166 100 150ZM100 162Q130 140 146 156Q124 178 100 162Z" fill="#5BA84A" ${O}/>${U('<circle cx="100" cy="46" r="24" fill="#E57AA0"/><circle cx="134" cy="66" r="24" fill="#E57AA0"/><circle cx="130" cy="104" r="24" fill="#E57AA0"/><circle cx="70" cy="104" r="24" fill="#E57AA0"/><circle cx="66" cy="66" r="24" fill="#E57AA0"/>')}<circle cx="100" cy="78" r="20" fill="#F8C630" ${O}/>`,
+ maan:`<path d="M132 30A70 70 0 1 0 170 120A56 56 0 1 1 132 30Z" fill="#F8D45C" ${O}/><circle cx="96" cy="112" r="5" fill="${EY}"/><path d="M90 136Q102 144 114 136" fill="none" ${O}/><path d="M150 54l4 9 9 4-9 4-4 9-4-9-9-4 9-4zM40 36l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#F8D45C" ${O}/>`,
+ huis:`${shadow}<rect x="128" y="34" width="18" height="40" fill="#9A5B33" ${O}/><rect x="44" y="90" width="112" height="92" fill="#F6D98B" ${O}/><path d="M28 98L100 34L172 98Z" fill="#D9472B" ${O}/><rect x="86" y="126" width="30" height="56" rx="4" fill="#9A5B33" ${O}/><rect x="56" y="112" width="22" height="22" fill="#CFE8F5" ${O}/><rect x="126" y="112" width="22" height="22" fill="#CFE8F5" ${O}/>`,
+ oog:`<path d="M18 104Q100 20 182 104Q100 188 18 104Z" fill="#fff" ${O}/><circle cx="100" cy="104" r="34" fill="#6B8F3A" ${O}/><circle cx="100" cy="104" r="16" fill="${EY}"/><circle cx="110" cy="94" r="7" fill="#fff"/><path d="M50 72L40 56M76 54L70 36M100 48V30M124 54L130 36M150 72L160 56" stroke="#3A2E2A" stroke-width="5" stroke-linecap="round"/>`,
+ oor:face({hair:'<path d="M40 98C44 40 156 40 160 98C138 72 62 72 40 98Z" fill="#5A3A22" stroke="#3A2E2A" stroke-width="5" stroke-linejoin="round"/>',extra:'<circle cx="160" cy="108" r="24" fill="none" stroke="#C2532F" stroke-width="4" stroke-dasharray="7 8"/>'}),
+ voet:`${U(`<ellipse cx="96" cy="128" rx="44" ry="58" fill="${SK}"/><circle cx="68" cy="56" r="15" fill="${SK}"/><circle cx="96" cy="48" r="13" fill="${SK}"/><circle cx="120" cy="54" r="11" fill="${SK}"/><circle cx="138" cy="68" r="10" fill="${SK}"/><circle cx="150" cy="86" r="9" fill="${SK}"/>`)}<path d="M76 150Q96 160 116 150" fill="none" stroke="#D9A07A" stroke-width="4" stroke-linecap="round"/>`,
+ jas:`${shadow}<path d="M66 34L42 46L18 122L42 130L56 92V180H144V92L158 130L182 122L158 46L134 34Q100 62 66 34Z" fill="#D9472B" ${O}/><path d="M100 56V180" stroke="#3A2E2A" stroke-width="4"/><path d="M66 34Q100 62 134 34Q118 70 100 56Q82 70 66 34Z" fill="#B23A20" ${O}/><rect x="66" y="128" width="24" height="20" rx="4" fill="#B23A20" ${O}/><rect x="110" y="128" width="24" height="20" rx="4" fill="#B23A20" ${O}/>`,
+ schoen:`${shadow}<path d="M26 150V112Q26 90 48 90H86L116 120Q168 124 176 150Z" fill="#3C7DC4" ${O}/><rect x="20" y="148" width="162" height="20" rx="10" fill="#fff" ${O}/><path d="M72 104L96 116M80 96L104 108M64 112L88 124" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+ sok:`<path d="M72 24H128V112L154 132Q176 154 158 174Q144 188 124 176L76 148Q60 138 66 122Z" fill="#F2B632" ${O}/><rect x="68" y="24" width="64" height="26" rx="4" fill="#D9472B" ${O}/><path d="M72 70H128M72 92H128" stroke="#D9472B" stroke-width="7"/><path d="M140 140Q164 150 160 172Q150 184 128 174Z" fill="#D9472B"/>`,
+ muts:`${shadow}<path d="M32 142Q30 58 100 54Q170 58 168 142Z" fill="#D9472B" ${O}/><path d="M64 70V136M100 60V136M136 70V136" stroke="#B23A20" stroke-width="6" stroke-linecap="round"/><rect x="24" y="130" width="152" height="34" rx="14" fill="#F2E3C6" ${O}/><circle cx="100" cy="42" r="20" fill="#fff" ${O}/>`,
+ broek:`${shadow}<path d="M54 46H146L160 180H112L100 96L88 180H40Z" fill="#3C7DC4" ${O}/><rect x="52" y="28" width="96" height="22" rx="4" fill="#2F6F9E" ${O}/><path d="M66 64Q76 80 92 66M108 66Q124 80 134 64" fill="none" stroke="#2F6F9E" stroke-width="5" stroke-linecap="round"/>`,
+ luier:`<path d="M24 60H176Q178 136 124 164H76Q22 136 24 60Z" fill="#fff" ${O}/><rect x="24" y="56" width="152" height="18" fill="#BFE0F2" ${O}/><rect x="14" y="60" width="26" height="22" rx="6" fill="#5B8FD0" ${O}/><rect x="160" y="60" width="26" height="22" rx="6" fill="#5B8FD0" ${O}/><path d="M84 104l4 9 9 3-9 3-4 9-4-9-9-3 9-3zM118 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#F2B632"/>`,
+ bus:`${shadow}<rect x="14" y="54" width="172" height="104" rx="18" fill="#F2B632" ${O}/><rect x="30" y="70" width="34" height="34" rx="5" fill="#CFE8F5" ${O}/><rect x="74" y="70" width="34" height="34" rx="5" fill="#CFE8F5" ${O}/><rect x="118" y="70" width="34" height="34" rx="5" fill="#CFE8F5" ${O}/><rect x="160" y="70" width="18" height="60" rx="4" fill="#CFE8F5" ${O}/><path d="M14 122H186" stroke="#D9472B" stroke-width="8"/><circle cx="52" cy="160" r="18" fill="#2B2B2B" ${O}/><circle cx="148" cy="160" r="18" fill="#2B2B2B" ${O}/><circle cx="52" cy="160" r="7" fill="#BDBDBD"/><circle cx="148" cy="160" r="7" fill="#BDBDBD"/>`,
+ fiets:`${shadow}<g fill="none" stroke="#3A2E2A" stroke-width="7"><circle cx="50" cy="132" r="34"/><circle cx="150" cy="132" r="34"/></g><g fill="none" stroke="#2F6F6B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M50 132L82 76H136L100 132ZM150 132L128 62M82 76L74 60"/></g><path d="M62 56H90" stroke="#3A2E2A" stroke-width="10" stroke-linecap="round"/><path d="M116 60L140 54" stroke="#3A2E2A" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="132" r="9" fill="#3A2E2A"/>`,
+ trein:`${shadow}<circle cx="62" cy="40" r="10" fill="#fff" ${O}/><circle cx="44" cy="22" r="8" fill="#fff" ${O}/><rect x="52" y="54" width="22" height="34" fill="#3A2E2A"/><rect x="30" y="86" width="96" height="66" rx="8" fill="#D9472B" ${O}/><rect x="110" y="46" width="62" height="106" rx="8" fill="#3C7DC4" ${O}/><rect x="124" y="60" width="34" height="30" rx="4" fill="#CFE8F5" ${O}/><path d="M30 152L14 170H40" fill="#F2B632" ${O}/><circle cx="58" cy="160" r="17" fill="#2B2B2B" ${O}/><circle cx="102" cy="160" r="17" fill="#2B2B2B" ${O}/><circle cx="148" cy="160" r="17" fill="#2B2B2B" ${O}/>`,
+ boot:`<path d="M0 166Q25 154 50 166T100 166T150 166T200 166V200H0Z" fill="#7FB8E0"/><path d="M100 24V130" stroke="#3A2E2A" stroke-width="6" stroke-linecap="round"/><path d="M106 32L160 116H106Z" fill="#fff" ${O}/><path d="M94 46L52 116H94Z" fill="#F6D98B" ${O}/><path d="M26 126H174L152 166H48Z" fill="#D9472B" ${O}/>`,
+ vliegtuig:`<path d="M96 104L60 166H84L130 104Z" fill="#9FB4C7" ${O}/><path d="M38 96L22 48H42L66 90Z" fill="#D9472B" ${O}/><path d="M24 104Q24 86 54 86H160Q186 86 186 104Q186 122 160 122H54Q24 122 24 104Z" fill="#fff" ${O}/><path d="M164 92Q178 96 180 104H162Z" fill="#CFE8F5"/><g fill="#5B8FD0"><circle cx="74" cy="100" r="6"/><circle cx="96" cy="100" r="6"/><circle cx="118" cy="100" r="6"/><circle cx="140" cy="100" r="6"/></g><path d="M90 90L72 54H92L122 90Z" fill="#9FB4C7" ${O}/>`,
+ tractor:`${shadow}<rect x="140" y="58" width="10" height="42" fill="#3A2E2A"/><rect x="70" y="40" width="58" height="62" rx="6" fill="#4E9A4A" ${O}/><rect x="82" y="52" width="34" height="34" rx="4" fill="#CFE8F5" ${O}/><rect x="30" y="96" width="146" height="40" rx="10" fill="#4E9A4A" ${O}/><circle cx="64" cy="140" r="38" fill="#2B2B2B" ${O}/><circle cx="64" cy="140" r="15" fill="#F2B632"/><circle cx="154" cy="156" r="22" fill="#2B2B2B" ${O}/><circle cx="154" cy="156" r="9" fill="#F2B632"/>`,
+ mama:face({back:'<path d="M34 110C26 36 174 36 166 110V176Q150 186 136 176V130H64V176Q50 186 34 176Z" fill="#5A3A22" stroke="#3A2E2A" stroke-width="5" stroke-linejoin="round"/>',ears:false,
+   hair:'<path d="M38 102C40 42 160 42 162 102C144 74 118 66 104 62C92 76 64 84 38 102Z" fill="#5A3A22" stroke="#3A2E2A" stroke-width="5" stroke-linejoin="round"/>',
+   extra:'<path d="M86 134Q100 146 114 134" fill="none" stroke="#C2532F" stroke-width="6" stroke-linecap="round"/>'}),
+ papa:face({hair:'<path d="M38 94C38 36 162 36 162 94C150 70 50 70 38 94Z" fill="#2E241F" stroke="#3A2E2A" stroke-width="5" stroke-linejoin="round"/>',
+   extra:'<path d="M40 112C42 172 158 172 160 112C150 142 128 152 100 152C72 152 50 142 40 112Z" fill="#2E241F" stroke="#3A2E2A" stroke-width="5" stroke-linejoin="round"/><path d="M88 138Q100 146 112 138" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'}),
+ baby:face({hair:'<path d="M96 46Q96 28 112 32Q118 44 104 46" fill="none" stroke="#3A2E2A" stroke-width="5" stroke-linecap="round"/>',
+   extra:'<circle cx="100" cy="146" r="10" fill="#7FB8E0" stroke="#3A2E2A" stroke-width="4"/><ellipse cx="100" cy="140" rx="20" ry="8" fill="#5B8FD0" stroke="#3A2E2A" stroke-width="4"/>'}),
+ oma:face({back:'<circle cx="100" cy="38" r="22" fill="#C9C9CF" stroke="#3A2E2A" stroke-width="5"/>',
+   hair:'<path d="M38 100C40 44 160 44 162 100C150 74 124 64 100 64C76 64 50 74 38 100Z" fill="#C9C9CF" stroke="#3A2E2A" stroke-width="5" stroke-linejoin="round"/>',extra:glasses}),
+ opa:face({hair:'<path d="M40 104C38 76 50 64 62 66C58 80 52 92 52 108ZM160 104C162 76 150 64 138 66C142 80 148 92 148 108Z" fill="#C9C9CF" stroke="#3A2E2A" stroke-width="5" stroke-linejoin="round"/>',
+   extra:glasses+'<path d="M76 128Q100 112 124 128Q100 138 76 128Z" fill="#C9C9CF" stroke="#3A2E2A" stroke-width="5" stroke-linejoin="round"/>'})
+});
 const art=id=>`<svg viewBox="0 0 200 200" aria-hidden="true">${ART[id]||''}</svg>`;
+const W=(id,de,zin,tr,ar,pl,en,mv)=>({id,nl:id,de,zin,tr,ar,pl,en,mv});
 const T=[
- {id:'spelen',name:'Spelen',bg:'#FBE3D8',ink:'#8A3A20',d:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3 3 15 0 18',
+ {id:'spelen',name:'Spelen',bg:'#FBE3D8',d:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3 3 15 0 18',
   tip:'Zoek samen een echte bal in huis. Rol hem naar elkaar en zeg steeds: “Bal!”',
-  w:[{id:'bal',nl:'bal',de:'de',zin:'Kijk, een bal! Een rode bal.',tr:'top',ar:'كرة',pl:'piłka',en:'ball'},
-     {id:'blokken',nl:'blokken',de:'de',mv:1,zin:'Kijk, blokken! Hoog, hoger… boem!',tr:'bloklar',ar:'مكعبات',pl:'klocki',en:'blocks'},
-     {id:'pop',nl:'pop',de:'de',zin:'Kijk, een pop! De pop gaat slapen.',tr:'bebek',ar:'دمية',pl:'lalka',en:'doll'}]},
- {id:'dieren',name:'Dieren',bg:'#E3F0EE',ink:'#1F4F4C',d:'M8 15c0-2.5 1.8-4 4-4s4 1.5 4 4-1.8 4-4 4-4-1.5-4-4zM4 10a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M17 10a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M7.5 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M13.5 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
-  tip:'Doe samen de dieren na: “Miauw! Woef! Kwak!” Wie doet de poes?',
-  w:[{id:'poes',nl:'poes',de:'de',zin:'Kijk, een poes! Miauw!',tr:'kedi',ar:'قطة',pl:'kot',en:'cat'},
-     {id:'hond',nl:'hond',de:'de',zin:'Kijk, een hond! Woef woef!',tr:'köpek',ar:'كلب',pl:'pies',en:'dog'},
-     {id:'eend',nl:'eend',de:'de',zin:'Kijk, een eend! Kwak kwak!',tr:'ördek',ar:'بطة',pl:'kaczka',en:'duck'}]},
- {id:'eten',name:'Eten',bg:'#FBEFC9',ink:'#6B5212',d:'M12 8c-3-2-7 0-7 5s3 8 7 7c4 1 7-3 7-7s-4-7-7-5zM12 8c0-2 1-3.5 3-4.5',
+  w:[W('bal','de','Kijk, een bal! Een rode bal.','top','كرة','piłka','ball'),
+     W('blokken','de','Kijk, blokken! Hoog, hoger… boem!','bloklar','مكعبات','klocki','blocks',1),
+     W('pop','de','Kijk, een pop! De pop gaat slapen.','oyuncak bebek','دمية','lalka','doll'),
+     W('beer','de','Kijk, een beer! Een zachte beer. Knuffel!','ayıcık','دبدوب','miś','teddy'),
+     W('boek','het','Kijk, een boek! Zullen we lezen?','kitap','كتاب','książka','book'),
+     W('ballon','de','Kijk, een ballon! Hij vliegt omhoog!','balon','بالون','balon','balloon')]},
+ {id:'dieren',name:'Dieren',bg:'#E3F0EE',d:'M8 15c0-2.5 1.8-4 4-4s4 1.5 4 4-1.8 4-4 4-4-1.5-4-4zM4 10a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M17 10a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M7.5 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M13.5 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
+  tip:'Doe samen de dieren na: “Miauw! Woef! Boe!” Wie doet de poes?',
+  w:[W('poes','de','Kijk, een poes! Miauw!','kedi','قطة','kot','cat'),
+     W('hond','de','Kijk, een hond! Woef woef!','köpek','كلب','pies','dog'),
+     W('eend','de','Kijk, een eend! Kwak kwak!','ördek','بطة','kaczka','duck'),
+     W('koe','de','Kijk, een koe! Boe!','inek','بقرة','krowa','cow'),
+     W('vis','de','Kijk, een vis! De vis zwemt.','balık','سمكة','ryba','fish'),
+     W('vogel','de','Kijk, een vogel! Tjiep tjiep!','kuş','عصفور','ptak','bird')]},
+ {id:'eten',name:'Eten',bg:'#FBEFC9',d:'M12 8c-3-2-7 0-7 5s3 8 7 7c4 1 7-3 7-7s-4-7-7-5zM12 8c0-2 1-3.5 3-4.5',
   tip:'Benoem bij het eten wat er op tafel staat: “Appel! Brood!” Laat je kindje wijzen.',
-  w:[{id:'appel',nl:'appel',de:'de',zin:'Kijk, een appel! Mmm, lekker.',tr:'elma',ar:'تفاحة',pl:'jabłko',en:'apple'},
-     {id:'brood',nl:'brood',de:'het',zin:'Kijk, brood! Lekker brood.',tr:'ekmek',ar:'خبز',pl:'chleb',en:'bread'},
-     {id:'melk',nl:'melk',de:'de',zin:'Kijk, melk! Melk in een beker.',tr:'süt',ar:'حليب',pl:'mleko',en:'milk'}]},
- {id:'thuis',name:'Thuis',bg:'#E7E4F5',ink:'#3E3570',d:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
+  w:[W('appel','de','Kijk, een appel! Mmm, lekker.','elma','تفاحة','jabłko','apple'),
+     W('brood','het','Kijk, brood! Lekker brood.','ekmek','خبز','chleb','bread'),
+     W('melk','de','Kijk, melk! Melk in een beker.','süt','حليب','mleko','milk'),
+     W('banaan','de','Kijk, een banaan! Een gele banaan.','muz','موزة','banan','banana'),
+     W('kaas','de','Kijk, kaas! Kaas op brood.','peynir','جبن','ser','cheese'),
+     W('ei','het','Kijk, een ei! Een ei voor het ontbijt.','yumurta','بيضة','jajko','egg')]},
+ {id:'thuis',name:'Thuis',bg:'#E7E4F5',d:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
   tip:'Loop samen door het huis en tik op wat je ziet: “Deur! Stoel! Bed!”',
-  w:[{id:'bed',nl:'bed',de:'het',zin:'Kijk, een bed! Lekker slapen.',tr:'yatak',ar:'سرير',pl:'łóżko',en:'bed'},
-     {id:'stoel',nl:'stoel',de:'de',zin:'Kijk, een stoel! Even zitten.',tr:'sandalye',ar:'كرسي',pl:'krzesło',en:'chair'},
-     {id:'deur',nl:'deur',de:'de',zin:'Kijk, een deur! Klop klop!',tr:'kapı',ar:'باب',pl:'drzwi',en:'door'}]},
- {id:'buiten',name:'Buiten',bg:'#DDEBF7',ink:'#1E4A73',d:'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
-  tip:'Kijk samen uit het raam of ga naar buiten. Wie ziet een auto? En een boom?',
-  w:[{id:'zon',nl:'zon',de:'de',zin:'Kijk, de zon! De zon is warm.',tr:'güneş',ar:'شمس',pl:'słońce',en:'sun'},
-     {id:'boom',nl:'boom',de:'de',zin:'Kijk, een boom! Een grote boom.',tr:'ağaç',ar:'شجرة',pl:'drzewo',en:'tree'},
-     {id:'auto',nl:'auto',de:'de',zin:'Kijk, een auto! Toet toet!',tr:'araba',ar:'سيارة',pl:'samochód',en:'car'}]},
- {id:'lijf',name:'Mijn lijf',bg:'#F3E1EC',ink:'#6E2A55',d:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 10h.01M15 10h.01M8.5 15c2 2 5 2 7 0',
-  tip:'Benoem in bad wat je wast: “Neus! Buik! Hand!” Wacht even en kijk of je kindje wijst.',
-  w:[{id:'neus',nl:'neus',de:'de',zin:'Kijk, een neus! Waar is jouw neus?',tr:'burun',ar:'أنف',pl:'nos',en:'nose'},
-     {id:'hand',nl:'hand',de:'de',zin:'Kijk, een hand! Zwaai maar!',tr:'el',ar:'يد',pl:'ręka',en:'hand'},
-     {id:'buik',nl:'buik',de:'de',zin:'Kijk, een buik! Kriebel kriebel!',tr:'karın',ar:'بطن',pl:'brzuch',en:'belly'}]}
+  w:[W('bed','het','Kijk, een bed! Lekker slapen.','yatak','سرير','łóżko','bed'),
+     W('stoel','de','Kijk, een stoel! Even zitten.','sandalye','كرسي','krzesło','chair'),
+     W('deur','de','Kijk, een deur! Klop klop!','kapı','باب','drzwi','door'),
+     W('tafel','de','Kijk, een tafel! Wij eten aan tafel.','masa','طاولة','stół','table'),
+     W('lamp','de','Kijk, een lamp! Lamp aan, lamp uit.','lamba','مصباح','lampa','lamp'),
+     W('raam','het','Kijk, een raam! Wat zie je buiten?','pencere','نافذة','okno','window')]},
+ {id:'buiten',name:'Buiten',bg:'#DDEBF7',d:'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
+  tip:'Kijk samen uit het raam of ga naar buiten. Wie ziet een boom? En een bloem?',
+  w:[W('zon','de','Kijk, de zon! De zon is warm.','güneş','شمس','słońce','sun'),
+     W('boom','de','Kijk, een boom! Een grote boom.','ağaç','شجرة','drzewo','tree'),
+     W('auto','de','Kijk, een auto! Toet toet!','araba','سيارة','samochód','car'),
+     W('bloem','de','Kijk, een bloem! Ruik maar.','çiçek','زهرة','kwiat','flower'),
+     W('maan','de','Kijk, de maan! Welterusten, maan.','ay','قمر','księżyc','moon'),
+     W('huis','het','Kijk, een huis! Daar wonen wij.','ev','بيت','dom','house')]},
+ {id:'lijf',name:'Mijn lijf',bg:'#F3E1EC',d:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 10h.01M15 10h.01M8.5 15c2 2 5 2 7 0',
+  tip:'Benoem in bad wat je wast: “Neus! Buik! Voet!” Wacht even en kijk of je kindje wijst.',
+  w:[W('neus','de','Kijk, een neus! Waar is jouw neus?','burun','أنف','nos','nose'),
+     W('hand','de','Kijk, een hand! Zwaai maar!','el','يد','ręka','hand'),
+     W('buik','de','Kijk, een buik! Kriebel kriebel!','karın','بطن','brzuch','belly'),
+     W('oog','het','Kijk, een oog! Knipper maar.','göz','عين','oko','eye'),
+     W('oor','het','Kijk, een oor! Waar is jouw oor?','kulak','أذن','ucho','ear'),
+     W('voet','de','Kijk, een voet! Stamp stamp!','ayak','قدم','stopa','foot')]},
+ {id:'kleren',name:'Kleren',bg:'#E4F0DA',d:'M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z',
+  tip:'Benoem bij het aankleden wat je pakt: “Sok! Schoen! Jas!” Laat je kindje helpen.',
+  w:[W('jas','de','Kijk, een jas! Jas aan, naar buiten.','mont','معطف','kurtka','coat'),
+     W('schoen','de','Kijk, een schoen! Schoen aan je voet.','ayakkabı','حذاء','but','shoe'),
+     W('sok','de','Kijk, een sok! Een warme sok.','çorap','جورب','skarpetka','sock'),
+     W('muts','de','Kijk, een muts! Muts op je hoofd.','bere','قبعة','czapka','hat'),
+     W('broek','de','Kijk, een broek! Been erin, been erin.','pantolon','بنطال','spodnie','trousers'),
+     W('luier','de','Kijk, een luier! Een schone luier.','bez','حفاض','pieluszka','nappy')]},
+ {id:'oppad',name:'Op pad',bg:'#F1E6D6',d:'M6 4h12a2 2 0 0 1 2 2v11H4V6a2 2 0 0 1 2-2zM4 12h16M7 20v-3M17 20v-3M8 15h.01M16 15h.01',
+  tip:'Kijk onderweg samen rond. Wie ziet een bus? Een fiets? Zeg het samen.',
+  w:[W('bus','de','Kijk, een bus! De bus stopt.','otobüs','حافلة','autobus','bus'),
+     W('fiets','de','Kijk, een fiets! Tring tring!','bisiklet','دراجة','rower','bike'),
+     W('trein','de','Kijk, een trein! Tsjoeke tsjoeke!','tren','قطار','pociąg','train'),
+     W('boot','de','Kijk, een boot! De boot vaart.','tekne','قارب','łódka','boat'),
+     W('vliegtuig','het','Kijk, een vliegtuig! Hoog in de lucht.','uçak','طائرة','samolot','plane'),
+     W('tractor','de','Kijk, een tractor! Brrrrom!','traktör','جرار','traktor','tractor')]},
+ {id:'familie',name:'Familie',bg:'#FCE1E1',d:'M9 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M17 8a2 2 0 1 0 0 4a2 2 0 1 0 0-4M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2 1.3-4 3-4s3 2 3 4',
+  tip:'Kijk samen naar foto’s van de familie en zeg wie het is: “Mama! Opa!” Tip: zet bij ‘Eigen foto’s’ echte foto’s van jullie familie.',
+  w:[W('mama','','Kijk, mama! Hallo mama!','anne','ماما','mama','mummy'),
+     W('papa','','Kijk, papa! Hallo papa!','baba','بابا','tata','daddy'),
+     W('baby','de','Kijk, een baby! Sst, de baby slaapt.','bebek','رضيع','dzidziuś','baby'),
+     W('oma','','Kijk, oma! Dag oma!','büyükanne','جدة','babcia','grandma'),
+     W('opa','','Kijk, opa! Dag opa!','dede','جد','dziadek','grandpa')]}
 ];
 T.forEach(t=>t.w.forEach(w=>{w.t=t}));
 const ALL=T.flatMap(t=>t.w);
 
 /* opslag: alleen op dit apparaat */
-let S={lang:'',min:5,sound:true,said:{},photos:{},log:[]};
+let S={lang:'',min:5,sound:true,mode:'stap',said:{},photos:{},log:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
 /* toestand van het scherm */
-const V={view:'welkom',theme:null,idx:0,step:0,back:'welkom',next:'thema',sheet:null,start:0,alt:null,first:true,wrong:null,ok:false,msg:''};
+const V={list:[],view:'welkom',theme:null,idx:0,step:0,back:'welkom',next:'thema',sheet:null,start:0,alt:null,first:true,wrong:null,ok:false,msg:''};
 
 /* spraak */
 const web=lines=>{
@@ -227,9 +328,10 @@ const say=lines=>{
   web(L);
 };
 const sayWord=w=>{const l=[{text:w.nl,lang:'nl'}];if(S.lang&&w[S.lang])l.push({text:w[S.lang],lang:S.lang});say(l)};
-const naam=w=>(w.de[0].toUpperCase()+w.de.slice(1))+' '+w.nl;
-const vraag=w=>w.mv?`Waar zijn ${w.de} ${w.nl}?`:`Waar is ${w.de} ${w.nl}?`;
-const isDat=w=>w.mv?`Dat zijn ${w.de} ${w.nl}!`:`Dat is ${w.de} ${w.nl}!`;
+const dn=w=>(w.de?w.de+' ':'')+w.nl;
+const naam=w=>dn(w)[0].toUpperCase()+dn(w).slice(1);
+const vraag=w=>`Waar ${w.mv?'zijn':'is'} ${dn(w)}?`;
+const isDat=w=>`Dat ${w.mv?'zijn':'is'} ${dn(w)}!`;
 
 /* iconen */
 const ic=(d,c='currentColor',s=24,sw=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -245,7 +347,11 @@ const I={bubble:'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',back:'M1
  people:'M9 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M17 8a2 2 0 1 0 0 4a2 2 0 1 0 0-4M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2 1.3-4 3-4s3 2 3 4'};
 
 const theme=()=>T.find(t=>t.id===V.theme)||T[0];
-const cur=()=>theme().w[V.idx];
+const list=()=>V.list&&V.list.length?V.list:theme().w.map(w=>w.id);
+const cur=()=>ALL.find(w=>w.id===list()[V.idx])||theme().w[0];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const imgOf=w=>S.photos[w.id]?`<img src="${S.photos[w.id]}" alt="">`:art(w.id);
+const tapPic=(w,cls='',st='')=>`<button class="pic tap ${cls}" style="background:${w.t.bg};${st}" data-a="name" aria-label="${w.nl}, tik om te horen">${imgOf(w)}<span class="hint">${ic(I.sound,'#26252B',20)}</span></button>`;
 const pic=(w,cls='',st='')=>`<div class="pic ${cls}" style="background:${w.t?w.t.bg:theme().bg};${st}">${S.photos[w.id]?`<img src="${S.photos[w.id]}" alt="${w.nl}">`:art(w.id)}</div>`;
 const langTxt=()=>S.lang?'Nederlands + '+LANGS[S.lang][0]:'Alleen Nederlands';
 const second=w=>S.lang&&w[S.lang]?`<p class="second"><span lang="${LANGS[S.lang][1]}" dir="auto">${w[S.lang]}</span> · ${LANGS[S.lang][0]}</p>`:'';
@@ -295,26 +401,27 @@ thema:()=>`<div class="scr nav">
   <div class="chips">
     <button class="chip" data-a="sheet" data-v="lang">${ic(I.globe,'#2F6F6B',18)}${langTxt()}</button>
     <button class="chip" data-a="sheet" data-v="min">${ic(I.clock,'#2F6F6B',18)}${S.min} minuten</button>
+    <button class="chip" data-a="sheet" data-v="mode">${ic(S.mode==='tik'?I.point:I.grid,'#2F6F6B',18)}${S.mode==='tik'?'Tik en luister':'Stap voor stap'}</button>
   </div>
   <div class="grid">${T.map(t=>`<button class="tile" style="background:${t.bg}" data-a="theme" data-v="${t.id}">
-    <i>${ic(t.d,'#26252B',28,1.9)}</i><span><b>${t.name}</b><small>${t.w.map(w=>w.nl).join(', ')}</small></span></button>`).join('')}</div>
+    <i>${ic(t.d,'#26252B',28,1.9)}</i><span><b>${t.name}</b><small>${t.w.slice(0,3).map(w=>w.nl).join(', ')} …</small></span></button>`).join('')}</div>
   ${navBar('thema')}
 </div>`,
 
 spel:()=>{
-  const w=cur(),t=theme(),n=t.w.length;
+  const w=cur(),n=list().length;
   const dots=[0,1,2].map(i=>`<i class="${i===V.step?'cur':i<V.step?'on':''}"></i>`).join('');
   const top=`<div class="top"><button class="round" data-a="stop" aria-label="Stoppen (met ouderslot)">${ic(I.x,'var(--muted)',20,2.2)}</button>
     <div class="steps" role="img" aria-label="Stap ${V.step+1} van 3">${dots}</div><span class="count">${V.idx+1}/${n}</span></div>`;
   if(V.step===0)return`<div class="scr" style="gap:16px;padding-left:20px;padding-right:20px">${top}
     <button class="tip" data-a="zin">${ic(I.bubble,'#fff',22)}<span><small>Benoemen · zeg het samen</small><b>“${w.zin}”</b></span></button>
-    ${pic(w,'big')}
+    ${tapPic(w,'big')}
     <div class="word"><b>${w.nl}</b><button class="say" data-a="speak" aria-label="Luister naar het woord">${ic(I.sound,'#fff',34)}</button></div>
     ${second(w)}
     <button class="btn" data-a="next">Verder ${ic(I.next,'currentColor',20,2.2)}</button></div>`;
   if(V.step===1)return`<div class="scr" style="gap:16px;padding-left:20px;padding-right:20px">${top}
     <div class="tip">${ic(I.mic,'#fff',22)}<span><small>Nazeggen · geef je kindje de tijd</small><b style="font-size:16px">Zeg rustig “${w.nl}” en wacht even. Een stukje van het woord of wijzen telt ook!</b></span></div>
-    ${pic(w,'','height:min(260px,32vh);flex:none')}
+    ${tapPic(w,'','height:min(260px,32vh);flex:none')}
     <div class="wait">
       <div class="word"><b style="font-size:48px">${w.nl}</b><button class="say sm" data-a="speak" aria-label="Luister naar het woord">${ic(I.sound,'#fff',28)}</button></div>
       <div class="dots run" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i style="animation-delay:${i}s"></i>`).join('')}</div>
@@ -333,9 +440,15 @@ spel:()=>{
       return`<button class="pic ${goed?'goed':''} ${mis?'mis':''}" style="background:${o.t.bg}" data-a="pick" data-v="${o.id}" aria-label="${o.nl}">
         ${S.photos[o.id]?`<img src="${S.photos[o.id]}" alt="">`:art(o.id)}
         ${goed?`<span class="badge">${ic(I.check,'#fff',30,2.6)}</span><span class="tag">${o.nl}</span>`:''}${mis?`<span class="tag">${o.nl}</span>`:''}</button>`}).join('')}</div>
-    <div class="card note muted">${ic(I.heart,'#2F6F6B',20)}<p>Er bestaat geen fout. Tikt je kindje ${alt.mv?'op ':''}${alt.de} ${alt.nl}? Zeg dan: “${isDat(alt)} ${vraag(w)}”</p></div>
+    <div class="card note muted">${ic(I.heart,'#2F6F6B',20)}<p>Er bestaat geen fout. Tikt je kindje op ${dn(alt)}? Zeg dan: “${isDat(alt)} ${vraag(w)}”</p></div>
   </div>`;
 },
+
+bord:()=>{const t=theme();return`<div class="scr" style="gap:16px;padding-left:16px;padding-right:16px">
+  <div class="top"><button class="round" data-a="stop" aria-label="Stoppen (met ouderslot)">${ic(I.x,'var(--muted)',20,2.2)}</button><b style="font-size:20px">${t.name}</b><span class="count"></span></div>
+  <div class="tip">${ic(I.sound,'#fff',22)}<span><small>Tik en luister</small><b>Tik op een plaatje en hoor wat het is. Zeg het samen na!</b></span></div>
+  <div class="board">${t.w.map(w=>`<button class="cell" data-a="bordTap" data-v="${w.id}" aria-label="${w.nl}"><span class="pic" style="background:${t.bg}">${imgOf(w)}</span><b>${w.nl}</b>${S.lang&&w[S.lang]?`<small lang="${LANGS[S.lang][1]}" dir="auto">${w[S.lang]}</small>`:''}</button>`).join('')}</div>
+</div>`},
 
 klaar:()=>{const t=theme();return`<div class="scr klaar" style="gap:24px;padding-top:calc(env(safe-area-inset-top) + 60px)">
   <div style="display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
@@ -363,7 +476,7 @@ ouders:()=>{
     ${said.length?`<div class="words">${said.map(([id,c])=>`<span>${ALL.find(w=>w.id===id).nl}<em>${c}×</em></span>`).join('')}</div>`:`<p class="muted" style="font-size:15px">Nog geen woorden. Dat komt vanzelf.</p>`}
     <span class="muted" style="font-size:13px;line-height:1.4">Jij tikt op ‘Gelukt’ als je kindje een woord (een beetje) nazegt. Er is geen score voor je kind.</span>
   </div>
-  <div class="card note" style="background:var(--sun)">${ic(I.bulb,'currentColor',24)}<div><b style="display:block;font-size:15px">Tip zonder scherm</b><span style="font-size:14px">${T[5].tip}</span></div></div>
+  <div class="card note" style="background:var(--sun)">${ic(I.bulb,'currentColor',24)}<div><b style="display:block;font-size:15px">Tip zonder scherm</b><span style="font-size:14px">${T[new Date().getDate()%T.length].tip}</span></div></div>
   <div class="list">
     ${row('sheet','lang','Talen',S.lang?'NL + '+LANGS[S.lang][0]:'Alleen NL')}
     ${row('tab','fotos','Eigen foto’s',nf?nf+' van '+ALL.length:'Geen')}
@@ -393,6 +506,8 @@ const SHEETS={
    ${[3,5,10].map(m=>`<button class="opt ${S.min===m?'on':''}" data-a="setMin" data-v="${m}">${m} minuten${S.min===m?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  sound:()=>`<h2>Stem van de app</h2><p class="muted" style="font-size:15px">De stem leest woorden voor als je op de luidspreker tikt, en reageert bij het aanwijzen.</p>
    ${[[1,'Aan'],[0,'Uit']].map(([v,l])=>`<button class="opt ${+S.sound===v?'on':''}" data-a="setSound" data-v="${v}">${l}${+S.sound===v?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
+ mode:()=>`<h2>Spelvorm</h2>
+   ${[['stap','Stap voor stap','Per woord: benoemen, nazeggen en aanwijzen.'],['tik','Tik en luister','Alle plaatjes van een thema. Tik er vrij op en hoor de naam.']].map(([k,l,u])=>`<button class="opt ${S.mode===k?'on':''}" data-a="setMode" data-v="${k}"><span><b style="display:block">${l}</b><small class="muted" style="font-size:14px;font-weight:600">${u}</small></span>${S.mode===k?ic(I.check,'#2F6F6B',22,2.4):''}</button>`).join('')}`,
  wis:()=>`<h2>Alles wissen?</h2><p class="muted" style="font-size:15px">De gezegde woorden, de foto’s en de instellingen worden van deze telefoon gewist. Dit kun je niet terugdraaien.</p>
    <button class="btn go" data-a="wisOk">Ja, alles wissen</button><button class="btn" data-a="close">Nee, toch niet</button>`
 };
@@ -404,21 +519,27 @@ const render=()=>{
   timers.forEach(clearTimeout);timers=[];
   app.innerHTML=VIEWS[V.view]()+(V.sheet?`<div class="veil" data-a="close"><div class="sheet" role="dialog" aria-modal="true">${SHEETS[V.sheet]()}</div></div>`:'');
   if(V.view==='slot')bindSlot();
+  if(V.view==='bord')later(finish,Math.max(1000,S.min*60000-(Date.now()-V.start)));
   if(V.view==='spel'&&V.step===1)later(()=>{const e=document.getElementById('waittxt');if(e)e.textContent='Zegt je kindje iets? Tik op ‘Gelukt!’'},5200);
 };
 const go=v=>{V.view=v;V.sheet=null;V.msg='';render();window.scrollTo(0,0)};
 const toPoint=()=>{const t=theme(),w=cur();const others=t.w.filter(x=>x.id!==w.id);V.alt=others[Math.floor(Math.random()*others.length)].id;V.first=Math.random()<.5;V.wrong=null;V.ok=false;V.step=2;render()};
 const advance=()=>{
   V.idx++;V.step=0;V.ok=false;V.wrong=null;
-  if(V.idx>=theme().w.length||Date.now()-V.start>S.min*60000){S.log=[...S.log,today()].slice(-200);save();go('klaar')}else render();
+  if(V.idx>=list().length||Date.now()-V.start>S.min*60000)finish();else render();
 };
+function finish(){S.log=[...S.log,today()].slice(-200);save();go('klaar')}
+const hop=b=>{if(!b)return;b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')};
 
 const ACT={
  begin:()=>{V.back='welkom';V.next='thema';go('slot')},
  back:()=>go(V.back||'welkom'),
  tab:v=>go(v),
- theme:v=>{V.theme=v;V.idx=0;V.step=0;V.start=Date.now();go('spel')},
- stop:()=>{V.back='spel';V.next='thema';go('slot')},
+ theme:v=>{V.theme=v;V.idx=0;V.step=0;V.start=Date.now();V.list=shuffle(theme().w.map(w=>w.id)).slice(0,4);go(S.mode==='tik'?'bord':'spel')},
+ name:(v,b)=>{sayWord(cur());hop(b)},
+ bordTap:(v,b)=>{const w=ALL.find(x=>x.id===v);if(!w)return;sayWord(w);hop(b.querySelector('.pic'))},
+ setMode:v=>{S.mode=v;save();V.sheet=null;render()},
+ stop:()=>{V.back=V.view;V.next='thema';go('slot')},
  zin:()=>say(cur().zin),
  speak:()=>sayWord(cur()),
  ask:()=>say(vraag(cur())),
@@ -439,7 +560,7 @@ const ACT={
  setMin:v=>{S.min=+v;save();V.sheet=null;render()},
  setSound:v=>{S.sound=v==='1';save();V.sheet=null;render()},
  delPhoto:v=>{delete S.photos[v];save();render()},
- wisOk:()=>{S={lang:'',min:5,sound:true,said:{},photos:{},log:[]};try{localStorage.removeItem(KEY)}catch(e){}V.sheet=null;render()}
+ wisOk:()=>{S={lang:'',min:5,sound:true,mode:'stap',said:{},photos:{},log:[]};try{localStorage.removeItem(KEY)}catch(e){}V.sheet=null;render()}
 };
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
