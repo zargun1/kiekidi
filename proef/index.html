@@ -11,7 +11,6 @@
 <style>
 @font-face{font-family:Averia;src:url(fonts/averia-serif-libre-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Averia;src:url(fonts/averia-serif-libre-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
-@property --r{syntax:'<length-percentage>';inherits:false;initial-value:0%}
 :root{color-scheme:only light;--inkt:#3B2A20;--inkt2:#6B5140;--kaft:#B24C2C}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -38,16 +37,12 @@ button:focus-visible{outline:3px solid #2F6F6B;outline-offset:4px}
 .voor::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:var(--s,0);
   background:linear-gradient(90deg,rgba(60,32,12,.5),rgba(255,250,235,.28) 45%,rgba(60,32,12,.38))}
 .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,26px);padding:16px 10px 44px 18px;text-align:center}
-/* het plaatje: tekening op papier, daaroverheen de echte foto met een verfrand */
+/* het plaatje: de tekening op papier; bij een tik neemt het canvas het over met dezelfde tekening in beweging */
 .plaat{position:relative;width:min(100%,60vh);aspect-ratio:1;display:block;touch-action:none}
-.plaat img,.plaat video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.tek{mix-blend-mode:multiply;transform-origin:50% 88%}
-.echt{position:absolute;inset:0;-webkit-mask:url(img/rand.png) 0 0/100% 100%;mask:url(img/rand.png) 0 0/100% 100%;pointer-events:none;visibility:hidden}
-.echt.zicht{visibility:visible}
-.bloei{position:absolute;inset:0;--r:0%;
-  -webkit-mask-image:radial-gradient(circle at var(--x,50%) var(--y,50%),#000 calc(var(--r) - 22%),transparent var(--r));
-  mask-image:radial-gradient(circle at var(--x,50%) var(--y,50%),#000 calc(var(--r) - 22%),transparent var(--r));transition:--r .75s ease-in}
-.echt.aan .bloei{--r:125%;transition:--r 1.15s cubic-bezier(.3,.1,.4,1)}
+.plaat img,.plaat canvas,.plaat video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tek,.film{mix-blend-mode:multiply;transform-origin:50% 88%}
+.film{visibility:hidden}.plaat video{opacity:0}
+.speelt .film{visibility:visible}.speelt .tek{visibility:hidden}
 .lok .tek{animation:lok 1.5s ease-in-out}
 @keyframes lok{0%,100%{transform:none}20%{transform:rotate(-2.2deg)}45%{transform:rotate(2.2deg) scale(1.02)}70%{transform:rotate(-1.2deg)}}
 .woord{margin:0;font-size:clamp(52px,17vw,92px);line-height:1;font-weight:700;letter-spacing:.01em}
@@ -68,7 +63,7 @@ button:focus-visible{outline:3px solid #2F6F6B;outline-offset:4px}
 .rij{display:flex;width:100%;justify-content:center}
 .rij img{width:34%;mix-blend-mode:multiply}
 @media(max-height:620px){.zin{display:none}.woord{font-size:52px}}
-@media(prefers-reduced-motion:reduce){.lok .tek{animation:none}.bloei,.echt.aan .bloei{transition-duration:.01s}}
+@media(prefers-reduced-motion:reduce){.lok .tek{animation:none}}
 </style>
 </head>
 <body>
@@ -80,22 +75,27 @@ button:focus-visible{outline:3px solid #2F6F6B;outline-offset:4px}
 /* Proef met drie woorden. 't' is het moment (seconden) in het filmpje waarop het geluid hoort te klinken. */
 const W=[
   {id:'poes',de:'de',zin:'Kijk, een poes! Miauw!',t:1.6},
-  {id:'hond',de:'de',zin:'Kijk, een hond! Woef woef!',t:1.8},
-  {id:'trein',de:'de',zin:'Kijk, een trein! Tsjoeke tsjoeke!',t:.3}];
+  {id:'hond',de:'de',zin:'Kijk, een hond! Woef woef!',t:1.2},
+  {id:'trein',de:'de',zin:'Kijk, een trein! Tsjoeke tsjoeke!',t:.8}];
 const $=s=>document.querySelector(s),blok=$('#blok'),boek=$('#boek');
 const rustig=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const blad=(cls,inh)=>`<section class="blad ${cls}"><div class="voor">${inh}</div><div class="achter"></div></section>`;
 blok.innerHTML=[
   blad('kaft',`<div class="in"><h1>Kiekidi</h1><div class="etiket"><img src="img/poes-tek1.jpg" alt=""></div><button class="open" data-open>Open het boek</button></div>`),
-  ...W.map((w,i)=>blad('w',`<div class="in"><button class="plaat" data-w="${i}" aria-label="${w.id}, tik om het echt te zien"><img class="tek" src="img/${w.id}-tek1.jpg" alt="" draggable="false">
-    <span class="echt"><span class="bloei"><img src="../img/${w.id}-a.jpg" alt="" draggable="false"><video muted playsinline preload="auto" src="../vid/${w.id}.mp4" aria-hidden="true"></video></span></span></button>
+  ...W.map((w,i)=>blad('w',`<div class="in"><button class="plaat" data-w="${i}" aria-label="${w.id}, tik om te laten bewegen"><img class="tek" src="img/${w.id}-tek1.jpg" alt="" draggable="false">
+    <canvas class="film" width="800" height="800" aria-hidden="true"></canvas><video muted playsinline preload="auto" aria-hidden="true"></video></button>
     <p class="woord"><small>${w.de}</small>${w.id}</p><p class="zin">${w.zin}</p></div><div class="nr">${i+1}</div>`)),
   blad('eind',`<div class="in"><h2>Einde</h2><div class="rij">${W.map(w=>`<img src="img/${w.id}-tek1.jpg" alt="${w.id}">`).join('')}</div><button class="open" data-weer>Nog een keer</button></div>`)
 ].join('');
 const B=[...blok.children],N=B.length;B.forEach((b,i)=>b.style.zIndex=N-i);
 /* ---------- geluid: twee spelers, zodat stem en dierengeluid elkaar niet afbreken ---------- */
 const stem=new Audio(),fx=new Audio();stem.preload=fx.preload='auto';
-const speel=(a,src)=>{a.src=src;const p=a.play();if(p)p.catch(()=>{})};
+/* alles vooraf ophalen: op de iPhone spelen geluid en filmpjes alleen betrouwbaar vanuit het geheugen */
+const KLAAR={},haal=u=>fetch(u).then(x=>{if(!x.ok)throw 0;return x.blob()}).then(b=>KLAAR[u]=URL.createObjectURL(b));
+haal('stil.mp3').catch(()=>{});
+W.forEach((w,i)=>{[`../audio/nl/${w.id}.mp3`,`../audio/nl/${w.id}-zin.mp3`,`../audio/sfx/${w.id}.mp3`].forEach(u=>haal(u).catch(()=>{}));
+  const v=blok.querySelector(`[data-w="${i}"] video`);haal(`vid/${w.id}-lev1.mp4`).then(u=>{v.src=u;v.load()}).catch(()=>{})});
+const speel=(a,src)=>{a.src=KLAAR[src]||src;const p=a.play();if(p)p.catch(()=>{})};
 const stil=()=>{stem.pause();fx.pause()};
 const zeg=(w,k)=>speel(stem,`../audio/nl/${w.id}${k?'-'+k:''}.mp3`);
 let vrij=false;
@@ -118,23 +118,26 @@ async function blader(d){ /* d=1 vooruit, -1 terug */
 function toon(){B.forEach((b,i)=>b.inert=i!==nu);if(W[nu-1])lokken()}
 const lokken=()=>straks(()=>{const p=B[nu].querySelector('.plaat');if(!p||p.dataset.aan)return;p.classList.add('lok');setTimeout(()=>p.classList.remove('lok'),1600);lokken()},5500);
 function ruim(){klok.forEach(clearTimeout);klok=[];stil();
-  document.querySelectorAll('.plaat').forEach(p=>{const e=p.querySelector('.echt');if(p.dataset.aan)dicht(p,e)})}
-/* ---------- tik: tekening wordt echt en gaat bewegen, daarna weer tekening ---------- */
-function dicht(p,e){delete p.dataset.aan;e.classList.remove('aan');const v=p.querySelector('video');setTimeout(()=>{if(!p.dataset.aan){e.classList.remove('zicht');v.pause()}},800)}
-function tik(p,ev){
-  const w=W[+p.dataset.w],e=p.querySelector('.echt'),v=p.querySelector('video');
+  document.querySelectorAll('.plaat').forEach(p=>{if(p.dataset.aan)rust(p)})}
+/* ---------- tik: de tekening zelf komt in beweging en wordt daarna weer stil ---------- */
+function rust(p){delete p.dataset.aan;p.classList.remove('speelt');p.querySelector('video').pause()}
+function tik(p){
+  const w=W[+p.dataset.w],v=p.querySelector('video'),c=p.querySelector('canvas'),x=c.getContext('2d');
   if(p.dataset.aan&&performance.now()-p.dataset.aan<1500)return;
   klok.forEach(clearTimeout);klok=[];
-  const r=p.getBoundingClientRect(),bl=p.querySelector('.bloei');
-  if(!p.dataset.aan&&ev&&ev.clientX){bl.style.setProperty('--x',((ev.clientX-r.left)/r.width*100).toFixed(1)+'%');bl.style.setProperty('--y',((ev.clientY-r.top)/r.height*100).toFixed(1)+'%')}
-  const nr=p.dataset.aan=String(performance.now());p.classList.remove('lok');
-  e.classList.add('zicht');void e.offsetWidth;e.classList.add('aan');zeg(w);
-  let klonk=false;const klank=()=>{if(klonk||p.dataset.aan!==nr)return;klonk=true;speel(fx,`../audio/sfx/${w.id}.mp3`)};
-  const einde=()=>{if(p.dataset.aan!==nr)return;klank();straks(()=>{if(p.dataset.aan===nr){dicht(p,e);lokken()}},1100)};
-  v.ontimeupdate=()=>{if(v.currentTime>=w.t&&performance.now()-nr>750)klank()};
-  v.onended=einde;v.onerror=()=>straks(einde,2500);
-  try{v.currentTime=0}catch(x){}
-  const q=v.play();if(q)q.catch(()=>straks(einde,2500));
+  const nr=p.dataset.aan=String(performance.now()),mee=()=>p.dataset.aan===nr;
+  p.classList.remove('lok');zeg(w);
+  let klonk=false,klaar=false;
+  const klank=()=>{if(klonk||!mee())return;klonk=true;speel(fx,`../audio/sfx/${w.id}.mp3`)};
+  const einde=()=>{if(klaar||!mee())return;klaar=true;klank();rust(p);lokken()};
+  const mis=()=>{if(klaar||!mee())return;p.classList.add('lok');straks(klank,800);straks(()=>{p.classList.remove('lok');einde()},2600)}; /* geen filmpje: dan wiebelen */
+  const beeld=()=>{if(klaar||!mee())return;
+    if(v.readyState>=2&&!v.seeking){x.drawImage(v,0,0,800,800);p.classList.add('speelt');if(v.currentTime>=w.t)klank()}
+    requestAnimationFrame(beeld)};
+  if(!v.src)return mis();
+  v.onended=einde;v.onerror=mis;
+  try{v.currentTime=0}catch(e){}
+  const q=v.play();if(q)q.then(beeld).catch(mis);else beeld()
 }
 /* ---------- vingers ---------- */
 let sl=null;
@@ -152,7 +155,7 @@ const los=e=>{if(!sl||e.pointerId!==sl.id)return;const s=sl;sl=null;
 boek.addEventListener('pointerup',los);boek.addEventListener('pointercancel',los);
 function doe(el,e){maakVrij();
   if('open' in el.dataset)blader(1);
-  else if('w' in el.dataset)tik(el,e);
+  else if('w' in el.dataset)tik(el);
   else if('weer' in el.dataset)opnieuw()}
 async function opnieuw(){if(bezig)return;bezig=true;ruim();for(let i=N-2;i>=0;i--){naar(i,0);await new Promise(r=>setTimeout(r,130))}
   await new Promise(r=>setTimeout(r,650));nu=0;bezig=false;toon()}

@@ -1,0 +1,4 @@
+Scripts waarmee de proef is gemaakt (Python met OpenCV, NumPy, Pillow en ffmpeg). De paden bovenin verwijzen naar de werkmap van toen en moeten worden aangepast.
+- `art.py`: papier, linnen kaft en de tekeningen op maat (de losse tekeningen passen op `img/<woord>-a.jpg`)
+- `lev.py <woord>`: zet de beweging van `vid/<woord>.mp4` over op de tekening (gebruikt voor de poes)
+- `hond.py` en `trein.py`: bewegen de tekening als poppetje
