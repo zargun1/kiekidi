@@ -41,8 +41,8 @@ Er zit geen sleutel of account in de app: de geluiden zijn vooraf gemaakt en wor
 
 `proef/` is een losse proef van de app als boekenplank (https://kiekidi.com/proef/). Hij gebruikt alleen de geluiden en enkele foto's van de app; de app zelf verandert er niet door.
 
-- **Boekenplank:** elk thema is een boekje. Dieren, Op pad en Ons boek werken, de andere zijn nog niet gemaakt (`BOEKEN` in `proef/index.html`).
+- **Boekenplank:** elk thema is een boekje (`BOEKEN` in `proef/index.html`). Woordbladzijden zijn er nog alleen voor poes, hond en trein; elk boekje heeft al wel een kiekeboe-bladzijde.
 - **Woordbladzijde:** een tekening die na een tik zelf beweegt. Omslaan is stil, de stem komt pas na een tik.
-- **Zoekbladzijde (kiekeboe):** de dieren zitten half verstopt achter struiken. Elk dier dat je aantikt komt tevoorschijn; fout bestaat niet. De filmpjes `vid/*-kiek1.mp4` hebben boven de kleur en onder het masker.
+- **Kiekeboe-bladzijde:** elk boekje heeft een eigen verstopplek (`PLEK`): struiken (Dieren), garages (Op pad), pannen (Eten), speelgoedkisten (Spelen), kastjes (Thuis), wolken (Buiten), laden (Kleren), theatergordijn (Doen) en raamluiken (Woordjes). Bij Familie, Mijn lijf en Ons boek zitten er handen voor het gezicht (`HAND`). Fout bestaat niet: wat je aantikt komt tevoorschijn en zegt hoe het heet. De filmpjes `vid/*-kiek1.mp4` hebben boven de kleur en onder het masker.
 - **Ons boek:** eigen foto's met naam, alleen bewaard in de browser van het toestel (localStorage).
 - `maken/` bevat de scripts voor de tekeningen, struiken en bewegingen.

@@ -87,22 +87,70 @@ button:focus-visible{outline:3px solid #2F6F6B;outline-offset:4px}
 .eind h2{margin:0;font-size:56px;line-height:1}
 /* ---------- zoekbladzijde: kiekeboe ---------- */
 .wei{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none}
-.vraag{position:absolute;left:18px;right:10px;top:calc(4% + 16px);padding:12px 40px 12px 22px;font-size:clamp(28px,8.8vw,48px);font-weight:700;line-height:1.1;text-align:center;text-wrap:balance}
+.vraag{position:absolute;left:18px;right:10px;top:calc(4% + 16px);padding:12px 40px 12px 22px;font-size:clamp(22px,min(8.8vw,4.9dvh),48px);font-weight:700;line-height:1.1;text-align:center;text-wrap:balance}
 .vraag small{display:block;font-size:.5em;font-weight:400;color:var(--inkt2);margin-top:4px}
 .plek{position:absolute;width:min(56%,29vh);aspect-ratio:1/1.3;pointer-events:none}
 .plek-a{left:5%;bottom:40%}.plek-b{right:1%;bottom:25%}.plek-c{left:9%;bottom:7%}
 .gat>*,.plek>.struik{pointer-events:auto!important}
 .gat{position:absolute;inset:-45% -8% 5%;overflow:hidden}
-.dier{position:absolute;left:-2.5%;bottom:-2%;width:96%;aspect-ratio:1;transform:translateY(var(--y,7%));transition:transform .7s cubic-bezier(.35,1.35,.5,1)}
-.dier.duik{transition:transform .45s ease-in;--y:62%!important}
+.dier{position:absolute;left:-2.5%;bottom:-2%;width:96%;aspect-ratio:1;transform:translateY(var(--y));transition:transform .7s cubic-bezier(.35,1.35,.5,1)}
+.plek{--gl:7%;--op:-32%;--di:62%}
+[data-s=gluur]>.gat>.dier{--y:var(--gl)}[data-s=open]>.gat>.dier{--y:var(--op)}[data-s=dicht]>.gat>.dier{--y:var(--di);transition:transform .45s ease-in}
 .dier img,.dier canvas,.dier video{position:absolute;inset:0;width:100%;height:100%}
 .dier .tek,.dier .film{mix-blend-mode:normal}.dier video{opacity:0}
 .struik{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;transform-origin:50% 100%}
 .ritsel .struik{animation:ritsel .55s ease-in-out}
 @keyframes ritsel{20%{transform:skewX(2.2deg) scaleY(1.02)}45%{transform:skewX(-2deg)}70%{transform:skewX(1.2deg)}}
+/* pan, kist, wolk en lade: het ding komt erboven uit */
+.s-pan .plek-a{bottom:39.5%}.s-pan .plek-b{bottom:22%}.s-pan .plek-c{bottom:5.5%}
+.s-pan .dier,.s-kist .dier,.s-wolk .dier{width:66%;left:17%;bottom:0}
+.s-pan .plek{--gl:-9%;--op:-56%;--di:40%}.s-kist .plek{--gl:0%;--op:-56%;--di:44%}.s-wolk .plek{--gl:-8%;--op:-52%;--di:36%}
+.s-pan .plek::before{content:"";position:absolute;left:9%;width:82%;bottom:42%;height:10%;border-radius:50%;background:radial-gradient(#2E211A 55%,#4A382D)}
+.deksel{position:absolute;left:0;bottom:46%;width:100%;transform-origin:50% 90%;transition:transform .6s cubic-bezier(.35,1.35,.5,1);pointer-events:auto}
+[data-s=gluur]>.deksel{transform:translateY(-52%) rotate(-9deg)}[data-s=open]>.deksel{transform:translateY(-186%) rotate(7deg)}
+.achterklep{position:absolute;left:0;bottom:46%;width:100%}
+.s-wolk .plek-a{bottom:44%}.s-wolk .plek-b{bottom:26%}.s-wolk .plek-c{bottom:7%}
+.s-wolk .struik{filter:drop-shadow(0 5px 6px rgba(80,110,140,.25))}.s-wolk .ritsel .struik{animation:drijf .9s ease-in-out}
+@keyframes drijf{35%{transform:translateX(5%)}70%{transform:translateX(-3%)}}
+.ladekast{position:absolute;left:50%;bottom:7%;width:min(88%,52vh);aspect-ratio:760/1010;transform:translateX(-46%)}
+.ladekast>img{position:absolute;inset:0;width:100%;height:100%}
+.ladekast .plek{left:7.9%;right:auto;width:84.2%}.ladekast .plek-a{bottom:63.3%}.ladekast .plek-b{bottom:35.1%}.ladekast .plek-c{bottom:6.9%}
+.s-lade .plek{--gl:-14%;--op:-66%;--di:30%}.s-lade .dier{width:42%;bottom:0}.s-lade .plek-a .dier{left:10%}.s-lade .plek-b .dier{left:46%}.s-lade .plek-c .dier{left:24%}
+.s-lade .struik{transition:transform .5s;transform-origin:50% 0}.s-lade [data-s=gluur] .struik{transform:translateY(5%) scale(1.02)}.s-lade [data-s=open] .struik{transform:translateY(12%) scale(1.045)}
+/* kastje, garage, theater en raam: er gaat iets open */
+.lijst .plek{width:min(47%,28vh);aspect-ratio:520/540}.lijst .plek-a{left:4%;bottom:53%}.lijst .plek-b{right:1.5%;bottom:31%}.lijst .plek-c{left:4%;bottom:9%}
+.lijst .plek>*{pointer-events:auto}.lijst .struik{pointer-events:none!important}
+.lijst .gat,.lijst .kl{inset:13% 11.5% 13%;background:#4B392E}.lijst .kl{position:absolute;background:none;perspective:700px}
+.lijst .dier,.lijst .plek>.gat>.dier{left:0;bottom:0;width:100%;--y:0%;transition:none}.lijst .dier .tek{object-fit:cover}
+.s-kast .gat{background:linear-gradient(#8A6A50,#A9866A 90%,#C59562 91%)}.s-kast .plek>.gat>.dier{width:82%;left:9%;bottom:6%}
+.kl img{position:absolute;top:0;height:100%;transition:transform .6s cubic-bezier(.4,.1,.3,1)}
+.s-kast .kl img{left:0;width:100%;transform-origin:0 50%}.s-kast [data-s=gluur] .kl img{transform:rotateY(-38deg)}.s-kast [data-s=open] .kl img{transform:rotateY(-112deg)}
+.s-garage .gat,.s-garage .kl{inset:16% 11.5% 1%}.s-garage .gat{background:linear-gradient(#A8A29A,#C9C2B6 78%,#8C857C 79%)}.s-garage .kl{overflow:hidden}
+.s-garage .plek>.gat>.dier{width:96%;left:2%;bottom:3%}.s-garage .kl img{left:0;width:100%}.s-garage [data-s=gluur] .kl img{transform:translateY(-34%)}.s-garage [data-s=open] .kl img{transform:translateY(-91%)}
+.s-theater .plek{aspect-ratio:520/580}.s-theater .gat,.s-theater .kl{inset:14% 11.5% 16%}.s-theater .kl{overflow:hidden}
+.s-theater .kl img{width:53%;left:-1%;height:104%}.s-theater .kl img+img{left:auto;right:-1%}
+.s-theater [data-s=gluur] .kl img{transform:translateX(-38%)}.s-theater [data-s=gluur] .kl img+img{transform:translateX(38%)}.s-theater [data-s=open] .kl img{transform:translateX(-84%)}.s-theater [data-s=open] .kl img+img{transform:translateX(84%)}
+.s-luik .plek{aspect-ratio:520/560;width:min(44%,27vh)}.s-luik .plek-a{left:8%}.s-luik .plek-b{right:5%}.s-luik .plek-c{left:8%}.s-luik .gat,.s-luik .kl{inset:12.5% 11.5% 16%}
+.s-luik .kl img{width:51%;left:-.5%;transform-origin:0 50%}.s-luik .kl img+img{left:auto;right:-.5%;transform-origin:100% 50%}
+.s-luik [data-s=gluur] .kl img{transform:rotateY(-48deg)}.s-luik [data-s=gluur] .kl img+img{transform:rotateY(48deg)}.s-luik [data-s=open] .kl img{transform:rotateY(-155deg)}.s-luik [data-s=open] .kl img+img{transform:rotateY(155deg)}
+.lijst .ritsel .struik{animation:none}
+/* handen voor het gezicht */
+.portret{position:relative;display:block;width:min(92%,50vh);aspect-ratio:1;overflow:hidden;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;box-shadow:0 0 0 7px #FBF1DC,0 0 0 9px rgba(110,78,50,.45),0 8px 18px rgba(60,40,20,.3);isolation:isolate}
+.kop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.handen{position:absolute;inset:0;pointer-events:none}
+.handen img,.foto .handen img{position:absolute;top:var(--ht);left:var(--hl);width:var(--hw);height:auto;transform:rotate(-8deg);transform-origin:54% 95%;transition:transform .6s cubic-bezier(.35,1.2,.5,1)}
+.handen img+img,.foto .handen img+img{left:auto;right:var(--hr);transform:scaleX(-1) rotate(-8deg)}
+[data-s=gluur]>.handen img{transform:translate(-13%,20%) rotate(-19deg)}[data-s=gluur]>.handen img+img{transform:translate(13%,20%) scaleX(-1) rotate(-19deg)}
+[data-s=open]>.handen img{transform:translate(-62%,92%) rotate(-52deg)}[data-s=open]>.handen img+img{transform:translate(62%,92%) scaleX(-1) rotate(-52deg)}
+[data-s=open]>.kop{animation:lach 1s ease-in-out}@keyframes lach{40%{transform:scale(1.05) rotate(1.5deg)}}
+.ring{position:absolute;border:5px solid #FFF3D6;outline:3px solid #C8553D;border-radius:47% 53% 52% 48%/52% 47% 53% 48%;outline-offset:0;opacity:0;transform:scale(1.3);pointer-events:none}
+.ring.op{opacity:1;transform:none;transition:.3s}
+.gez .in{padding-top:104px}
+@media(min-aspect-ratio:11/20){.lijst .plek,.s-luik .plek{width:42%}.lijst .plek-a{bottom:46%}.lijst .plek-b{bottom:26%}.lijst .plek-c{bottom:6%}
+  .ladekast{width:78%}.gez .in{padding-top:96px}.gez .portret{width:min(82%,46vh)}.gez .klein{display:none}}
 /* ---------- plakboek ---------- */
 .foto{position:relative;display:block;width:min(80%,48vh);padding:4.2% 4.2% 0;background:#FFFDF6;box-shadow:0 2px 3px rgba(60,40,20,.3),0 7px 16px rgba(60,40,20,.25);transform:rotate(var(--d,-2.5deg))}
-.foto .kiek{width:100%;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:#EFE3CC}
+.foto .kiek{position:relative;width:100%;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:#EFE3CC}
 .foto img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .foto .bij{display:block;width:100%;padding:8px 4px 12px;font:clamp(28px,8.6vw,42px)/1.15 Hand,cursive;color:#3C4A6B;text-align:center;border:0;background:none;border-radius:0;outline:0}
 .foto::before,.foto::after{content:"";position:absolute;z-index:2;width:30%;height:26px;background:rgba(238,214,150,.72);box-shadow:0 1px 2px rgba(80,60,20,.25);clip-path:polygon(0 0,3% 14%,0 28%,3% 42%,0 57%,3% 71%,0 86%,3% 100%,97% 100%,100% 86%,97% 71%,100% 57%,97% 42%,100% 28%,97% 14%,100% 0)}
@@ -133,20 +181,38 @@ const WD={
   poes:{id:'poes',de:'de',zin:'Kijk, een poes! Miauw!',t:1.6},
   hond:{id:'hond',de:'de',zin:'Kijk, een hond! Woef woef!',t:1.2},
   trein:{id:'trein',de:'de',zin:'Kijk, een trein! Tsjoeke tsjoeke!',t:.8}};
-/* p: de bladzijden. Een boekje zonder p staat wel op de plank, maar is nog niet gemaakt */
+/* p: de bladzijden. ['zoek',verstopplek,...woorden]: elke verstopplek hoort bij een thema */
 const BOEKEN=[
-  {id:'dieren',naam:'Dieren',k:'#5E9C84',h:1.42,img:'img/poes-tek1.jpg',p:[['w','poes'],['w','hond'],['zoek','poes','hond']]},
-  {id:'oppad',naam:'Op pad',k:'#4F7FB0',h:1.3,img:'img/trein-tek1.jpg',p:[['w','trein']]},
-  {id:'eten',naam:'Eten',k:'#D9A036',h:1.38,img:'img/kaft-appel1.jpg'},
-  {id:'spelen',naam:'Spelen',k:'#D2694A',h:1.34,img:'img/kaft-bal1.jpg'},
-  {id:'thuis',naam:'Thuis',k:'#8877B0',h:1.42,img:'img/kaft-stoel1.jpg'},
-  {id:'buiten',naam:'Buiten',k:'#83A04A',h:1.28,img:'img/kaft-bloem1.jpg'},
-  {id:'lijf',naam:'Mijn lijf',k:'#C77593',h:1.32,img:'img/kaft-hand1.jpg',vol:1},
-  {id:'kleren',naam:'Kleren',k:'#3F8E93',h:1.42,img:'img/kaft-sok1.jpg'},
-  {id:'familie',naam:'Familie',k:'#C25B5B',h:1.34,img:'img/kaft-baby1.jpg',vol:1},
-  {id:'doen',naam:'Doen',k:'#DB8438',h:1.38,img:'img/kaft-zwaaien1.jpg',vol:1},
-  {id:'woordjes',naam:'Woordjes',k:'#5A93B8',h:1.3,img:'img/kaft-ja1.jpg',vol:1},
+  {id:'dieren',naam:'Dieren',k:'#5E9C84',h:1.42,img:'img/poes-tek1.jpg',p:[['w','poes'],['w','hond'],['zoek','bos','poes','hond']]},
+  {id:'oppad',naam:'Op pad',k:'#4F7FB0',h:1.3,img:'img/trein-tek1.jpg',p:[['w','trein'],['zoek','garage','bus','motor','brandweerauto']]},
+  {id:'eten',naam:'Eten',k:'#D9A036',h:1.38,img:'img/kaft-appel1.jpg',p:[['zoek','pan','appel','banaan','aardbei']]},
+  {id:'spelen',naam:'Spelen',k:'#D2694A',h:1.34,img:'img/kaft-bal1.jpg',p:[['zoek','kist','bal','beer','blokken']]},
+  {id:'thuis',naam:'Thuis',k:'#8877B0',h:1.42,img:'img/kaft-stoel1.jpg',p:[['zoek','kast','lamp','stoel','beker']]},
+  {id:'buiten',naam:'Buiten',k:'#83A04A',h:1.28,img:'img/kaft-bloem1.jpg',p:[['zoek','wolk','zon','maan']]},
+  {id:'lijf',naam:'Mijn lijf',k:'#C77593',h:1.32,img:'img/kaft-hand1.jpg',vol:1,p:[['gezicht']]},
+  {id:'kleren',naam:'Kleren',k:'#3F8E93',h:1.42,img:'img/kaft-sok1.jpg',p:[['zoek','lade','jas','sok','broek']]},
+  {id:'familie',naam:'Familie',k:'#C25B5B',h:1.34,img:'img/kaft-baby1.jpg',vol:1,p:[['hand','baby']]},
+  {id:'doen',naam:'Doen',k:'#DB8438',h:1.38,img:'img/kaft-zwaaien1.jpg',vol:1,p:[['zoek','theater','dansen','springen','zwaaien']]},
+  {id:'woordjes',naam:'Woordjes',k:'#5A93B8',h:1.3,img:'img/kaft-ja1.jpg',vol:1,p:[['zoek','luik','hoi','ja','nee']]},
   {id:'ons',naam:'Ons boek',k:'#A97B4F',h:1.42,img:'../img/knuffel-a.jpg',vol:1,p:'plak'}];
+/* verstopplekken: 'laag' is wat ervoor zit; rust is hoe het dier of ding er normaal bij zit */
+const PLEK={
+  bos:{bg:'weide1',rust:'gluur',voor:i=>`struik-${'abc'[i]}1`,naam:'struik'},
+  pan:{bg:'bg-eten',rust:'dicht',voor:i=>`pan${i+1}`,top:i=>`<img class="deksel" src="img/deksel${i+1}.webp" alt="" draggable="false">`,naam:'pan'},
+  kist:{bg:'bg-spelen',rust:'gluur',voor:i=>`kist${i+1}`,achter:i=>`<img class="achterklep" src="img/kistdeksel${i+1}.webp" alt="" draggable="false">`,naam:'speelgoedkist'},
+  wolk:{bg:'bg-buiten',rust:'gluur',voor:i=>`wolk${i+1}`,naam:'wolk'},
+  lade:{bg:'bg-kleren',rust:'gluur',voor:i=>`lade${i+1}`,naam:'lade'},
+  kast:{bg:'bg-thuis',rust:'dicht',lijst:1,voor:()=>'keukenkast',top:i=>`<span class="kl"><img src="img/kastdeur${i+1}.webp" alt="" draggable="false"></span>`,naam:'kastje'},
+  garage:{bg:'bg-oppad',rust:'dicht',lijst:1,voor:i=>`garage${i+1}`,tussen:i=>`<span class="kl"><img src="img/garagedeur${i+1}.webp" alt="" draggable="false"></span>`,naam:'garage'},
+  theater:{bg:'bg-doen',rust:'dicht',lijst:1,voor:()=>'theater',tussen:()=>'<span class="kl"><img src="img/gordijn.webp" alt="" draggable="false"><img src="img/gordijn.webp" alt="" draggable="false"></span>',naam:'gordijn'},
+  luik:{bg:'bg-woordjes',rust:'dicht',lijst:1,vrij:'Klop klop! Wie is daar?',voor:i=>`raam${i+1}`,top:i=>`<span class="kl"><img src="img/luik${i+1}.webp" alt="" draggable="false"><img src="img/luik${i+1}.webp" alt="" draggable="false"></span>`,naam:'raam'}};
+const KIND=new Set(['dansen','springen','zwaaien','hoi','ja','nee']),FILM=new Set(['dansen','springen','zwaaien','ja','nee']);
+const GELUID=new Set(['poes','hond','trein','appel','bal','blokken','lamp','bus','motor','brandweerauto','springen','baby']);
+const DOEN=new Set(['dansen','springen','zwaaien']),HET=new Set(['oog','haar']);
+const vraagTekst=id=>DOEN.has(id)?`Wie is aan het ${id}?`:id==='blokken'?'Waar zijn de blokken?':`Waar is ${HET.has(id)?'het':'de'} ${id}?`;
+/* handen voor het gezicht: midden en hoogte van de ogen, breedte van een hand, afstand en huidtint */
+const HAND={baby:{x:.51,y:.45,w:.5,d:.125,t:4},gezicht:{x:.49,y:.41,w:.6,d:.165,t:2}};
+const handen=h=>`<span class="handen" style="--hw:${h.w*100}%;--ht:${(h.y-h.w*1.311*.34)*100}%;--hl:${(h.x-h.d-h.w*.54)*100}%;--hr:${(1-h.x-h.d-h.w*.54)*100}%"><img src="img/hand${h.t}.webp" alt="" draggable="false"><img src="img/hand${h.t}.webp" alt="" draggable="false"></span>`;
 const $=s=>document.querySelector(s),blok=$('#blok'),boek=$('#boek'),muur=$('#muur'),tafel=$('#tafel'),lint=$('#lint');
 const rustig=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -168,32 +234,40 @@ for(let i=0;i<BOEKEN.length;i+=3)$('#kast').insertAdjacentHTML('beforeend',`<div
 let briefT;const briefje=t=>{const e=$('#briefje');e.textContent=t;e.classList.add('op');clearTimeout(briefT);briefT=setTimeout(()=>e.classList.remove('op'),1900)};
 muur.addEventListener('click',e=>{const k=e.target.closest('.bk');if(!k||bezig||BK)return;maakVrij();
   const b=BOEKEN.find(x=>x.id===k.dataset.boek);
-  if(b.p)return pak(b,k);
-  k.classList.add('nee');setTimeout(()=>k.classList.remove('nee'),550);briefje('Dit boekje is nog niet af')});
+  pak(b,k)});
 /* ---------- ons boek: eigen foto's, alleen op dit toestel ---------- */
 const EIGEN='kiekidi-proef-plakboek',MAX=6;
 const lees=()=>{try{return JSON.parse(localStorage.getItem(EIGEN))||[]}catch(e){return[]}};
 const bewaar=l=>{try{localStorage.setItem(EIGEN,JSON.stringify(l));return true}catch(e){briefje('Er is geen ruimte meer voor deze foto');return false}};
 let PLAK=lees();
 const plakBladen=()=>[['foto',-1],...PLAK.map((_,i)=>['foto',i]),...(PLAK.length<MAX?[['leeg']]:[])];
+/* de handen krijgen ongeveer de huidskleur van de foto */
+function tint(c){const d=c.getContext('2d').getImageData(170,150,300,300).data,l=[];for(let i=0;i<d.length;i+=64){const[r,g,b]=[d[i],d[i+1],d[i+2]];if(r>g&&g>b*.95&&r-b>14&&r-b<130)l.push(.3*r+.59*g+.11*b)}
+  if(l.length<150)return 2;l.sort((a,b)=>a-b);const m=l[l.length*.6|0];return m>188?1:m>142?2:m>98?3:4}
 async function nieuweFoto(f){const u=URL.createObjectURL(f);
   try{const im=new Image();im.src=u;await im.decode();
     const c=document.createElement('canvas'),z=Math.min(im.naturalWidth,im.naturalHeight);c.width=c.height=640;
     c.getContext('2d').drawImage(im,(im.naturalWidth-z)/2,(im.naturalHeight-z)/2,z,z,0,0,640,640);
-    const l=[...PLAK,{n:'',f:c.toDataURL('image/jpeg',.82)}];if(!bewaar(l))return;
+    const l=[...PLAK,{n:'',h:tint(c),f:c.toDataURL('image/jpeg',.82)}];if(!bewaar(l))return;
     PLAK=l;const n=nu;bouw(BK);staOp(n)}
   catch(e){briefje('Deze foto kan ik niet openen')}finally{URL.revokeObjectURL(u)}}
 /* ---------- bladzijden maken ---------- */
 let BK=null,BKel=null,B=[],P=[],N=0,nu=0,klok=[],bezig=false;
 const blad=(cls,inh)=>`<section class="blad ${cls}"><div class="voor">${inh}</div><div class="achter"></div></section>`;
-const levend=(w,los)=>`<img class="tek" src="img/${w.id}-${los?'los1.webp':'tek1.jpg'}" alt="" draggable="false"><canvas class="film" width="800" height="800" aria-hidden="true"></canvas><video data-film="${w.id}"${los?' data-los':''} muted playsinline preload="auto" aria-hidden="true"></video>`;
+const levend=(id,los)=>`<img class="tek" src="img/${id}-${los?'los1.webp':'tek1.jpg'}" alt="" draggable="false">${film(`vid/${id}-${los?'kiek':'lev'}1.mp4`,los)}`;
+const film=(src,los)=>`<canvas class="film" width="800" height="800" aria-hidden="true"></canvas><video data-film="${src}"${los?' data-los':''} muted playsinline preload="auto" aria-hidden="true"></video>`;
+const verstopt=id=>WD[id]?levend(id,1):KIND.has(id)?`<img class="tek" src="img/kind-${id}1.jpg" alt="" draggable="false">${FILM.has(id)?film(`vid/${id}-kind1.mp4`):''}`:`<img class="tek" src="img/ding-${id}1.webp" alt="" draggable="false">`;
 const MAAK={
-  w:(nr,id)=>{const w=WD[id];return blad('w',`<div class="in"><button class="plaat" data-w="${id}" aria-label="${id}, tik om te laten bewegen">${levend(w)}</button>
+  w:(nr,id)=>{const w=WD[id];return blad('w',`<div class="in"><button class="plaat" data-w="${id}" aria-label="${id}, tik om te laten bewegen">${levend(id)}</button>
     <button class="woord" data-zeg="${id}"><small>${w.de}</small>${id}</button><button class="zin" data-zeg="${id}-zin">${w.zin}</button></div><div class="nr">${nr}</div>`)},
-  zoek:(nr,...ids)=>blad('zoek',`<img class="wei" src="img/weide1.jpg" alt="" draggable="false">
-    ${['a','b','c'].map(s=>`<button class="plek plek-${s}" data-plek aria-label="struik"><span class="gat"></span><img class="struik" src="img/struik-${s}1.webp" alt="" draggable="false"></button>`).join('')}
-    <button class="vraag" data-vraag></button><div hidden class="hok">${ids.map(id=>`<span class="dier" data-dier="${id}">${levend(WD[id],1)}</span>`).join('')}</div><div class="nr">${nr}</div>`),
-  foto:(nr,i)=>{const p=i<0?{n:'de knuffel',f:'../img/knuffel-a.jpg'}:PLAK[i];return blad('plakb',`<div class="in"><div class="foto" style="--d:${[-2.5,2,-1.4,2.8][nr%4]}deg"><button class="kiek" data-foto="${i}" aria-label="${esc(p.n||'foto')}"><img src="${p.f}" alt="" draggable="false"></button>
+  zoek:(nr,soort,...ids)=>{const S=PLEK[soort],plek=i=>`<button class="plek plek-${'abc'[i]}" data-plek data-s="${S.rust}" aria-label="${S.naam}">${S.achter?S.achter(i):''}<span class="gat"></span>${S.tussen?S.tussen(i):''}<img class="struik" src="img/${S.voor(i)}.webp" alt="" draggable="false">${S.top?S.top(i):''}</button>`;
+    return blad(`zoek s-${soort}${S.lijst?' lijst':''}`,`<img class="wei" src="img/${S.bg}.jpg" alt="" draggable="false">${soort==='lade'?'<div class="ladekast"><img src="img/kast.webp" alt="" draggable="false">':''}${[0,1,2].map(plek).join('')}${soort==='lade'?'</div>':''}
+    <button class="vraag" data-vraag></button><div hidden class="hok" data-soort="${soort}">${ids.map(id=>`<span class="dier" data-dier="${id}">${verstopt(id)}</span>`).join('')}</div><div class="nr">${nr}</div>`)},
+  hand:(nr,id)=>blad('gez',`<button class="vraag" data-zeg="${id}-vraag">${vraagTekst(id)}<small>tik om de vraag te horen</small></button><div class="in"><button class="portret" data-hand="${id}" data-s="dicht" aria-label="kiekeboe, ${id}"><img class="kop" src="img/kind-${id}1.jpg" alt="" draggable="false">${handen(HAND[id])}</button>
+    <p class="klein">In Ons boek speel je dit met foto’s van mama, papa, oma en opa.</p></div><div class="nr">${nr}</div>`),
+  gezicht:nr=>blad('gez',`<button class="vraag" data-lijf></button><div class="in"><button class="portret" data-gezicht data-s="dicht" aria-label="gezicht"><img class="kop" src="img/kind-gezicht1.jpg" alt="" draggable="false"><span class="ring"></span>${handen(HAND.gezicht)}</button>
+    <p class="klein">Haal de handen weg en wijs het aan.</p></div><div class="nr">${nr}</div>`),
+  foto:(nr,i)=>{const p=i<0?{n:'de knuffel',f:'../img/knuffel-a.jpg'}:PLAK[i];return blad('plakb',`<div class="in"><div class="foto" style="--d:${[-2.5,2,-1.4,2.8][nr%4]}deg"><button class="kiek" data-foto="${i}" data-s="dicht" aria-label="kiekeboe, ${esc(p.n||'foto')}"><img src="${p.f}" alt="" draggable="false">${handen({x:.5,y:.45,w:.52,d:.14,t:p.h||2})}</button>
     ${i<0?`<span class="bij">${p.n}</span>`:`<input class="bij" data-naam="${i}" value="${esc(p.n)}" maxlength="18" placeholder="Wie is dit?" aria-label="Naam bij de foto" autocomplete="off" autocorrect="off" enterkeyhint="done">`}</div>
     ${i<0?'<p class="klein">Een voorbeeld. Op de volgende bladzijde plak je een eigen foto.</p>':`<button class="weghaal" data-weghaal="${i}">Foto weghalen</button>`}</div><div class="nr">${nr}</div>`)},
   leeg:nr=>blad('plakb',`<div class="in"><label class="foto leeg" style="--d:1.6deg"><span class="kiek">Tik hier voor een foto van oma, de knuffel of de buurhond</span><span class="bij">&nbsp;</span><input type="file" accept="image/*" data-nieuw></label>
@@ -205,8 +279,12 @@ function bouw(b){
     blad('eind',`<div class="in"><h2>Einde</h2><p>Dag boek, tot straks!</p><button class="knop" data-dicht>Boek dicht</button><button class="weer" data-weer>Nog een keer</button></div>`);
   boek.style.setProperty('--k',b.k);
   B=[...blok.children];N=B.length;P=B.map(()=>0);B.forEach((x,i)=>x.style.zIndex=N-i);
-  blok.querySelectorAll('video').forEach(v=>{const id=v.dataset.film;v.muted=true;haal(`vid/${id}-${'los' in v.dataset?'kiek':'lev'}1.mp4`).then(u=>{v.src=u;v.load()}).catch(()=>{});
-    [nl(id),nl(id+'-zin'),`../audio/sfx/${id}.mp3`].forEach(u=>haal(u).catch(()=>{}))});
+  blok.querySelectorAll('video').forEach(v=>{v.muted=true;haal(v.dataset.film).then(u=>{v.src=u;v.load()}).catch(()=>{})});
+  const pre=l=>l.forEach(u=>haal(u).catch(()=>{}));
+  blok.querySelectorAll('[data-w]').forEach(e=>pre([nl(e.dataset.w),nl(e.dataset.w+'-zin')]));
+  blok.querySelectorAll('[data-w],[data-dier],[data-hand]').forEach(e=>{const id=e.dataset.w||e.dataset.dier||e.dataset.hand;if(GELUID.has(id))pre([`../audio/sfx/${id}.mp3`])});
+  if(blok.querySelector('[data-hand]'))pre([nl('baby-vraag'),nl('baby-dat')]);
+  G=null;const g=blok.querySelector('[data-gezicht]');if(g){G={el:g,vraag:blok.querySelector('[data-lijf]'),doel:null};nieuwDeel();pre(LOF.map(nl).concat(...DELEN.map(d=>[nl(d+'-vraag'),nl(d+'-dat')])))}
   Z=null;const z=blok.querySelector('.zoek');if(z)zoekKlaar(z)}
 const staOp=n=>{for(let i=0;i<n;i++){P[i]=1;zet(i,1)}nu=n;toon()};
 /* ---------- boek van de plank pakken en terugzetten ---------- */
@@ -233,58 +311,82 @@ async function blader(d){ /* d=1 vooruit, -1 terug; omslaan is stil, de stem kom
   const n=nu+d;if(bezig||n<0||n>=N)return;
   bezig=true;ruim();nu=n;await naar(d>0?n-1:n,d>0?1:0);bezig=false;toon()}
 function toon(){B.forEach((b,i)=>b.inert=i!==nu);const b=B[nu];if(!b||document.hidden)return;
-  if(b.classList.contains('w'))lokken();else if(b.classList.contains('zoek'))Z.gevonden?ronde():kiek()}
+  if(b.classList.contains('w'))lokken();else if(b.querySelector('[data-s]'))b.classList.contains('zoek')&&Z.gevonden?ronde():kiek()}
 const lokken=()=>straks(()=>{const p=B[nu]&&B[nu].querySelector('.plaat');if(!p||p.dataset.aan)return;p.classList.add('lok');setTimeout(()=>p.classList.remove('lok'),1600);lokken()},5500);
 const leeg=()=>{klok.forEach(clearTimeout);klok=[]};
-function ruim(){leeg();stil();blok.querySelectorAll('[data-aan]').forEach(rust);if(Z)Z.dieren.forEach(d=>d.style.setProperty('--y',GLUUR))}
+function ruim(){leeg();stil();blok.querySelectorAll('[data-aan]').forEach(rust);blok.querySelectorAll('[data-s]').forEach(p=>p.dataset.s=rustS(p));
+  if(G){G.el.querySelector('.ring').classList.remove('op');if(G.goed){G.goed=false;nieuwDeel()}}}
 /* uitgeknipt dier: het filmpje heeft boven de kleur en onder het masker */
 const mk=document.createElement('canvas'),mx=mk.getContext('2d',{willReadFrequently:true});
 function knip(v,x,m){const z=v.videoWidth;if(mk.width!==m||mk.height!==2*m){mk.width=m;mk.height=2*m}mx.drawImage(v,0,0,z,v.videoHeight,0,0,m,2*m);
   const d=mx.getImageData(0,0,m,2*m).data,n=m*m*4,u=x.createImageData(m,m),o=u.data;for(let i=0;i<n;i+=4){o[i]=d[i];o[i+1]=d[i+1];o[i+2]=d[i+2];o[i+3]=d[i+n]}x.putImageData(u,0,0)}
 /* ---------- de tekening zelf komt in beweging en wordt daarna weer stil ---------- */
-function rust(p){delete p.dataset.aan;p.classList.remove('speelt','lok');p.querySelector('video').pause()}
+function rust(p){delete p.dataset.aan;p.classList.remove('speelt','lok');const v=p.querySelector('video');if(v)v.pause()}
 function leef(p,w,na){
-  const v=p.querySelector('video'),c=p.querySelector('canvas'),los='los' in v.dataset,m=Math.min(los?448:800,Math.round(c.clientWidth*Math.min(3,devicePixelRatio||1)))||800;
-  if(c.width!==m)c.width=c.height=m;const x=c.getContext('2d');x.imageSmoothingQuality='high';
+  const v=p.querySelector('video'),c=p.querySelector('canvas'),los=v&&'los' in v.dataset;let m=0,x=null;
+  if(v){m=Math.min(los?448:800,Math.round(c.clientWidth*Math.min(3,devicePixelRatio||1)))||800;if(c.width!==m)c.width=c.height=m;x=c.getContext('2d');x.imageSmoothingQuality='high'}
   const nr=p.dataset.aan=String(performance.now()),mee=()=>p.dataset.aan===nr;p.classList.remove('lok');
   let klonk=false,klaar=false;
-  const klank=()=>{if(klonk||!mee())return;klonk=true;speel(fx,`../audio/sfx/${w.id}.mp3`)};
+  const klank=()=>{if(klonk||!mee())return;klonk=true;if(GELUID.has(w.id))speel(fx,`../audio/sfx/${w.id}.mp3`)};
   const einde=()=>{if(klaar||!mee())return;klaar=true;klank();rust(p);na()};
   const mis=()=>{if(klaar||!mee())return;p.classList.add('lok');straks(klank,w.t*1000);straks(einde,3000)}; /* geen filmpje: dan wiebelen */
   const beeld=()=>{if(klaar||!mee())return;
     if(v.readyState>=2&&!v.seeking){los?knip(v,x,m):x.drawImage(v,0,0,m,m);p.classList.add('speelt');if(v.currentTime>=w.t)klank()}
     requestAnimationFrame(beeld)};
-  if(!v.src)return mis();
+  if(!v||!v.src)return mis();
   v.onended=einde;v.onerror=mis;try{v.currentTime=0}catch(e){}
   const q=v.play();if(q)q.then(beeld).catch(mis);else beeld()}
 function tik(p){if(p.dataset.aan&&performance.now()-p.dataset.aan<1500)return;
   const w=WD[p.dataset.w];leeg();speel(stem,nl(w.id));leef(p,w,lokken)}
-/* ---------- kiekeboe: de dieren zitten half verstopt achter de struiken ---------- */
-const GLUUR='7%',HOOG='-32%';let Z=null;
+/* ---------- kiekeboe: alles zit half of helemaal verstopt; data-s is dicht, gluur of open ---------- */
+let Z=null,G=null;
 const schud=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const ritsel=p=>{p.classList.remove('ritsel');p.offsetWidth;p.classList.add('ritsel')};
-function zoekKlaar(el){Z={el,dieren:[...el.querySelectorAll('.dier')],plekken:[...el.querySelectorAll('.plek')],doel:null,gevonden:false};
-  LOF.map(nl).concat(Z.dieren.flatMap(d=>[nl(d.dataset.dier+'-dat'),nl(d.dataset.dier+'-vraag')])).forEach(u=>haal(u).catch(()=>{}));
+const zetS=(p,s)=>{if(p.dataset.s===s)return;p.dataset.s=s;p.classList.remove('ritsel');p.offsetWidth;p.classList.add('ritsel')};
+const rustS=p=>{const z=p.closest('.zoek');return z?PLEK[z.querySelector('.hok').dataset.soort].rust:'dicht'};
+function zoekKlaar(el){Z={el,S:PLEK[el.querySelector('.hok').dataset.soort],dieren:[...el.querySelectorAll('.dier')],plekken:[...el.querySelectorAll('.plek')],doel:null,gevonden:false};
+  const ids=Z.dieren.map(d=>d.dataset.dier);LOF.map(nl).concat(ids.flatMap(i=>Z.S.vrij?[nl(i)]:[nl(i+'-dat'),nl(i+'-vraag')])).forEach(u=>haal(u).catch(()=>{}));
+  if(Z.S.vrij)el.querySelector('.vraag').innerHTML=`${Z.S.vrij}<small>tik op een ${Z.S.naam}</small>`;
   verstop()}
 function verstop(){ /* nieuwe plekken en een nieuwe vraag */
   const oud=Z.dieren.map(d=>d.closest('.plek'));let pl;do pl=schud(Z.plekken);while(Z.dieren.every((d,i)=>pl[i]===oud[i]));
-  Z.dieren.forEach((d,i)=>{d.style.setProperty('--y',GLUUR);pl[i].querySelector('.gat').append(d)});
+  Z.dieren.forEach((d,i)=>pl[i].querySelector('.gat').append(d));if(Z.S.vrij)return;
   const ids=Z.dieren.map(d=>d.dataset.dier).filter(x=>x!==Z.doel);Z.doel=schud(ids)[0];
-  Z.el.querySelector('.vraag').innerHTML=`Waar is ${WD[Z.doel].de} ${Z.doel}?<small>tik om de vraag te horen</small>`}
-function ronde(){Z.gevonden=true;Z.dieren.forEach(d=>d.classList.add('duik'));
-  straks(()=>{verstop();Z.el.offsetWidth;straks(()=>{Z.dieren.forEach(d=>{d.classList.remove('duik');ritsel(d.closest('.plek'))});Z.gevonden=false;kiek()},350)},500)}
-function kiek(){ /* om de beurt even wegduiken en weer tevoorschijn komen */
-  Z.dieren.forEach(d=>d.classList.remove('duik'));
-  let i=0;const beurt=()=>{const d=Z.dieren[i++%Z.dieren.length],p=d.closest('.plek');d.classList.add('duik');ritsel(p);
-    straks(()=>{d.classList.remove('duik');ritsel(p)},1100);straks(beurt,2900)};straks(beurt,2200)}
+  Z.el.querySelector('.vraag').innerHTML=`${vraagTekst(Z.doel)}<small>tik om de vraag te horen</small>`}
+function ronde(){Z.gevonden=true;Z.plekken.forEach(p=>zetS(p,'dicht'));
+  straks(()=>{verstop();Z.el.offsetWidth;straks(()=>{Z.gevonden=false;kiek()},350)},650)}
+function kiek(){ /* om de beurt even wegduiken of juist even gluren */
+  const L=[...B[nu].querySelectorAll('[data-s]')].filter(p=>!p.classList.contains('plek')||p.querySelector('.dier'));if(!L.length)return;
+  const rust=rustS(L[0]),anders=rust==='dicht'?'gluur':'dicht';L.forEach(p=>zetS(p,rust));
+  let i=0;const beurt=()=>{const p=L[i++%L.length];zetS(p,anders);straks(()=>zetS(p,rust),1150);straks(beurt,2900)};straks(beurt,L.length>1?1900:1500)}
 function zoekTik(p){
-  if(Z.gevonden)return;const d=p.querySelector('.dier');ritsel(p);
-  if(!d)return;
+  if(Z.gevonden)return;const d=p.querySelector('.dier');
+  if(!d){p.classList.remove('ritsel');p.offsetWidth;p.classList.add('ritsel');return}
   if(d.dataset.aan)return;
-  leeg();stil();Z.dieren.forEach(x=>{if(x!==d){if(x.dataset.aan)rust(x);x.style.setProperty('--y',GLUUR);x.classList.remove('duik')}});
-  const id=d.dataset.dier,goed=id===Z.doel;Z.gevonden=goed;
-  d.classList.remove('duik');d.style.setProperty('--y',HOOG);speel(stem,nl(id+'-dat'));
-  leef(d,WD[id],()=>{if(goed){speel(stem,nl(schud(LOF)[0]));straks(ronde,2300)}else{d.style.setProperty('--y',GLUUR);kiek()}})}
+  leeg();stil();Z.dieren.forEach(x=>{if(x!==d){if(x.dataset.aan)rust(x);zetS(x.closest('.plek'),Z.S.rust)}});
+  const id=d.dataset.dier,goed=!Z.S.vrij&&id===Z.doel;Z.gevonden=goed;
+  zetS(p,'open');speel(stem,nl(Z.S.vrij?id:id+'-dat'));
+  leef(d,WD[id]||{id,t:1.2},()=>{if(goed){speel(stem,nl(schud(LOF)[0]));straks(ronde,2300)}else kiek()})}
+function fotoTik(p){if(p.dataset.s==='open')return;leeg();stil();zetS(p,'open');if(+p.dataset.foto<0)speel(stem,nl('knuffel'));straks(()=>{zetS(p,'dicht');straks(kiek,900)},4600)}
+/* één gezicht met handen ervoor */
+function handTik(p){if(p.dataset.s==='open')return;leeg();stil();zetS(p,'open');
+  const id=p.dataset.hand;speel(stem,nl(id+'-dat'));straks(()=>speel(fx,`../audio/sfx/${id}.mp3`),1200);
+  straks(()=>{zetS(p,'dicht');straks(kiek,900)},4200)}
+/* mijn lijf: handen weg, dan aanwijzen. Plekken op het gezicht: x, y en straal als deel van de foto */
+const DELEN=['neus','mond','oog','haar'],DEEL={neus:[[.54,.5,.1]],mond:[[.5,.68,.15]],oog:[[.36,.38,.115],[.64,.37,.105]],haar:[[.4,.08,.22],[.8,.2,.2],[.1,.25,.17],[.62,.06,.2]]};
+function nieuwDeel(){G.doel=schud(DELEN.filter(d=>d!==G.doel))[0];G.vraag.innerHTML=`${vraagTekst(G.doel)}<small>tik om de vraag te horen</small>`}
+function gezichtTik(p,e){
+  if(G.goed)return;leeg();
+  if(p.dataset.s!=='open'){stil();zetS(p,'open');return straks(kiekLater,9000)}
+  let id=G.doel,m=DEEL[id][0];
+  if(e&&e.clientX!==undefined&&e.detail!==0){const b=p.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;let best=1.25;id=null;
+    for(const d of DELEN)for(const q of DEEL[d]){const a=Math.hypot(x-q[0],y-q[1])/q[2];if(a<best){best=a;id=d;m=q}}}
+  if(!id)return straks(kiekLater,9000);
+  const g=p.querySelector('.ring');g.style.cssText=`left:${(m[0]-m[2])*100}%;top:${(m[1]-m[2])*100}%;width:${m[2]*200}%;height:${m[2]*200}%`;g.classList.remove('op');g.offsetWidth;g.classList.add('op');
+  speel(stem,nl(id+'-dat'));
+  if(id===G.doel){G.goed=true;straks(()=>speel(stem,nl(schud(LOF)[0])),1500);straks(volgendDeel,3700)}
+  else straks(()=>{g.classList.remove('op');straks(kiekLater,8000)},1700)}
+function volgendDeel(){G.el.querySelector('.ring').classList.remove('op');zetS(G.el,'dicht');G.goed=false;nieuwDeel();straks(kiek,900)}
+function kiekLater(){G.el.querySelector('.ring').classList.remove('op');kiek()}
 /* ---------- vingers ---------- */
 let sl=null;
 boek.addEventListener('pointerdown',e=>{if(bezig||sl)return;sl={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),i:-1,el:e.target.closest('button')}});
@@ -294,19 +396,22 @@ boek.addEventListener('pointermove',e=>{if(!sl||e.pointerId!==sl.id)return;const
     sl.d=dx<0?1:-1;try{boek.setPointerCapture(e.pointerId)}catch(x){}}
   const b=boek.clientWidth,k=Math.max(0,Math.min(1,-sl.d*dx/(b*.95)));P[sl.i]=sl.d>0?k*.98:1-k;zet(sl.i,P[sl.i])});
 const los=e=>{if(!sl||e.pointerId!==sl.id)return;const s=sl;sl=null;
-  if(s.i<0){if(e.type==='pointerup'&&s.el&&Math.hypot(e.clientX-s.x,e.clientY-s.y)<12)doe(s.el);return}
+  if(s.i<0){if(e.type==='pointerup'&&s.el&&Math.hypot(e.clientX-s.x,e.clientY-s.y)<12)doe(s.el,e);return}
   const weg=-s.d*(e.clientX-s.x),snel=weg/(performance.now()-s.t)>.35;
   if(e.type==='pointerup'&&(weg>boek.clientWidth*.28||(snel&&weg>24)))blader(s.d);
   else{bezig=true;naar(s.i,s.d>0?0:1).then(()=>bezig=false)}};
 boek.addEventListener('pointerup',los);boek.addEventListener('pointercancel',los);
-function doe(el){maakVrij();const s=el.dataset;
+function doe(el,e){maakVrij();const s=el.dataset;
   if('dicht' in s)zetTerug();
   else if('open' in s)blader(1);
   else if('w' in s)tik(el);
   else if('zeg' in s)speel(stem,nl(s.zeg));
-  else if('vraag' in s){if(!Z.gevonden)speel(stem,nl(Z.doel+'-vraag'))}
+  else if('hand' in s)handTik(el);
+  else if('gezicht' in s)gezichtTik(el,e);
+  else if('lijf' in s){if(!G.goed)speel(stem,nl(G.doel+'-vraag'))}
+  else if('vraag' in s){if(!Z.gevonden&&!Z.S.vrij)speel(stem,nl(Z.doel+'-vraag'))}
   else if('plek' in s)zoekTik(el);
-  else if('foto' in s){const f=el.closest('.foto');f.classList.remove('spring');f.offsetWidth;f.classList.add('spring');if(+s.foto<0)speel(stem,nl('knuffel'))}
+  else if('foto' in s){const f=el.closest('.foto');f.classList.remove('spring');f.offsetWidth;f.classList.add('spring');fotoTik(el)}
   else if('weghaal' in s){PLAK=PLAK.filter((_,i)=>i!==+s.weghaal);bewaar(PLAK);const n=nu;bouw(BK);staOp(n)}
   else if('weer' in s)opnieuw()}
 async function opnieuw(){if(bezig)return;bezig=true;ruim();await terugNaarKaft();await wacht(300);bezig=false;blader(1)}
