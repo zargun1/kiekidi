@@ -1,8 +1,8 @@
-# Wijs & Zeg
+# Kiekidi
 
 Een taalspel voor ouder en peuter (1–2 jaar): samen **benoemen**, **nazeggen** en **aanwijzen**.
 
-**Openen:** https://zargun1.github.io/wijs-en-zeg/
+**Openen:** https://zargun1.github.io/kiekidi/
 
 ## Op je iPhone zetten
 1. Open het adres hierboven in **Safari**.

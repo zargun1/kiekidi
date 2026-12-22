@@ -1,5 +1,5 @@
 // Bewaart de app op de telefoon, zodat hij ook zonder internet werkt.
-const CACHE='wijs-en-zeg-v10';
+const CACHE='wijs-en-zeg-v11';
 const AUDIO_CACHE='wijs-en-zeg-geluid-v1';
 const FOTO_CACHE='wijs-en-zeg-foto-v2';
 const FILES=['./','index.html','manifest.webmanifest','fonts/nunito.css','fonts/nunito-latin.woff2','fonts/nunito-latin-ext.woff2','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png'];

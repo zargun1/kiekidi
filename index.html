@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wijs &amp; Zeg</title>
+<title>Kiekidi</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Wijs &amp; Zeg">
+<meta name="apple-mobile-web-app-title" content="Kiekidi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FBF6EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151C1B" media="(prefers-color-scheme: dark)">
@@ -214,7 +214,7 @@ nav button.on{color:var(--rust);font-weight:800}
 </style>
 </head>
 <body>
-<div id="app"><div class="scr"><div class="logo">Wijs &amp; Zeg</div><p class="muted">Even laden…</p></div></div>
+<div id="app"><div class="scr"><div class="logo">Kiekidi</div><p class="muted">Even laden…</p></div></div>
 <script>
 {
 const KEY='wijszeg.v1';
@@ -647,7 +647,7 @@ const groet=()=>{const h=new Date().getHours();return h<12?'Goedemorgen!':h<18?'
 
 const VIEWS={
 welkom:()=>`<div class="scr" style="gap:26px;padding-top:calc(env(safe-area-inset-top) + 52px)">
-  <div class="logo"><i>${ic(I.bubble,'#fff',22,2.2)}</i>Wijs &amp; Zeg</div>
+  <div class="logo"><i>${ic(I.bubble,'#fff',22,2.2)}</i>Kiekidi</div>
   <div class="hero" aria-hidden="true">
     <span style="left:-36px;bottom:-56px;width:140px;height:140px;border-radius:70px;background:#F6D98B"></span>
     <span style="left:28px;top:32px;width:170px;height:100px;border-radius:50px;background:#fff;font-size:30px;color:#C2532F">Bal!</span>
@@ -788,7 +788,7 @@ ouders:()=>{
     ${ABC_AAN?row('sheet','naam','Naam van je kindje',S.naam||'Niet ingevuld'):''}
     ${row('sheet','wis','Alles wissen','')}
   </div>
-  ${app1?'':`<div class="card note">${ic(I.home,'#2F6F6B',22)}<div><b style="display:block;font-size:15px">Zet de app op je beginscherm</b><span style="font-size:14px">Tik in Safari op Deel en kies ‘Zet op beginscherm’. Dan opent Wijs &amp; Zeg schermvullend en werkt vegen het best: in Safari kan een veeg vanaf de rand je terug laten gaan.</span></div></div>`}
+  ${app1?'':`<div class="card note">${ic(I.home,'#2F6F6B',22)}<div><b style="display:block;font-size:15px">Zet de app op je beginscherm</b><span style="font-size:14px">Tik in Safari op Deel en kies ‘Zet op beginscherm’. Dan opent Kiekidi schermvullend en werkt vegen het best: in Safari kan een veeg vanaf de rand je terug laten gaan.</span></div></div>`}
   <div class="note muted" style="padding:0 4px;font-size:13px">${ic(I.shield,'#2F6F6B',20)}<span>Alles blijft op deze telefoon. Geen reclame, geen tracking.</span></div>
   ${navBar('ouders')}
 </div>`},
