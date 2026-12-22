@@ -224,6 +224,9 @@ const KLAAR={},BEZIG={},haal=u=>BEZIG[u]||(BEZIG[u]=fetch(u).then(x=>{if(!x.ok)t
 const nl=n=>`../audio/nl/${n}.mp3`,LOF=['lof-goedzo','lof-knap','lof-super'];
 const speel=(a,src)=>{a.src=KLAAR[src]||src;const p=a.play();if(p)p.catch(()=>{})};
 const stil=()=>{stem.pause();fx.pause()};
+/* "Kiekeboe!" als de handen opengaan: twee versies om de beurt, geeft terug hoe lang het duurt */
+const KB=[['kiekeboe-1',900],['kiekeboe-2',900]];let kb=0;
+const roep=()=>{const [f,ms]=KB[kb++%KB.length];speel(stem,nl(f));return ms};
 let vrij=false;
 const maakVrij=()=>{if(vrij)return;vrij=true;speel(stem,'stil.mp3');speel(fx,'stil.mp3')}; /* iPhone: geluid mag pas na een tik */
 haal('stil.mp3').catch(()=>{});
@@ -283,6 +286,8 @@ function bouw(b){
   const pre=l=>l.forEach(u=>haal(u).catch(()=>{}));
   blok.querySelectorAll('[data-w]').forEach(e=>pre([nl(e.dataset.w),nl(e.dataset.w+'-zin')]));
   blok.querySelectorAll('[data-w],[data-dier],[data-hand]').forEach(e=>{const id=e.dataset.w||e.dataset.dier||e.dataset.hand;if(GELUID.has(id))pre([`../audio/sfx/${id}.mp3`])});
+  if(blok.querySelector('.handen'))pre(KB.map(k=>nl(k[0])));
+  if(blok.querySelector('[data-foto]'))pre([nl('knuffel')]);
   if(blok.querySelector('[data-hand]'))pre([nl('baby-vraag'),nl('baby-dat')]);
   G=null;const g=blok.querySelector('[data-gezicht]');if(g){G={el:g,vraag:blok.querySelector('[data-lijf]'),doel:null};nieuwDeel();pre(LOF.map(nl).concat(...DELEN.map(d=>[nl(d+'-vraag'),nl(d+'-dat')])))}
   Z=null;const z=blok.querySelector('.zoek');if(z)zoekKlaar(z)}
@@ -366,17 +371,17 @@ function zoekTik(p){
   const id=d.dataset.dier,goed=!Z.S.vrij&&id===Z.doel;Z.gevonden=goed;
   zetS(p,'open');speel(stem,nl(Z.S.vrij?id:id+'-dat'));
   leef(d,WD[id]||{id,t:1.2},()=>{if(goed){speel(stem,nl(schud(LOF)[0]));straks(ronde,2300)}else kiek()})}
-function fotoTik(p){if(p.dataset.s==='open')return;leeg();stil();zetS(p,'open');if(+p.dataset.foto<0)speel(stem,nl('knuffel'));straks(()=>{zetS(p,'dicht');straks(kiek,900)},4600)}
+function fotoTik(p){if(p.dataset.s==='open')return;leeg();stil();zetS(p,'open');const d=roep();if(+p.dataset.foto<0)straks(()=>speel(stem,nl('knuffel')),d+100);straks(()=>{zetS(p,'dicht');straks(kiek,900)},4600)}
 /* één gezicht met handen ervoor */
 function handTik(p){if(p.dataset.s==='open')return;leeg();stil();zetS(p,'open');
-  const id=p.dataset.hand;speel(stem,nl(id+'-dat'));straks(()=>speel(fx,`../audio/sfx/${id}.mp3`),1200);
-  straks(()=>{zetS(p,'dicht');straks(kiek,900)},4200)}
+  const id=p.dataset.hand,d=roep();straks(()=>speel(stem,nl(id+'-dat')),d+100);straks(()=>speel(fx,`../audio/sfx/${id}.mp3`),d+1300);
+  straks(()=>{zetS(p,'dicht');straks(kiek,900)},d+4200)}
 /* mijn lijf: handen weg, dan aanwijzen. Plekken op het gezicht: x, y en straal als deel van de foto */
 const DELEN=['neus','mond','oog','haar'],DEEL={neus:[[.54,.5,.1]],mond:[[.5,.68,.15]],oog:[[.36,.38,.115],[.64,.37,.105]],haar:[[.4,.08,.22],[.8,.2,.2],[.1,.25,.17],[.62,.06,.2]]};
 function nieuwDeel(){G.doel=schud(DELEN.filter(d=>d!==G.doel))[0];G.vraag.innerHTML=`${vraagTekst(G.doel)}<small>tik om de vraag te horen</small>`}
 function gezichtTik(p,e){
   if(G.goed)return;leeg();
-  if(p.dataset.s!=='open'){stil();zetS(p,'open');return straks(kiekLater,9000)}
+  if(p.dataset.s!=='open'){stil();zetS(p,'open');roep();return straks(kiekLater,9000)}
   let id=G.doel,m=DEEL[id][0];
   if(e&&e.clientX!==undefined&&e.detail!==0){const b=p.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;let best=1.25;id=null;
     for(const d of DELEN)for(const q of DEEL[d]){const a=Math.hypot(x-q[0],y-q[1])/q[2];if(a<best){best=a;id=d;m=q}}}
