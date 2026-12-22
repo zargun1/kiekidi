@@ -36,3 +36,7 @@ Het ABC-boek met klanken staat klaar in de code en in `audio/nl/abc-*.mp3`, maar
 Eigen foto’s, opnames, eigen woorden en lessen staan alleen op de telefoon zelf (IndexedDB en localStorage).
 
 Er zit geen sleutel of account in de app: de geluiden zijn vooraf gemaakt en worden als gewone bestanden meegeleverd.
+
+## Proef: het boek
+
+`proef/` is een losse proefpagina (kiekidi.com/proef/) met drie woorden in boekstijl: papieren bladzijden die omslaan, een tekening die bij een tik verandert in de echte, bewegende foto. De pagina staat los van de app en gebruikt de foto's, filmpjes en geluiden van de app. Lettertype: Averia Serif Libre (SIL Open Font License, zie `proef/fonts/LICENSE.txt`).
