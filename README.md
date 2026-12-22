@@ -39,4 +39,10 @@ Er zit geen sleutel of account in de app: de geluiden zijn vooraf gemaakt en wor
 
 ## Proef: het boek
 
-`proef/` is een losse proefpagina (kiekidi.com/proef/) met drie woorden in boekstijl: papieren bladzijden die omslaan, een tekening die bij een tik zelf in beweging komt. De poes volgt de beweging van het fotofilmpje (`vid/poes.mp4`), de hond en de trein zijn als poppetje bewogen. De pagina staat los van de app en gebruikt alleen de geluiden van de app. Lettertype: Averia Serif Libre (SIL Open Font License, zie `proef/fonts/LICENSE.txt`).
+`proef/` is een losse proef van de app als boekenplank (https://kiekidi.com/proef/). Hij gebruikt alleen de geluiden en enkele foto's van de app; de app zelf verandert er niet door.
+
+- **Boekenplank:** elk thema is een boekje. Dieren, Op pad en Ons boek werken, de andere zijn nog niet gemaakt (`BOEKEN` in `proef/index.html`).
+- **Woordbladzijde:** een tekening die na een tik zelf beweegt. Omslaan is stil, de stem komt pas na een tik.
+- **Zoekbladzijde (kiekeboe):** de dieren zitten half verstopt achter struiken. Elk dier dat je aantikt komt tevoorschijn; fout bestaat niet. De filmpjes `vid/*-kiek1.mp4` hebben boven de kleur en onder het masker.
+- **Ons boek:** eigen foto's met naam, alleen bewaard in de browser van het toestel (localStorage).
+- `maken/` bevat de scripts voor de tekeningen, struiken en bewegingen.

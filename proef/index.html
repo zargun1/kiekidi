@@ -4,24 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#8E3A20">
+<meta name="theme-color" content="#C9D2BD">
 <title>Kiekidi – proefboek</title>
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="preload" href="fonts/averia-serif-libre-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Averia;src:url(fonts/averia-serif-libre-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Hand;src:url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Averia;src:url(fonts/averia-serif-libre-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{color-scheme:only light;--inkt:#3B2A20;--inkt2:#6B5140;--kaft:#B24C2C}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:#8E3A20 url(img/linnen.jpg);background-blend-mode:multiply;color:var(--inkt);font:18px/1.4 Averia,Georgia,serif;
-  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:grid;place-items:center}
+body{background:#C9D2BD;color:var(--inkt);font:18px/1.4 Averia,Georgia,serif;
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 img{-webkit-user-drag:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 button:focus-visible{outline:3px solid #2F6F6B;outline-offset:4px}
-/* het boek: kaft eromheen, een stapeltje bladranden rechts en onder */
-.boek{position:relative;width:min(100vw,calc(100dvh*.62),560px);height:min(100dvh,calc(100vw*2.2),900px);touch-action:none;
+/* ---------- boekenplank ---------- */
+.muur{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#CFD8C4 url(img/papier.jpg) 0 0/100% 100%;background-blend-mode:multiply;
+  padding:calc(env(safe-area-inset-top) + 14px) 0 calc(env(safe-area-inset-bottom) + 18px)}
+.kast{max-width:560px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between}
+.kast h1{margin:0 0 2px;text-align:center;font-size:clamp(40px,12vw,60px);line-height:1.1;color:#4A3324}
+.rijtje{position:relative;display:flex;justify-content:space-evenly;align-items:flex-end;padding:10px 10px 0;margin-bottom:27px}
+.rijtje::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 5px);height:27px;background:url(img/plank1.jpg) 0 0/640px 27px repeat-x;box-shadow:0 9px 14px -3px rgba(60,40,18,.5);z-index:0}
+.bk{position:relative;z-index:1;--b:min(27.5vw,150px,12.2dvh);width:var(--b);height:calc(var(--b)*var(--h,1.36));border-radius:2px 5px 5px 2px;color:#FDF4E0;transform-origin:50% 100%;
+  background:var(--k) url(img/weefsel1.jpg);background-size:120px;background-blend-mode:multiply;box-shadow:3px 0 0 -1px #E6D7B8,4px 1px 0 -1px #B79F74,6px 3px 7px rgba(50,30,10,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding:4px 5px 4px 13px}
+.bk::before,.kaft .voor::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgba(30,10,0,.42),rgba(30,10,0,.08) 5%,rgba(255,240,220,.2) 7%,rgba(30,10,0,.22) 9.5%,transparent 14%)}
+.bk b{font-size:max(12px,calc(var(--b)*.165));line-height:1.05;text-shadow:0 1px 0 rgba(40,14,0,.5);text-wrap:balance}
+.bk .etiket{width:78%}
+.plak b,.plak .titel{font-family:Hand,cursive;font-weight:400}
+.bk.nee{animation:nee .5s ease-in-out}
+@keyframes nee{25%{transform:rotate(-3deg)}60%{transform:rotate(2.4deg)}}
+.briefje{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.25s;background:#FBF2DE;color:var(--inkt);padding:10px 20px;border-radius:4px;box-shadow:0 3px 10px rgba(50,30,10,.4);font-size:18px;white-space:nowrap;z-index:9}
+.briefje.op{opacity:1;transform:translate(-50%,0)}
+/* ---------- het boek: kaft eromheen, een stapeltje bladranden rechts en onder ---------- */
+.tafel{position:fixed;inset:0;display:grid;place-items:center;background:rgba(66,38,18,0);transition:background .5s;visibility:hidden}
+.tafel.open{visibility:visible}.tafel.donker{background:rgba(66,38,18,.86)}
+.boek{position:relative;width:min(100vw,calc(100dvh*.62),560px);height:min(100dvh,calc(100vw*2.2),900px);touch-action:none;transform-origin:0 0;
   padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 14px) 0}
+.boek.vlieg{transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+.lint{position:absolute;z-index:40;top:calc(env(safe-area-inset-top) + 6px);right:30px;width:44px;height:64px;padding:0;opacity:0;transition:opacity .3s}
+.lint::before{content:"";position:absolute;inset:0 8px 0 8px;background:linear-gradient(90deg,#8E2436,#B9384C 40%,#8E2436);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:drop-shadow(0 2px 2px rgba(40,10,0,.4))}
+.lint.op{opacity:1}
 .hoes{position:relative;width:100%;height:100%}
 .blok{position:relative;width:100%;height:100%;perspective:1700px;perspective-origin:50% 45%}
 .rand{position:absolute;inset:3px -6px -6px 0;border-radius:0 7px 7px 0;
@@ -47,125 +71,254 @@ button:focus-visible{outline:3px solid #2F6F6B;outline-offset:4px}
 @keyframes lok{0%,100%{transform:none}20%{transform:rotate(-2.2deg)}45%{transform:rotate(2.2deg) scale(1.02)}70%{transform:rotate(-1.2deg)}}
 .woord{margin:0;font-size:clamp(52px,17vw,92px);line-height:1;font-weight:700;letter-spacing:.01em}
 .woord small{font-size:.42em;font-weight:400;color:var(--inkt2);margin-right:.18em;letter-spacing:0}
-.zin{margin:0;font-size:clamp(19px,5.4vw,26px);color:var(--inkt2);text-wrap:balance}
+.zin{padding:8px 14px;margin:0;font-size:clamp(19px,5.4vw,26px);color:var(--inkt2);text-wrap:balance}
 .nr{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:16px;color:var(--inkt2)}
 /* kaft */
-.kaft .voor{background:var(--kaft) url(img/linnen.jpg);border-radius:3px 9px 9px 3px;color:#FBF1DC}
-.kaft .voor::before{background:linear-gradient(90deg,rgba(50,12,0,.5),rgba(50,12,0,.1) 5%,rgba(255,220,190,.16) 7%,rgba(50,12,0,.25) 9%,transparent 13%)}
-.kaft .in{gap:22px;padding:24px 22px 34px 40px}
-.kaft h1{margin:0;font-size:clamp(58px,18vw,96px);line-height:.95;font-weight:700;text-shadow:0 1px 0 rgba(60,14,0,.55)}
+.kaft .voor{background:var(--k) url(img/weefsel1.jpg);background-size:240px;background-blend-mode:multiply;border-radius:3px 9px 9px 3px;color:#FDF4E0}
+.kaft .in{width:100%;gap:22px;padding:24px 22px 34px 40px}
+.kaft .titel{margin:0;font-size:clamp(44px,14vw,78px);line-height:1;font-weight:700;text-shadow:0 1px 0 rgba(60,14,0,.55)}
 .etiket{position:relative;width:min(84%,46vh);aspect-ratio:1;border-radius:50%;background:#F6ECD8 url(img/papier.jpg) 50% 50%/240%;box-shadow:inset 0 2px 5px rgba(70,30,8,.55),0 1px 0 rgba(255,215,185,.35);overflow:hidden;isolation:isolate}
-.etiket img{position:absolute;inset:9% 6% 3%;width:88%;height:88%;mix-blend-mode:multiply}
-.open{min-height:56px;padding:10px 30px;font-size:22px;font-weight:700;color:var(--inkt);background:#F6ECD8 url(img/papier.jpg) 50% 50%/300%;border-radius:4px;box-shadow:0 2px 5px rgba(50,12,0,.45)}
-.eind .open{background:var(--kaft) url(img/linnen.jpg);color:#FBF1DC}
+.etiket img{position:absolute;inset:7% 6% 5%;width:88%;height:88%;mix-blend-mode:multiply}
+.etiket img.vol{inset:0;width:100%;height:100%;object-fit:cover}
+.knop{min-height:56px;padding:10px 30px;font-size:22px;font-weight:700;color:var(--inkt);background:#F6ECD8 url(img/papier.jpg) 50% 50%/300%;border-radius:4px;box-shadow:0 2px 5px rgba(50,12,0,.45)}
+.eind .knop{background:var(--k) url(img/weefsel1.jpg);background-size:200px;background-blend-mode:multiply;color:#FDF4E0}
 .eind p{margin:0;font-size:22px;max-width:15em;color:var(--inkt2)}
+.weer,.weghaal{min-height:48px;padding:8px 18px;color:var(--inkt2);font-size:18px;text-decoration:underline;text-underline-offset:4px}
 .eind h2{margin:0;font-size:56px;line-height:1}
-.rij{display:flex;width:100%;justify-content:center}
-.rij img{width:34%;mix-blend-mode:multiply}
+/* ---------- zoekbladzijde: kiekeboe ---------- */
+.wei{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none}
+.vraag{position:absolute;left:18px;right:10px;top:calc(4% + 16px);padding:12px 40px 12px 22px;font-size:clamp(28px,8.8vw,48px);font-weight:700;line-height:1.1;text-align:center;text-wrap:balance}
+.vraag small{display:block;font-size:.5em;font-weight:400;color:var(--inkt2);margin-top:4px}
+.plek{position:absolute;width:min(56%,29vh);aspect-ratio:1/1.3;pointer-events:none}
+.plek-a{left:5%;bottom:40%}.plek-b{right:1%;bottom:25%}.plek-c{left:9%;bottom:7%}
+.gat>*,.plek>.struik{pointer-events:auto!important}
+.gat{position:absolute;inset:-45% -8% 5%;overflow:hidden}
+.dier{position:absolute;left:-2.5%;bottom:-2%;width:96%;aspect-ratio:1;transform:translateY(var(--y,7%));transition:transform .7s cubic-bezier(.35,1.35,.5,1)}
+.dier.duik{transition:transform .45s ease-in;--y:62%!important}
+.dier img,.dier canvas,.dier video{position:absolute;inset:0;width:100%;height:100%}
+.dier .tek,.dier .film{mix-blend-mode:normal}.dier video{opacity:0}
+.struik{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;transform-origin:50% 100%}
+.ritsel .struik{animation:ritsel .55s ease-in-out}
+@keyframes ritsel{20%{transform:skewX(2.2deg) scaleY(1.02)}45%{transform:skewX(-2deg)}70%{transform:skewX(1.2deg)}}
+/* ---------- plakboek ---------- */
+.foto{position:relative;display:block;width:min(80%,48vh);padding:4.2% 4.2% 0;background:#FFFDF6;box-shadow:0 2px 3px rgba(60,40,20,.3),0 7px 16px rgba(60,40,20,.25);transform:rotate(var(--d,-2.5deg))}
+.foto .kiek{width:100%;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:#EFE3CC}
+.foto img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.foto .bij{display:block;width:100%;padding:8px 4px 12px;font:clamp(28px,8.6vw,42px)/1.15 Hand,cursive;color:#3C4A6B;text-align:center;border:0;background:none;border-radius:0;outline:0}
+.foto::before,.foto::after{content:"";position:absolute;z-index:2;width:30%;height:26px;background:rgba(238,214,150,.72);box-shadow:0 1px 2px rgba(80,60,20,.25);clip-path:polygon(0 0,3% 14%,0 28%,3% 42%,0 57%,3% 71%,0 86%,3% 100%,97% 100%,100% 86%,97% 71%,100% 57%,97% 42%,100% 28%,97% 14%,100% 0)}
+.foto::before{top:-11px;left:-9%;transform:rotate(-38deg)}.foto::after{top:-11px;right:-9%;transform:rotate(36deg)}
+.foto.spring{animation:spring .9s ease-in-out}
+@keyframes spring{0%,100%{transform:rotate(var(--d))}25%{transform:rotate(calc(var(--d) + 5deg)) scale(1.05)}55%{transform:rotate(calc(var(--d) - 4deg)) scale(1.03)}}
+.leeg .kiek{border:3px dashed #C4AE86;color:var(--inkt2);padding:14%;font-size:22px;text-align:center;cursor:pointer}
+.leeg input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input.bij{-webkit-user-select:text;user-select:text}input.bij::placeholder{color:#9AA0AE}
+.klein{margin:0;font-size:17px;color:var(--inkt2);max-width:17em}
+@media(min-aspect-ratio:1/1){.kast{max-width:1080px;display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly}.kast h1{grid-column:1/-1}.bk{--b:min(13vw,170px,23dvh)}}
 @media(max-height:620px){.zin{display:none}.woord{font-size:52px}}
-@media(prefers-reduced-motion:reduce){.lok .tek{animation:none}}
+@media(prefers-reduced-motion:reduce){.lok .tek,.ritsel .struik,.foto.spring,.bk.nee{animation:none}}
 </style>
 </head>
 <body>
-<main class="boek" id="boek" aria-label="Proefboek van Kiekidi">
+<main class="muur" id="muur"><div class="kast" id="kast"><h1>Kiekidi</h1></div></main>
+<div class="tafel" id="tafel"><div class="boek" id="boek">
   <div class="hoes"><div class="rand"></div><div class="blok" id="blok"></div></div>
-</main>
+  <button class="lint" id="lint" data-dicht aria-label="Boek dichtdoen, terug naar de plank"></button>
+</div></div>
+<div class="briefje" id="briefje" role="status"></div>
 <script>
 'use strict';
-/* Proef met drie woorden. 't' is het moment (seconden) in het filmpje waarop het geluid hoort te klinken. */
-const W=[
-  {id:'poes',de:'de',zin:'Kijk, een poes! Miauw!',t:1.6},
-  {id:'hond',de:'de',zin:'Kijk, een hond! Woef woef!',t:1.2},
-  {id:'trein',de:'de',zin:'Kijk, een trein! Tsjoeke tsjoeke!',t:.8}];
-const $=s=>document.querySelector(s),blok=$('#blok'),boek=$('#boek');
+/* ---------- wat er in de proef zit ---------- */
+/* 't' is het moment (seconden) in het filmpje waarop het geluid hoort te klinken */
+const WD={
+  poes:{id:'poes',de:'de',zin:'Kijk, een poes! Miauw!',t:1.6},
+  hond:{id:'hond',de:'de',zin:'Kijk, een hond! Woef woef!',t:1.2},
+  trein:{id:'trein',de:'de',zin:'Kijk, een trein! Tsjoeke tsjoeke!',t:.8}};
+/* p: de bladzijden. Een boekje zonder p staat wel op de plank, maar is nog niet gemaakt */
+const BOEKEN=[
+  {id:'dieren',naam:'Dieren',k:'#5E9C84',h:1.42,img:'img/poes-tek1.jpg',p:[['w','poes'],['w','hond'],['zoek','poes','hond']]},
+  {id:'oppad',naam:'Op pad',k:'#4F7FB0',h:1.3,img:'img/trein-tek1.jpg',p:[['w','trein']]},
+  {id:'eten',naam:'Eten',k:'#D9A036',h:1.38,img:'img/kaft-appel1.jpg'},
+  {id:'spelen',naam:'Spelen',k:'#D2694A',h:1.34,img:'img/kaft-bal1.jpg'},
+  {id:'thuis',naam:'Thuis',k:'#8877B0',h:1.42,img:'img/kaft-stoel1.jpg'},
+  {id:'buiten',naam:'Buiten',k:'#83A04A',h:1.28,img:'img/kaft-bloem1.jpg'},
+  {id:'lijf',naam:'Mijn lijf',k:'#C77593',h:1.32,img:'img/kaft-hand1.jpg',vol:1},
+  {id:'kleren',naam:'Kleren',k:'#3F8E93',h:1.42,img:'img/kaft-sok1.jpg'},
+  {id:'familie',naam:'Familie',k:'#C25B5B',h:1.34,img:'img/kaft-baby1.jpg',vol:1},
+  {id:'doen',naam:'Doen',k:'#DB8438',h:1.38,img:'img/kaft-zwaaien1.jpg',vol:1},
+  {id:'woordjes',naam:'Woordjes',k:'#5A93B8',h:1.3,img:'img/kaft-ja1.jpg',vol:1},
+  {id:'ons',naam:'Ons boek',k:'#A97B4F',h:1.42,img:'../img/knuffel-a.jpg',vol:1,p:'plak'}];
+const $=s=>document.querySelector(s),blok=$('#blok'),boek=$('#boek'),muur=$('#muur'),tafel=$('#tafel'),lint=$('#lint');
 const rustig=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const blad=(cls,inh)=>`<section class="blad ${cls}"><div class="voor">${inh}</div><div class="achter"></div></section>`;
-blok.innerHTML=[
-  blad('kaft',`<div class="in"><h1>Kiekidi</h1><div class="etiket"><img src="img/poes-tek1.jpg" alt=""></div><button class="open" data-open>Open het boek</button></div>`),
-  ...W.map((w,i)=>blad('w',`<div class="in"><button class="plaat" data-w="${i}" aria-label="${w.id}, tik om te laten bewegen"><img class="tek" src="img/${w.id}-tek1.jpg" alt="" draggable="false">
-    <canvas class="film" width="800" height="800" aria-hidden="true"></canvas><video muted playsinline preload="auto" aria-hidden="true"></video></button>
-    <p class="woord"><small>${w.de}</small>${w.id}</p><p class="zin">${w.zin}</p></div><div class="nr">${i+1}</div>`)),
-  blad('eind',`<div class="in"><h2>Einde</h2><div class="rij">${W.map(w=>`<img src="img/${w.id}-tek1.jpg" alt="${w.id}">`).join('')}</div><button class="open" data-weer>Nog een keer</button></div>`)
-].join('');
-const B=[...blok.children],N=B.length;B.forEach((b,i)=>b.style.zIndex=N-i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const wacht=ms=>new Promise(r=>setTimeout(r,ms));
 /* ---------- geluid: twee spelers, zodat stem en dierengeluid elkaar niet afbreken ---------- */
 const stem=new Audio(),fx=new Audio();stem.preload=fx.preload='auto';
-/* alles vooraf ophalen: op de iPhone spelen geluid en filmpjes alleen betrouwbaar vanuit het geheugen */
-const KLAAR={},haal=u=>fetch(u).then(x=>{if(!x.ok)throw 0;return x.blob()}).then(b=>KLAAR[u]=URL.createObjectURL(b));
-haal('stil.mp3').catch(()=>{});
-W.forEach((w,i)=>{[`../audio/nl/${w.id}.mp3`,`../audio/nl/${w.id}-zin.mp3`,`../audio/sfx/${w.id}.mp3`].forEach(u=>haal(u).catch(()=>{}));
-  const v=blok.querySelector(`[data-w="${i}"] video`);haal(`vid/${w.id}-lev1.mp4`).then(u=>{v.src=u;v.load()}).catch(()=>{})});
+/* vooraf ophalen: op de iPhone spelen geluid en filmpjes alleen betrouwbaar vanuit het geheugen */
+const KLAAR={},BEZIG={},haal=u=>BEZIG[u]||(BEZIG[u]=fetch(u).then(x=>{if(!x.ok)throw 0;return x.blob()}).then(b=>KLAAR[u]=URL.createObjectURL(b)).catch(e=>{delete BEZIG[u];throw e}));
+const nl=n=>`../audio/nl/${n}.mp3`,LOF=['lof-goedzo','lof-knap','lof-super'];
 const speel=(a,src)=>{a.src=KLAAR[src]||src;const p=a.play();if(p)p.catch(()=>{})};
 const stil=()=>{stem.pause();fx.pause()};
-const zeg=(w,k)=>speel(stem,`../audio/nl/${w.id}${k?'-'+k:''}.mp3`);
 let vrij=false;
-const maakVrij=()=>{if(vrij)return;vrij=true;/* iPhone: geluid mag pas na een tik */
-  speel(stem,'stil.mp3');speel(fx,'stil.mp3')};
+const maakVrij=()=>{if(vrij)return;vrij=true;speel(stem,'stil.mp3');speel(fx,'stil.mp3')}; /* iPhone: geluid mag pas na een tik */
+haal('stil.mp3').catch(()=>{});
+/* ---------- de plank ---------- */
+const etiket=b=>`<span class="etiket"><img src="${b.img}" alt=""${b.vol?' class="vol"':''} draggable="false"></span>`;
+for(let i=0;i<BOEKEN.length;i+=3)$('#kast').insertAdjacentHTML('beforeend',`<div class="rijtje">${BOEKEN.slice(i,i+3).map(b=>
+  `<button class="bk${b.p==='plak'?' plak':''}" data-boek="${b.id}" style="--k:${b.k};--h:${b.h}">${etiket(b)}<b>${b.naam}</b></button>`).join('')}</div>`);
+let briefT;const briefje=t=>{const e=$('#briefje');e.textContent=t;e.classList.add('op');clearTimeout(briefT);briefT=setTimeout(()=>e.classList.remove('op'),1900)};
+muur.addEventListener('click',e=>{const k=e.target.closest('.bk');if(!k||bezig||BK)return;maakVrij();
+  const b=BOEKEN.find(x=>x.id===k.dataset.boek);
+  if(b.p)return pak(b,k);
+  k.classList.add('nee');setTimeout(()=>k.classList.remove('nee'),550);briefje('Dit boekje is nog niet af')});
+/* ---------- ons boek: eigen foto's, alleen op dit toestel ---------- */
+const EIGEN='kiekidi-proef-plakboek',MAX=6;
+const lees=()=>{try{return JSON.parse(localStorage.getItem(EIGEN))||[]}catch(e){return[]}};
+const bewaar=l=>{try{localStorage.setItem(EIGEN,JSON.stringify(l));return true}catch(e){briefje('Er is geen ruimte meer voor deze foto');return false}};
+let PLAK=lees();
+const plakBladen=()=>[['foto',-1],...PLAK.map((_,i)=>['foto',i]),...(PLAK.length<MAX?[['leeg']]:[])];
+async function nieuweFoto(f){const u=URL.createObjectURL(f);
+  try{const im=new Image();im.src=u;await im.decode();
+    const c=document.createElement('canvas'),z=Math.min(im.naturalWidth,im.naturalHeight);c.width=c.height=640;
+    c.getContext('2d').drawImage(im,(im.naturalWidth-z)/2,(im.naturalHeight-z)/2,z,z,0,0,640,640);
+    const l=[...PLAK,{n:'',f:c.toDataURL('image/jpeg',.82)}];if(!bewaar(l))return;
+    PLAK=l;const n=nu;bouw(BK);staOp(n)}
+  catch(e){briefje('Deze foto kan ik niet openen')}finally{URL.revokeObjectURL(u)}}
+/* ---------- bladzijden maken ---------- */
+let BK=null,BKel=null,B=[],P=[],N=0,nu=0,klok=[],bezig=false;
+const blad=(cls,inh)=>`<section class="blad ${cls}"><div class="voor">${inh}</div><div class="achter"></div></section>`;
+const levend=(w,los)=>`<img class="tek" src="img/${w.id}-${los?'los1.webp':'tek1.jpg'}" alt="" draggable="false"><canvas class="film" width="800" height="800" aria-hidden="true"></canvas><video data-film="${w.id}"${los?' data-los':''} muted playsinline preload="auto" aria-hidden="true"></video>`;
+const MAAK={
+  w:(nr,id)=>{const w=WD[id];return blad('w',`<div class="in"><button class="plaat" data-w="${id}" aria-label="${id}, tik om te laten bewegen">${levend(w)}</button>
+    <button class="woord" data-zeg="${id}"><small>${w.de}</small>${id}</button><button class="zin" data-zeg="${id}-zin">${w.zin}</button></div><div class="nr">${nr}</div>`)},
+  zoek:(nr,...ids)=>blad('zoek',`<img class="wei" src="img/weide1.jpg" alt="" draggable="false">
+    ${['a','b','c'].map(s=>`<button class="plek plek-${s}" data-plek aria-label="struik"><span class="gat"></span><img class="struik" src="img/struik-${s}1.webp" alt="" draggable="false"></button>`).join('')}
+    <button class="vraag" data-vraag></button><div hidden class="hok">${ids.map(id=>`<span class="dier" data-dier="${id}">${levend(WD[id],1)}</span>`).join('')}</div><div class="nr">${nr}</div>`),
+  foto:(nr,i)=>{const p=i<0?{n:'de knuffel',f:'../img/knuffel-a.jpg'}:PLAK[i];return blad('plakb',`<div class="in"><div class="foto" style="--d:${[-2.5,2,-1.4,2.8][nr%4]}deg"><button class="kiek" data-foto="${i}" aria-label="${esc(p.n||'foto')}"><img src="${p.f}" alt="" draggable="false"></button>
+    ${i<0?`<span class="bij">${p.n}</span>`:`<input class="bij" data-naam="${i}" value="${esc(p.n)}" maxlength="18" placeholder="Wie is dit?" aria-label="Naam bij de foto" autocomplete="off" autocorrect="off" enterkeyhint="done">`}</div>
+    ${i<0?'<p class="klein">Een voorbeeld. Op de volgende bladzijde plak je een eigen foto.</p>':`<button class="weghaal" data-weghaal="${i}">Foto weghalen</button>`}</div><div class="nr">${nr}</div>`)},
+  leeg:nr=>blad('plakb',`<div class="in"><label class="foto leeg" style="--d:1.6deg"><span class="kiek">Tik hier voor een foto van oma, de knuffel of de buurhond</span><span class="bij">&nbsp;</span><input type="file" accept="image/*" data-nieuw></label>
+    <p class="klein">De foto blijft op dit toestel.</p></div><div class="nr">${nr}</div>`)};
+function bouw(b){
+  const bl=b.p==='plak'?plakBladen():b.p;
+  blok.innerHTML=blad('kaft'+(b.p==='plak'?' plak':''),`<button class="in" data-open aria-label="${b.naam}, open het boek"><span class="titel">${b.naam}</span>${etiket(b)}</button>`)+
+    bl.map((x,i)=>MAAK[x[0]](i+1,...x.slice(1))).join('')+
+    blad('eind',`<div class="in"><h2>Einde</h2><p>Dag boek, tot straks!</p><button class="knop" data-dicht>Boek dicht</button><button class="weer" data-weer>Nog een keer</button></div>`);
+  boek.style.setProperty('--k',b.k);
+  B=[...blok.children];N=B.length;P=B.map(()=>0);B.forEach((x,i)=>x.style.zIndex=N-i);
+  blok.querySelectorAll('video').forEach(v=>{const id=v.dataset.film;v.muted=true;haal(`vid/${id}-${'los' in v.dataset?'kiek':'lev'}1.mp4`).then(u=>{v.src=u;v.load()}).catch(()=>{});
+    [nl(id),nl(id+'-zin'),`../audio/sfx/${id}.mp3`].forEach(u=>haal(u).catch(()=>{}))});
+  Z=null;const z=blok.querySelector('.zoek');if(z)zoekKlaar(z)}
+const staOp=n=>{for(let i=0;i<n;i++){P[i]=1;zet(i,1)}nu=n;toon()};
+/* ---------- boek van de plank pakken en terugzetten ---------- */
+const opPlank=()=>{const a=BKel.getBoundingClientRect(),o=boek.getBoundingClientRect(),k=blok.getBoundingClientRect(),x=a.width/k.width,y=a.height/k.height;
+  return `translate(${a.left-o.left-(k.left-o.left)*x}px,${a.top-o.top-(k.top-o.top)*y}px) scale(${x},${y})`};
+async function pak(b,el){
+  bezig=true;$('#briefje').classList.remove('op');BK=b;BKel=el;nu=0;bouw(b);boek.classList.remove('vlieg');boek.style.transform='none';tafel.classList.add('open');
+  boek.style.transform=opPlank();boek.offsetWidth;el.style.visibility='hidden';muur.inert=true;
+  boek.classList.add('vlieg');tafel.classList.add('donker');boek.style.transform='none';
+  await wacht(rustig?50:620);boek.classList.remove('vlieg');bezig=false;lint.classList.add('op');blader(1)}
+async function zetTerug(){
+  if(bezig||!BK)return;bezig=true;ruim();if(document.activeElement)document.activeElement.blur();lint.classList.remove('op');
+  await terugNaarKaft();
+  tafel.classList.remove('donker');boek.style.transform='none';const doel=opPlank();boek.offsetWidth;boek.classList.add('vlieg');boek.style.transform=doel;
+  await wacht(rustig?50:580);BKel.style.visibility='';tafel.classList.remove('open');boek.classList.remove('vlieg');boek.style.transform='none';
+  muur.inert=false;BKel.focus({preventScroll:true});blok.innerHTML='';BK=BKel=null;B=[];N=0;bezig=false}
+async function terugNaarKaft(){const l=[];for(let i=nu-1;i>=0;i--){l.push(naar(i,0));if(i)await wacht(rustig?0:110)}await Promise.all(l);nu=0}
 /* ---------- bladzijden omslaan ---------- */
-let nu=0,klok=[];
 const straks=(f,ms)=>klok.push(setTimeout(f,ms));
-const zet=(i,p)=>{const b=B[i];b.style.setProperty('--a',(-172*p)+'deg');b.style.setProperty('--s',Math.sin(Math.PI*Math.min(1,p*1.6)).toFixed(3));b.classList.toggle('weg',p>=1)};
-const P=B.map(()=>0);
+const zet=(i,p)=>{const b=B[i];if(!b)return;b.style.setProperty('--a',(-172*p)+'deg');b.style.setProperty('--s',Math.sin(Math.PI*Math.min(1,p*1.6)).toFixed(3));b.classList.toggle('weg',p>=1)};
 function naar(i,doel){return new Promise(ok=>{const van=P[i],t0=performance.now(),d=rustig?1:Math.max(180,620*Math.abs(doel-van));
-  const stap=t=>{const k=Math.min(1,(t-t0)/d),e=k<.5?2*k*k:1-2*(1-k)*(1-k);P[i]=van+(doel-van)*e;zet(i,P[i]);k<1?requestAnimationFrame(stap):ok()};requestAnimationFrame(stap)})}
-let bezig=false;
-async function blader(d){ /* d=1 vooruit, -1 terug */
+  const stap=t=>{const k=Math.max(0,Math.min(1,(t-t0)/d)),e=k<.5?2*k*k:1-2*(1-k)*(1-k);P[i]=van+(doel-van)*e;zet(i,P[i]);k<1?requestAnimationFrame(stap):ok()};requestAnimationFrame(stap)})}
+async function blader(d){ /* d=1 vooruit, -1 terug; omslaan is stil, de stem komt pas na een tik */
   const n=nu+d;if(bezig||n<0||n>=N)return;
-  bezig=true;ruim();nu=n;
-  const klaar=naar(d>0?n-1:n,d>0?1:0);
-  if(W[n-1])straks(()=>zeg(W[n-1],'zin'),d>0?350:450);
-  await klaar;bezig=false;toon()}
-function toon(){B.forEach((b,i)=>b.inert=i!==nu);if(W[nu-1])lokken()}
-const lokken=()=>straks(()=>{const p=B[nu].querySelector('.plaat');if(!p||p.dataset.aan)return;p.classList.add('lok');setTimeout(()=>p.classList.remove('lok'),1600);lokken()},5500);
-function ruim(){klok.forEach(clearTimeout);klok=[];stil();
-  document.querySelectorAll('.plaat').forEach(p=>{if(p.dataset.aan)rust(p)})}
-/* ---------- tik: de tekening zelf komt in beweging en wordt daarna weer stil ---------- */
-function rust(p){delete p.dataset.aan;p.classList.remove('speelt');p.querySelector('video').pause()}
-function tik(p){
-  const w=W[+p.dataset.w],v=p.querySelector('video'),c=p.querySelector('canvas'),x=c.getContext('2d');
-  if(p.dataset.aan&&performance.now()-p.dataset.aan<1500)return;
-  klok.forEach(clearTimeout);klok=[];
-  const nr=p.dataset.aan=String(performance.now()),mee=()=>p.dataset.aan===nr;
-  p.classList.remove('lok');zeg(w);
+  bezig=true;ruim();nu=n;await naar(d>0?n-1:n,d>0?1:0);bezig=false;toon()}
+function toon(){B.forEach((b,i)=>b.inert=i!==nu);const b=B[nu];if(!b||document.hidden)return;
+  if(b.classList.contains('w'))lokken();else if(b.classList.contains('zoek'))Z.gevonden?ronde():kiek()}
+const lokken=()=>straks(()=>{const p=B[nu]&&B[nu].querySelector('.plaat');if(!p||p.dataset.aan)return;p.classList.add('lok');setTimeout(()=>p.classList.remove('lok'),1600);lokken()},5500);
+const leeg=()=>{klok.forEach(clearTimeout);klok=[]};
+function ruim(){leeg();stil();blok.querySelectorAll('[data-aan]').forEach(rust);if(Z)Z.dieren.forEach(d=>d.style.setProperty('--y',GLUUR))}
+/* uitgeknipt dier: het filmpje heeft boven de kleur en onder het masker */
+const mk=document.createElement('canvas'),mx=mk.getContext('2d',{willReadFrequently:true});
+function knip(v,x,m){const z=v.videoWidth;if(mk.width!==m||mk.height!==2*m){mk.width=m;mk.height=2*m}mx.drawImage(v,0,0,z,v.videoHeight,0,0,m,2*m);
+  const d=mx.getImageData(0,0,m,2*m).data,n=m*m*4,u=x.createImageData(m,m),o=u.data;for(let i=0;i<n;i+=4){o[i]=d[i];o[i+1]=d[i+1];o[i+2]=d[i+2];o[i+3]=d[i+n]}x.putImageData(u,0,0)}
+/* ---------- de tekening zelf komt in beweging en wordt daarna weer stil ---------- */
+function rust(p){delete p.dataset.aan;p.classList.remove('speelt','lok');p.querySelector('video').pause()}
+function leef(p,w,na){
+  const v=p.querySelector('video'),c=p.querySelector('canvas'),los='los' in v.dataset,m=Math.min(los?448:800,Math.round(c.clientWidth*Math.min(3,devicePixelRatio||1)))||800;
+  if(c.width!==m)c.width=c.height=m;const x=c.getContext('2d');x.imageSmoothingQuality='high';
+  const nr=p.dataset.aan=String(performance.now()),mee=()=>p.dataset.aan===nr;p.classList.remove('lok');
   let klonk=false,klaar=false;
   const klank=()=>{if(klonk||!mee())return;klonk=true;speel(fx,`../audio/sfx/${w.id}.mp3`)};
-  const einde=()=>{if(klaar||!mee())return;klaar=true;klank();rust(p);lokken()};
-  const mis=()=>{if(klaar||!mee())return;p.classList.add('lok');straks(klank,800);straks(()=>{p.classList.remove('lok');einde()},2600)}; /* geen filmpje: dan wiebelen */
+  const einde=()=>{if(klaar||!mee())return;klaar=true;klank();rust(p);na()};
+  const mis=()=>{if(klaar||!mee())return;p.classList.add('lok');straks(klank,w.t*1000);straks(einde,3000)}; /* geen filmpje: dan wiebelen */
   const beeld=()=>{if(klaar||!mee())return;
-    if(v.readyState>=2&&!v.seeking){x.drawImage(v,0,0,800,800);p.classList.add('speelt');if(v.currentTime>=w.t)klank()}
+    if(v.readyState>=2&&!v.seeking){los?knip(v,x,m):x.drawImage(v,0,0,m,m);p.classList.add('speelt');if(v.currentTime>=w.t)klank()}
     requestAnimationFrame(beeld)};
   if(!v.src)return mis();
-  v.onended=einde;v.onerror=mis;
-  try{v.currentTime=0}catch(e){}
-  const q=v.play();if(q)q.then(beeld).catch(mis);else beeld()
-}
+  v.onended=einde;v.onerror=mis;try{v.currentTime=0}catch(e){}
+  const q=v.play();if(q)q.then(beeld).catch(mis);else beeld()}
+function tik(p){if(p.dataset.aan&&performance.now()-p.dataset.aan<1500)return;
+  const w=WD[p.dataset.w];leeg();speel(stem,nl(w.id));leef(p,w,lokken)}
+/* ---------- kiekeboe: de dieren zitten half verstopt achter de struiken ---------- */
+const GLUUR='7%',HOOG='-32%';let Z=null;
+const schud=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ritsel=p=>{p.classList.remove('ritsel');p.offsetWidth;p.classList.add('ritsel')};
+function zoekKlaar(el){Z={el,dieren:[...el.querySelectorAll('.dier')],plekken:[...el.querySelectorAll('.plek')],doel:null,gevonden:false};
+  LOF.map(nl).concat(Z.dieren.flatMap(d=>[nl(d.dataset.dier+'-dat'),nl(d.dataset.dier+'-vraag')])).forEach(u=>haal(u).catch(()=>{}));
+  verstop()}
+function verstop(){ /* nieuwe plekken en een nieuwe vraag */
+  const oud=Z.dieren.map(d=>d.closest('.plek'));let pl;do pl=schud(Z.plekken);while(Z.dieren.every((d,i)=>pl[i]===oud[i]));
+  Z.dieren.forEach((d,i)=>{d.style.setProperty('--y',GLUUR);pl[i].querySelector('.gat').append(d)});
+  const ids=Z.dieren.map(d=>d.dataset.dier).filter(x=>x!==Z.doel);Z.doel=schud(ids)[0];
+  Z.el.querySelector('.vraag').innerHTML=`Waar is ${WD[Z.doel].de} ${Z.doel}?<small>tik om de vraag te horen</small>`}
+function ronde(){Z.gevonden=true;Z.dieren.forEach(d=>d.classList.add('duik'));
+  straks(()=>{verstop();Z.el.offsetWidth;straks(()=>{Z.dieren.forEach(d=>{d.classList.remove('duik');ritsel(d.closest('.plek'))});Z.gevonden=false;kiek()},350)},500)}
+function kiek(){ /* om de beurt even wegduiken en weer tevoorschijn komen */
+  Z.dieren.forEach(d=>d.classList.remove('duik'));
+  let i=0;const beurt=()=>{const d=Z.dieren[i++%Z.dieren.length],p=d.closest('.plek');d.classList.add('duik');ritsel(p);
+    straks(()=>{d.classList.remove('duik');ritsel(p)},1100);straks(beurt,2900)};straks(beurt,2200)}
+function zoekTik(p){
+  if(Z.gevonden)return;const d=p.querySelector('.dier');ritsel(p);
+  if(!d)return;
+  if(d.dataset.aan)return;
+  leeg();stil();Z.dieren.forEach(x=>{if(x!==d){if(x.dataset.aan)rust(x);x.style.setProperty('--y',GLUUR);x.classList.remove('duik')}});
+  const id=d.dataset.dier,goed=id===Z.doel;Z.gevonden=goed;
+  d.classList.remove('duik');d.style.setProperty('--y',HOOG);speel(stem,nl(id+'-dat'));
+  leef(d,WD[id],()=>{if(goed){speel(stem,nl(schud(LOF)[0]));straks(ronde,2300)}else{d.style.setProperty('--y',GLUUR);kiek()}})}
 /* ---------- vingers ---------- */
 let sl=null;
 boek.addEventListener('pointerdown',e=>{if(bezig||sl)return;sl={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),i:-1,el:e.target.closest('button')}});
 boek.addEventListener('pointermove',e=>{if(!sl||e.pointerId!==sl.id)return;const dx=e.clientX-sl.x;
   if(sl.i<0){if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(e.clientY-sl.y))return;
-    if(dx<0&&nu<N-1&&nu>0)sl.i=nu;else if(dx<0&&nu===0)sl.i=0;else if(dx>0&&nu>0)sl.i=nu-1;else return;
+    if(dx<0&&nu<N-1)sl.i=nu;else if(dx>0&&nu>0)sl.i=nu-1;else return;
     sl.d=dx<0?1:-1;try{boek.setPointerCapture(e.pointerId)}catch(x){}}
   const b=boek.clientWidth,k=Math.max(0,Math.min(1,-sl.d*dx/(b*.95)));P[sl.i]=sl.d>0?k*.98:1-k;zet(sl.i,P[sl.i])});
 const los=e=>{if(!sl||e.pointerId!==sl.id)return;const s=sl;sl=null;
-  if(s.i<0){if(e.type==='pointerup'&&s.el&&Math.hypot(e.clientX-s.x,e.clientY-s.y)<12)doe(s.el,e);return}
+  if(s.i<0){if(e.type==='pointerup'&&s.el&&Math.hypot(e.clientX-s.x,e.clientY-s.y)<12)doe(s.el);return}
   const weg=-s.d*(e.clientX-s.x),snel=weg/(performance.now()-s.t)>.35;
-  if(e.type==='pointerup'&&(weg>boek.clientWidth*.28||(snel&&weg>24))){maakVrij();blader(s.d)}
+  if(e.type==='pointerup'&&(weg>boek.clientWidth*.28||(snel&&weg>24)))blader(s.d);
   else{bezig=true;naar(s.i,s.d>0?0:1).then(()=>bezig=false)}};
 boek.addEventListener('pointerup',los);boek.addEventListener('pointercancel',los);
-function doe(el,e){maakVrij();
-  if('open' in el.dataset)blader(1);
-  else if('w' in el.dataset)tik(el);
-  else if('weer' in el.dataset)opnieuw()}
-async function opnieuw(){if(bezig)return;bezig=true;ruim();for(let i=N-2;i>=0;i--){naar(i,0);await new Promise(r=>setTimeout(r,130))}
-  await new Promise(r=>setTimeout(r,650));nu=0;bezig=false;toon()}
+function doe(el){maakVrij();const s=el.dataset;
+  if('dicht' in s)zetTerug();
+  else if('open' in s)blader(1);
+  else if('w' in s)tik(el);
+  else if('zeg' in s)speel(stem,nl(s.zeg));
+  else if('vraag' in s){if(!Z.gevonden)speel(stem,nl(Z.doel+'-vraag'))}
+  else if('plek' in s)zoekTik(el);
+  else if('foto' in s){const f=el.closest('.foto');f.classList.remove('spring');f.offsetWidth;f.classList.add('spring');if(+s.foto<0)speel(stem,nl('knuffel'))}
+  else if('weghaal' in s){PLAK=PLAK.filter((_,i)=>i!==+s.weghaal);bewaar(PLAK);const n=nu;bouw(BK);staOp(n)}
+  else if('weer' in s)opnieuw()}
+async function opnieuw(){if(bezig)return;bezig=true;ruim();await terugNaarKaft();await wacht(300);bezig=false;blader(1)}
 /* toetsenbord: Enter/spatie op een knop geeft een klik zonder vinger (detail 0) */
-boek.addEventListener('click',e=>{const el=e.target.closest('button');if(el&&e.detail===0)doe(el)});
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')blader(1);if(e.key==='ArrowLeft')blader(-1)});
-addEventListener('visibilitychange',()=>{if(document.hidden)ruim()});
-document.addEventListener('contextmenu',e=>e.preventDefault());
+boek.addEventListener('click',e=>{const el=e.target.closest('button');if(el&&e.detail===0&&!bezig)doe(el)});
+boek.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if('nieuw' in e.target.dataset&&f)nieuweFoto(f)});
+boek.addEventListener('input',e=>{const i=e.target.dataset.naam;if(i!==undefined){PLAK[i].n=e.target.value;bewaar(PLAK)}});
+addEventListener('keydown',e=>{if(e.target.matches&&e.target.matches('input')){if(e.key==='Enter')e.target.blur();return}
+  if(!BK)return;if(e.key==='ArrowRight')blader(1);if(e.key==='ArrowLeft')blader(-1);if(e.key==='Escape')zetTerug()});
+addEventListener('visibilitychange',()=>{if(!BK||bezig)return;document.hidden?ruim():toon()});
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault()});
 document.addEventListener('dragstart',e=>e.preventDefault());
-toon();
 </script>
 </body>
 </html>
